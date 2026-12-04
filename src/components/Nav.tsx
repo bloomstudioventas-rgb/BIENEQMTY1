@@ -55,9 +55,9 @@ export default function Nav() {
             </ul>
             <button className="cart-b" aria-label="Abrir carrito" onClick={() => cart.open()}>
               <Bag />
-              <span hidden={!n} key={n}>{n}</span>
+              <span hidden={!n}>{n}</span>
             </button>
-            <Link className="btn btn-ink" href="/citas" data-magnet="">Agendar cita</Link>
+            <Link className="btn btn-ink" href="/citas">Agendar cita</Link>
             <button className="menu-b" aria-expanded={open} aria-controls="mnav" aria-label={open ? "Cerrar menú" : "Abrir menú"} onClick={() => setOpen(o => !o)}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M4 8h16M4 16h16" /></svg>
             </button>

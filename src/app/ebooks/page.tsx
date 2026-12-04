@@ -3,7 +3,6 @@ import { Cta, PageHero, Pill } from "@/components/blocks";
 import { Arrow } from "@/components/icons";
 import { Hoof } from "@/components/art";
 import Download from "@/components/Download";
-import Book3D from "@/components/Book3D";
 import { Foto } from "@/components/Foto";
 import { waLink } from "@/lib/data";
 
@@ -29,12 +28,12 @@ export default function Ebooks() {
           <div className="books">
             {BOOKS.map(b => (
               <div className="book-c rv" key={b.title}>
-                <Book3D cv={b.cv}>
+                <div className={"cover " + b.cv}>
                   {b.cv === "cv1"
                     ? <svg viewBox="-10 -10 420 460" aria-hidden="true"><Hoof /></svg>
                     : <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="110" fill="none" stroke="#0b2618" strokeWidth="3" /><circle cx="150" cy="150" r="70" fill="none" stroke="#0b2618" strokeWidth="3" /></svg>}
                   <span className="n">{b.n}</span><h3>{b.title}</h3><span className="au">José Manuel Luna · BieneqMty</span>
-                </Book3D>
+                </div>
                 <div>
                   <div className="meta"><span>{b.meta}</span><span>PDF</span></div>
                   <h4>{b.title}</h4>
@@ -64,7 +63,7 @@ export default function Ebooks() {
           <div className="head rv"><span className="num">02 · Próximamente</span><h2 className="disp">Ebooks <span className="lime">en camino.</span></h2><p>Estamos preparando ebooks más completos. Déjanos tu WhatsApp y te avisamos cuando salgan.</p></div>
           <div className="books">
             <div className="book-c rv">
-              <Book3D cv="cv3"><span className="n">Ebook · En preparación</span><h3>Tu próximo ebook Bieneq</h3><span className="au">BieneqMty</span></Book3D>
+              <div className="cover cv3"><span className="n">Ebook · En preparación</span><h3>Tu próximo ebook Bieneq</h3><span className="au">BieneqMty</span></div>
               <div>
                 <div className="meta"><span style={{ borderColor: "rgba(239,233,220,.3)" }}>Próximamente</span></div>
                 <h4>Lista de aviso</h4>

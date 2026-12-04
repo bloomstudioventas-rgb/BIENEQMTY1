@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { CX, geo, hoofSVG, wallPath } from "@/lib/hoof";
+import { CX, geo, hoofSVG } from "@/lib/hoof";
 
 const G1 = geo(1);
 const PARTS = [
@@ -12,9 +12,6 @@ const PARTS = [
   { k: "heels", n: "Talones", d: "Reciben la primera fase del impacto. Talones abiertos y glomos sanos significan un casco que funciona como debe.", a: [CX - 66, G1.heelY - 36], side: -1, y: G1.heelY - 40 },
 ];
 const HOOF = hoofSVG(1, { real: true, id: "hp" });
-const WALL = wallPath(1);
-/** Capas de grosor: copias del contorno apiladas hacia atrás para dar volumen. */
-const DEPTH = Array.from({ length: 14 }, (_, i) => i + 1);
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 
 export default function HeroPlate() {
@@ -38,29 +35,17 @@ export default function HeroPlate() {
     return () => clearInterval(id);
   }, [auto]);
 
-  const vb = mobile ? "-8 20 416 410" : "-140 15 680 440";
   return (
-    <div className="plate h3d" data-tilt="9">
-      <div className="h3d-in">
-      <div className="h3d-shadow" aria-hidden="true" />
-      <div className="h3d-pulse">
-        {DEPTH.map(d => (
-          <svg key={d} className="h3d-layer" viewBox={vb} aria-hidden="true" style={{ transform: `translateZ(${-d * 2.2}px)` }}>
-            <path d={WALL} fill={d === DEPTH.length ? "#2a160a" : `hsl(28 ${48 - d}% ${30 - d * 1.1}%)`} />
-          </svg>
-        ))}
-        <svg
-          className="h3d-hoof"
-          viewBox={vb}
-          data-a={k}
-          aria-hidden="true"
-          onClick={e => { const el = (e.target as Element).closest("[data-p]"); if (el) pick(el.getAttribute("data-p")!); }}
-        >
-          <g className="real hit" dangerouslySetInnerHTML={{ __html: HOOF }} />
-        </svg>
-      </div>
-      <svg className="h3d-top" viewBox={vb} role="img" aria-label="Lámina anatómica interactiva del casco visto desde abajo">
+    <div className="plate">
+      <svg
+        viewBox={mobile ? "-8 20 416 410" : "-140 15 680 440"}
+        data-a={k}
+        role="img"
+        aria-label="Lámina anatómica interactiva del casco visto desde abajo"
+        onClick={e => { const el = (e.target as Element).closest("[data-p]"); if (el) pick(el.getAttribute("data-p")!); }}
+      >
         <g className="ring"><ellipse cx="200" cy="255" rx="200" ry="200" fill="none" stroke="rgba(62,224,122,.5)" strokeWidth="1.5" /></g>
+        <g className="real beat hit" dangerouslySetInnerHTML={{ __html: HOOF }} />
         <g>
           {PARTS.map((q, j) => {
             const lx = q.side < 0 ? -30 : 430, tx = q.side < 0 ? -40 : 440, mx = q.side < 0 ? lx + 20 : lx - 20;
@@ -76,7 +61,6 @@ export default function HeroPlate() {
           })}
         </g>
       </svg>
-      </div>
       <div className="part-card" aria-live="polite">
         <div className="mono lime">{pad(i)} / 06</div>
         <h3>{p.n}</h3>

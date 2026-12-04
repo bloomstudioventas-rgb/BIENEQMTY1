@@ -40,8 +40,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: abs("/logo.png") } },
       }} />
       <article className="art-p">
-        <header className="art-h grid-bg" data-spot="">
-          <div className="spot" />
+        <header className="art-h grid-bg">
           <div className="wrap">
             <div className="crumb"><Link href="/">Inicio</Link><span>/</span><Link href="/blog">Blog</Link><span>/</span><span>{p.tag}</span></div>
             <h1 className="disp">{p.title}</h1>

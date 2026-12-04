@@ -61,6 +61,3 @@ export function placeNails(root: Element, t: number) {
   const L = sp.getTotalLength();
   n.innerHTML = [0.2, 0.27, 0.34, 0.66, 0.73, 0.8].map(q => { const p = sp.getPointAtLength(L * q); return `<rect class="nail" x="${f(p.x - 3)}" y="${f(p.y - 5)}" width="6" height="10" rx="1.5"/>`; }).join("");
 }
-
-/** Contorno exterior del casco (para extruirlo en 3D). */
-export const wallPath = (t: number) => smooth(outline(geo(t), 0)) + " Z";

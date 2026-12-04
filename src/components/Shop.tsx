@@ -44,7 +44,7 @@ export default function Shop() {
       </div>
       <div className="shop">
         {list.map(p => (
-          <article className="prod rv in" key={p.id} id={p.id} data-tilt="5" data-glare="">
+          <article className="prod rv in" key={p.id} id={p.id}>
             <button className={"pic" + (p.photos ? " ph" : "")} onClick={() => openP(p)} aria-label={`Ver detalle de ${p.name}`}>
               <span className="tg">{p.tag}</span>
               {p.photos ? <Foto k={p.photos[0]} alt={p.name} fill sizes="(max-width:900px) 100vw, 50vw" /> : <Tool k={p.draw} />}

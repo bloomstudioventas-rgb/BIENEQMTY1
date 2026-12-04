@@ -14,7 +14,7 @@ export default function Tiers() {
       </div>
       <div className={"tiers " + (L.length === 3 ? "n3" : "n2")}>
         {L.map(t => (
-          <article key={t.n} className={"tier" + (t.hl ? " hl" : "")} data-tilt="4" data-glare="">
+          <article key={t.n} className={"tier" + (t.hl ? " hl" : "")}>
             {t.hl && <span className="badge">Recomendado</span>}
             <span className="tg">{t.tg}</span>
             <h3>{pre}{t.n}</h3>

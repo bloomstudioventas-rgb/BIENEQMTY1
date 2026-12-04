@@ -4,7 +4,7 @@ import { fmtDate, type Post } from "@/lib/posts";
 
 export default function PostCard({ p, big }: { p: Post; big?: boolean }) {
   return (
-    <Link href={`/blog/${p.slug}`} className={"post rv" + (big ? " big" : "")} data-tilt={big ? "3" : "6"} data-glare="">
+    <Link href={`/blog/${p.slug}`} className={"post rv" + (big ? " big" : "")}>
       <div className="im"><Foto k={p.cover} alt="" fill sizes={big ? "(max-width:900px) 100vw, 60vw" : "(max-width:900px) 100vw, 33vw"} /><span className="tg">{p.tag}</span></div>
       <div className="tx">
         <span className="mono">{fmtDate(p.date)} · {p.read} min de lectura</span>

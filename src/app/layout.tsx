@@ -6,7 +6,6 @@ import Footer from "@/components/Footer";
 import Reveals from "@/components/Reveals";
 import JsonLd from "@/components/JsonLd";
 import WhatsAppFab from "@/components/WhatsAppFab";
-import Fx from "@/components/Fx";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE } from "@/lib/site";
@@ -55,7 +54,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <Reveals />
         <WhatsAppFab />
-        <Fx />
         <Analytics />
         <SpeedInsights />
       </body>
