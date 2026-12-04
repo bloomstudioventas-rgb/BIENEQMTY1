@@ -67,6 +67,12 @@ export const CLINIC = {
   start: "2027-02-06T10:00:00-06:00",
   end: "2027-02-07T18:00:00-06:00",
 };
+/* Extras opcionales de la clínica presencial. */
+export const EXTRAS = [
+  { id: "traslado", n: "Traslado", p: 1000, d: "Ida y vuelta desde el aeropuerto de Monterrey" },
+  { id: "estancia", n: "Estancia", p: 1500, d: "Hospedaje premium por 2 noches en la sede" },
+];
+
 export const TIERS: Record<"presencial" | "online", Tier[]> = {
   presencial: [
     { n: "Oyente", tg: "Aprende observando", p: 4500, d: "Acceso total a la teoría y observación de las prácticas en pista.", inc: ["Teoría completa de ambos días", "Observación de prácticas con caballos", "Manual digital Bieneq", "Coffee break y comida (2 días)", "Constancia de participación"] },

@@ -4,9 +4,12 @@ import { Arrow } from "@/components/icons";
 import { Foto } from "@/components/Foto";
 import Gallery, { type GalGroup } from "@/components/Gallery";
 import Tiers from "@/components/Tiers";
-import { CLINIC, TIERS, WA } from "@/lib/data";
+import { CLINIC, EXTRAS, TIERS, WA, money } from "@/lib/data";
 import JsonLd from "@/components/JsonLd";
 import Countdown from "@/components/Countdown";
+import ClinicBar from "@/components/ClinicBar";
+import PlanCompare from "@/components/PlanCompare";
+import Planner from "@/components/Planner";
 import AddToCalendar from "@/components/AddToCalendar";
 import { SITE, abs } from "@/lib/site";
 
@@ -111,6 +114,8 @@ export default function Clinicas() {
             <p>En persona, con caballos reales, o desde cualquier lugar con la transmisión en vivo. Todos los planes incluyen la teoría completa con José Manuel Luna.</p>
           </div>
           <Tiers />
+          <PlanCompare />
+          <Planner />
         </div>
       </section>
 
@@ -127,8 +132,8 @@ export default function Clinicas() {
           </div>
           <div className="info rv" style={{ marginTop: 16 }}>
             <div style={INFO_IMG}><div className="im"><Foto k="tienda/hoofpick-2" alt="Hoofpick Bieneq limpiando un casco" fill sizes="(max-width:860px) 100vw, 33vw" /></div><span className="mono lime">Incluido</span><b>Kit profesional</b><span>Te prestamos herramientas Bieneq durante la clínica. Si traes las tuyas, te asesoramos sobre su uso.</span></div>
-            <div><div className="im"><Foto k="sede/casa-1" alt="Llegada a las instalaciones Bieneq" fill sizes="(max-width:860px) 100vw, 33vw" /></div><span className="mono lime">Extra opcional</span><b>Traslado · $1,000</b><span>Transporte ida y vuelta desde el aeropuerto de Monterrey.</span></div>
-            <div><div className="im"><Foto k="sede/recamara-1" alt="Recámara de la estancia" fill sizes="(max-width:860px) 100vw, 33vw" /></div><span className="mono lime">Extra opcional</span><b>Estancia · $1,500</b><span>Hospedaje premium por 2 noches dentro de nuestras instalaciones.</span></div>
+            <div><div className="im"><Foto k="sede/casa-1" alt="Llegada a las instalaciones Bieneq" fill sizes="(max-width:860px) 100vw, 33vw" /></div><span className="mono lime">Extra opcional</span><b>Traslado · {money(EXTRAS[0].p)}</b><span>Transporte ida y vuelta desde el aeropuerto de Monterrey.</span></div>
+            <div><div className="im"><Foto k="sede/recamara-1" alt="Recámara de la estancia" fill sizes="(max-width:860px) 100vw, 33vw" /></div><span className="mono lime">Extra opcional</span><b>Estancia · {money(EXTRAS[1].p)}</b><span>Hospedaje premium por 2 noches dentro de nuestras instalaciones.</span></div>
           </div>
         </div>
       </section>
@@ -187,6 +192,7 @@ export default function Clinicas() {
       <Cta title={<>¿Prefieres algo <span className="lime">a tu medida?</span></>}
         text="Si no puedes asistir en estas fechas, agenda una clínica personalizada en tu rancho o una evaluación por videollamada."
         primary={["/citas", "Clínica personalizada"]} secondary={["/academia", "Ver cursos en línea"]} />
+      <ClinicBar />
     </>
   );
 }
