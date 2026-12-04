@@ -1,0 +1,61 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { cart, cartCount, useCart } from "@/lib/cart";
+import { Bag } from "./icons";
+
+export const PAGES: [string, string][] = [["/", "Inicio"], ["/clinicas", "Clínicas"], ["/academia", "Academia"], ["/tienda", "Tienda"], ["/ebooks", "Ebooks"]];
+
+export default function Nav() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const { items } = useCart();
+  const n = cartCount(items);
+  const prog = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const on = () => {
+      const h = document.documentElement;
+      if (prog.current) prog.current.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
+    };
+    on();
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
+  }, [path]);
+
+  const close = () => setOpen(false);
+  return (
+    <>
+      <div className="progress" ref={prog} />
+      <header className="nav">
+        <div className="wrap">
+          <div className="bar">
+            <Link href="/" aria-label="BieneqMty, inicio" onClick={close}>
+              <Image className="logo" src="/logo.png" alt="BieneqMty" width={420} height={160} priority />
+            </Link>
+            <ul>
+              {PAGES.map(([h, l]) => (
+                <li key={h}><Link href={h} aria-current={path === h ? "page" : undefined}>{l}</Link></li>
+              ))}
+            </ul>
+            <button className="cart-b" aria-label="Abrir carrito" onClick={() => cart.open()}>
+              <Bag />
+              <span hidden={!n}>{n}</span>
+            </button>
+            <Link className="btn btn-ink" href="/citas">Agendar cita</Link>
+            <button className="menu-b" aria-expanded={open} aria-controls="mnav" aria-label={open ? "Cerrar menú" : "Abrir menú"} onClick={() => setOpen(o => !o)}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M4 8h16M4 16h16" /></svg>
+            </button>
+          </div>
+          <nav className={"mnav" + (open ? " open" : "")} id="mnav" aria-label="Menú móvil">
+            {PAGES.map(([h, l]) => <Link key={h} href={h} onClick={close}>{l}</Link>)}
+            <Link href="/citas" onClick={close}>Citas</Link>
+            <Link className="btn btn-lime" href="/citas" onClick={close}>Agendar evaluación</Link>
+          </nav>
+        </div>
+      </header>
+    </>
+  );
+}

@@ -1,0 +1,70 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { PRODUCTS, money, waLink } from "@/lib/data";
+import { cart, cartTotal, useCart } from "@/lib/cart";
+import { Tool } from "./art";
+import { Close, Wa } from "./icons";
+
+export default function CartDrawer() {
+  const { items, open } = useCart();
+  const x = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    document.body.classList.toggle("cart-open", open);
+    if (open) x.current?.focus();
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") cart.close(); };
+    addEventListener("keydown", esc);
+    return () => removeEventListener("keydown", esc);
+  }, [open]);
+
+  const total = cartTotal(items);
+  const msg = "Hola BieneqMty, quiero hacer este pedido:\n" +
+    items.map(i => { const p = PRODUCTS.find(x => x.id === i.id)!; return `• ${i.q} × ${p.name} (${money(p.price)})`; }).join("\n") +
+    `\nTotal: ${money(total)}`;
+
+  return (
+    <>
+      <div className="drawer-bg" onClick={() => cart.close()} />
+      <aside className="drawer" aria-label="Carrito" aria-hidden={!open} inert={!open}>
+        <div className="dh">
+          <h2 className="disp">Tu carrito</h2>
+          <button className="x" ref={x} aria-label="Cerrar carrito" onClick={() => cart.close()}><Close /></button>
+        </div>
+        <div className="dl">
+          {!items.length ? (
+            <div className="empty">
+              <Tool k="pick" className="t" />
+              <p>Tu carrito está vacío.</p>
+              <Link className="btn btn-lime" href="/tienda" onClick={() => cart.close()}>Ir a la tienda</Link>
+            </div>
+          ) : items.map(i => {
+            const p = PRODUCTS.find(x => x.id === i.id)!;
+            return (
+              <div className="ci" key={i.id}>
+                <Tool k={p.draw} className="t" />
+                <div>
+                  <b>{p.name}</b><span>{money(p.price)}</span>
+                  <div className="qty">
+                    <button aria-label="Quitar uno" onClick={() => cart.setQ(i.id, i.q - 1)}>−</button>
+                    <output>{i.q}</output>
+                    <button aria-label="Agregar uno" onClick={() => cart.setQ(i.id, i.q + 1)}>+</button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="df">
+          {!!items.length && (
+            <>
+              <div className="tot"><span>Total</span><b>{money(total)}</b></div>
+              <a className="btn btn-lime wide" href={waLink(msg)} target="_blank" rel="noopener noreferrer"><Wa /> Pedir por WhatsApp</a>
+              <p className="note">Te confirmamos existencias, envío y forma de pago por WhatsApp.</p>
+            </>
+          )}
+        </div>
+      </aside>
+    </>
+  );
+}

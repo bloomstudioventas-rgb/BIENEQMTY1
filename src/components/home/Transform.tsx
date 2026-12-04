@@ -1,0 +1,83 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { CX, f, geo, hoofSVG, lerp, placeNails } from "@/lib/hoof";
+
+const g0 = geo(0);
+const STATES: [number, string, string][] = [
+  [0, "Contraído", "Talones cerrados, ranilla delgada y sin contacto con el suelo. La herradura carga todo el peso en la muralla."],
+  [0.35, "Despertando", "Sin herradura, la ranilla vuelve a tocar el suelo y empieza a recibir estímulo en cada pisada."],
+  [0.7, "Expandiéndose", "Los talones se abren y la palma gana concavidad. El casco recupera su mecanismo natural."],
+  [0.95, "Funcional", "Casco ancho, ranilla robusta y talones abiertos: el segundo corazón late de nuevo."],
+];
+
+export default function Transform() {
+  const [v, setV] = useState(0);
+  const hoof = useRef<SVGGElement>(null);
+  const svg = useRef<SVGSVGElement>(null);
+  const touched = useRef(false);
+  const t = v / 100, g = geo(t);
+
+  useEffect(() => {
+    if (!hoof.current) return;
+    hoof.current.innerHTML = hoofSVG(t, { shoe: true, real: true, id: "tf" });
+    placeNails(hoof.current, t);
+  }, [t]);
+
+  // Demostración automática una vez, al aparecer en pantalla.
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !svg.current) return;
+    let raf = 0, to = 0;
+    const io = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      let x = 0;
+      const step = () => { if (touched.current) return; x += 1.2; setV(Math.min(x, 100)); if (x < 100) raf = requestAnimationFrame(step); };
+      to = window.setTimeout(step, 500);
+    }, { threshold: 0.5 });
+    io.observe(svg.current);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); clearTimeout(to); };
+  }, []);
+
+  let s = STATES[0];
+  for (const x of STATES) if (t >= x[0]) s = x;
+  const day = Math.round(t * 90);
+  const hy = g.heelY - lerp(56, 72, t) - 12, hh = g.hh;
+  const r1 = Math.round((g.hh / g0.hh - 1) * 100), r2 = Math.round((g.fh / g0.fh - 1) * 100), r3 = Math.round(Math.min(1, t * 1.15) * 100);
+  const tag = t < 0.12 ? "Herrado" : t >= 0.95 ? "Barefoot" : "En transición";
+
+  return (
+    <div className="tf">
+      <div className="stage rv">
+        <span className={"tag" + (t >= 0.95 ? " ok" : "")}>{tag}</span>
+        <svg ref={svg} viewBox="-10 -10 420 460" role="img" aria-label="Casco que pasa de herrado a barefoot según el control deslizante">
+          <g className="real" ref={hoof} />
+          <g className="dim">
+            <line x1={f(CX - hh)} y1={hy} x2={f(CX + hh)} y2={hy} />
+            <line x1={f(CX - hh)} y1={hy - 7} x2={f(CX - hh)} y2={hy + 7} />
+            <line x1={f(CX + hh)} y1={hy - 7} x2={f(CX + hh)} y2={hy + 7} />
+            <text x={CX} y={hy - 10} textAnchor="middle">apertura de talones</text>
+          </g>
+        </svg>
+        <div className="slider">
+          <label htmlFor="rng" className="mono" style={{ display: "block", marginBottom: 2 }}>Tiempo en transición</label>
+          <input id="rng" type="range" min="0" max="100" value={v} style={{ "--v": v + "%" } as React.CSSProperties}
+            aria-valuetext={`Día ${day}, ${s[1]}`}
+            onPointerDown={() => { touched.current = true; }}
+            onKeyDown={() => { touched.current = true; }}
+            onChange={e => setV(+e.target.value)} />
+          <div className="ends"><span>Día 0 · herrado</span><span>{t >= 1 ? "Día 90+" : `Día ${day}`}</span><span>Día 90+ · barefoot</span></div>
+        </div>
+      </div>
+      <div className="rv">
+        <p className="state">{s[1]}</p>
+        <p className="statep">{s[2]}</p>
+        <div className="reads">
+          <div><span>Apertura de talones</span><b>+{r1}%</b></div>
+          <div><span>Ancho de ranilla</span><b>+{r2}%</b></div>
+          <div><span>Contacto natural con el suelo</span><b>{r3}%</b></div>
+        </div>
+        <p className="note">Ilustración esquemática con fines educativos. Cada caballo evoluciona distinto; los porcentajes describen el dibujo, no un caso clínico.</p>
+      </div>
+    </div>
+  );
+}

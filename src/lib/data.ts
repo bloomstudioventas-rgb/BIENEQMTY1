@@ -1,0 +1,65 @@
+/* Contenido del sitio: productos, cursos y planes de clínica. */
+export const WA = "5218134179632";
+export const waLink = (msg?: string) => `https://wa.me/${WA}` + (msg ? `?text=${encodeURIComponent(msg)}` : "");
+export const money = (n: number) => "$" + n.toLocaleString("es-MX") + " MXN";
+
+export type ToolKey = "pick" | "rasp" | "knife" | "nipper";
+export type Product = { id: string; name: string; tag: string; price: number; short: string; desc: string; specs: [string, string][]; feats: string[]; draw: ToolKey };
+export type Course = { id: string; title: string; short: string; level: string; dur: string; status: string; desc: string; aud: string; out: string[]; mods: string[] };
+
+export const PRODUCTS: Product[] = [
+  { id: "hoofpick", name: "Hoofpick Bieneq Pro", tag: "Exclusivo", price: 1249, short: "Limpiacascos de acero inoxidable 316L con grabado láser y mango antideslizante.", desc: "Diseñado para el profesional que no acepta compromisos. Ergonomía superior y durabilidad extrema: acero inoxidable de alta resistencia con grabado láser que resiste las condiciones más duras del campo.", specs: [["Material", "Acero inoxidable 316L"], ["Mango", "Ergonómico antideslizante"], ["Peso", "180 g"], ["Acabado", "Cepillado con grabado láser"]], feats: ["Punta de precisión para surcos profundos", "Borde dentado para limpieza lateral", "Resistencia total a la corrosión", "Garantía de por vida en la estructura"], draw: "pick" },
+  { id: "escofina", name: "Escofina Élite Max Glide", tag: "Alta eficiencia", price: 2400, short: "Superficie de limado 10% mayor y acabado pulido en menos pasadas.", desc: "Una innovación para el mundo barefoot. Superficie de limado 10% superior a modelos convencionales, diseño ligero para jornadas intensas y una disposición de dientes que deja un acabado pulido profesional.", specs: [["Superficie", "+10% área de limado"], ["Dientes por línea", "9 en zona gruesa"], ["Longitud", "14 in (350 mm)"], ["Peso", "Ultraligera"]], feats: ["Densidad distinta en cada cara: desbaste y pulido", "Dientes optimizados para acabado espejo", "Dientes anchos, fáciles de afilar con disco", "Canales altos que desalojan la viruta"], draw: "rasp" },
+  { id: "navaja", name: "Navaja Doble Bieneq", tag: "Nuevo", price: 3100, short: "Doble filo de acero quirúrgico 440C y mango de ébano. Incluye estuche de cuero.", desc: "Dos filos paralelos de acero quirúrgico para cortes limpios en ambos sentidos sin cambiar de herramienta. Mango de madera noble contorneado para un agarre seguro, incluso con guantes o en ambientes húmedos.", specs: [["Hoja", "Acero quirúrgico 440C"], ["Mango", "Ébano tratado"], ["Filo", "Doble bisel profesional"], ["Ensamble", "Remaches de latón reforzado"]], feats: ["Filo de larga duración, reafilable", "Perfil delgado para lagunas estrechas", "Diseño ambidiestro", "Estuche de cuero artesanal incluido"], draw: "knife" },
+  { id: "pinzas", name: "Pinzas One-Touch", tag: "Premium", price: 7000, short: "Alta palanca con resorte integrado: se operan con una sola mano.", desc: "Pinzas de alta palanca con resorte interno que las mantiene abiertas automáticamente. Puedes posicionarlas y cortar con una sola mano mientras sostienes el casco: máxima fuerza con el mínimo esfuerzo.", specs: [["Mecanismo", "Resorte de retorno integrado"], ["Material", "Acero cromo-vanadio forjado"], ["Longitud", "12 in de alta palanca"], ["Puntas", "Alineadas con precisión láser"]], feats: ["Operación con una sola mano", "Mangos recubiertos de polímero técnico", "Ideales para caballos inquietos", "Pensadas para trabajar en solitario"], draw: "nipper" }
+];
+
+/* Ilustraciones vectoriales de las herramientas (viewBox 0 0 300 300). */
+const STEEL = '<defs><linearGradient id="stl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2ef"/><stop offset=".45" stop-color="#aab6b0"/><stop offset="1" stop-color="#6f7c76"/></linearGradient><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#4e2f18"/></linearGradient></defs>';
+export const TOOL: Record<ToolKey, string> = {
+  pick: STEEL + `<g transform="rotate(-38 150 150)" stroke="#0b2618" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M150 143 H238 q30 0 30 -26 q0 -16 -14 -16" fill="none" stroke="url(#stl)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M150 143 H238 q30 0 30 -26 q0 -16 -14 -16" fill="none" stroke="#0b2618" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    <rect x="30" y="124" width="128" height="40" rx="20" fill="#0b2618"/>
+    <g fill="none" stroke="#3ee07a" stroke-width="2">${[60, 76, 92].map((x: number) => `<path d="M${x} 128 v32"/>`).join("")}</g>
+    <circle cx="44" cy="144" r="6" fill="#3ee07a" stroke="none"/>
+    <text x="104" y="149" fill="#efe9dc" stroke="none" style="font-family:var(--mono)" font-size="10" letter-spacing="1">BIENEQ</text></g>`,
+  rasp: STEEL + `<g transform="rotate(-28 150 150)" stroke="#0b2618" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="22" y="122" width="200" height="50" rx="6" fill="url(#stl)"/>
+    <g stroke="#56635d" stroke-width="1.6">${Array.from({ length: 30 }, (_: unknown, i: number) => `<path d="M${30 + i * 6.3} 126 l6 21M${30 + i * 6.3} 147 l6 21"/>`).join("")}</g>
+    <path d="M222 140 h26 v14 h-26z" fill="#8d9a94"/>
+    <rect x="246" y="132" width="52" height="30" rx="15" fill="url(#wd)"/></g>`,
+  knife: STEEL + `<g transform="rotate(-30 150 150)" stroke="#0b2618" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M28 140 q60 -14 118 -6 v26 q-60 8 -118 -6 q-12 -7 0 -14z" fill="url(#wd)"/>
+    <circle cx="62" cy="147" r="5" fill="#d9a24a"/><circle cx="104" cy="147" r="5" fill="#d9a24a"/>
+    <path d="M146 136 h86 q36 -2 40 26 q2 22 -20 24 q-16 0 -16 -14 q0 -10 10 -12 q-6 -10 -18 -10 h-82z" fill="url(#stl)"/>
+    <path d="M150 156 h80" stroke="#56635d" stroke-width="1.5"/></g>`,
+  nipper: STEEL + `<g stroke="#0b2618" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M150 150 L66 276 q-8 10 -18 4 q-8 -6 -2 -16 L132 140z" fill="#0b2618"/>
+    <path d="M150 150 L234 276 q8 10 18 4 q8 -6 2 -16 L168 140z" fill="#0b2618"/>
+    <path d="M136 152 q-22 -60 6 -110 q10 -10 18 0 q-14 40 6 100z" fill="url(#stl)"/>
+    <path d="M164 152 q22 -60 -6 -110 q-10 -10 -18 0 q14 40 -6 100z" fill="url(#stl)"/>
+    <circle cx="150" cy="148" r="12" fill="#d9a24a"/><circle cx="150" cy="148" r="4" fill="#0b2618"/>
+    <path d="M84 250 l-10 14M216 250 l10 14" stroke="#3ee07a" stroke-width="5" stroke-linecap="round"/></g>`
+};
+
+export const COURSES: Course[] = [
+  { id: "anatomia", title: "Anatomía y comprensión del casco equino", short: "Anatomía del casco", level: "Introductorio", dur: "2 a 4 horas", status: "Disponible", desc: "Un curso visual para reconocer las estructuras del casco y aprender a describir lo que observas, sin sustituir la valoración de un profesional.", aud: "Propietarios, cuidadores y personas que comienzan a aprender sobre el casco equino.", out: ["Identificar las principales estructuras externas del casco.", "Relacionar el casco con las estructuras internas y el movimiento.", "Registrar observaciones de forma ordenada y descriptiva.", "Reconocer cuándo una preocupación debe consultarse con un profesional."], mods: ["Bienvenida y observación segura", "Estructuras visibles del casco", "Estructuras internas y movimiento", "Repaso y consulta profesional"] },
+  { id: "barefoot", title: "Barefoot Integral", short: "Barefoot Integral", level: "Programa central", dur: "8 a 12 horas", status: "Disponible", desc: "Un programa sobre observación del casco, movimiento, entorno, alimentación básica y colaboración con profesionales.", aud: "Propietarios y cuidadores que desean comprender el cuidado integral del caballo.", out: ["Describir observaciones del casco y del movimiento sin emitir un diagnóstico.", "Identificar aspectos del entorno que conviene revisar.", "Reunir información sobre forraje, agua y manejo para conversar con profesionales.", "Organizar un registro de seguimiento y reconocer cuándo pedir ayuda."], mods: ["Fundamentos y necesidades básicas", "Observación del casco y del movimiento", "Entorno y manejo", "Alimentación básica", "Seguridad y demostración profesional", "Transición, alertas y seguimiento"] },
+  { id: "pro", title: "Barefoot Integral Pro", short: "Barefoot Integral Pro", level: "Avanzado con mentoría", dur: "8 semanas", status: "Próximamente", desc: "Programa avanzado con estudio de casos, sesiones de acompañamiento y trabajo progresivo durante 8 semanas.", aud: "Personas con experiencia relevante que buscan profundizar mediante casos y acompañamiento.", out: ["Documentar y comunicar observaciones de manera estructurada.", "Analizar casos con atención al contexto.", "Preparar preguntas y seguimiento con profesionales competentes."], mods: ["Alcance y caso inicial", "Anatomía aplicada", "Movimiento", "Entorno", "Alimentación y consulta", "Decisiones profesionales", "Seguimiento", "Presentación final"] }
+];
+
+
+export type Tier = { n: string; tg: string; p: number; d: string; inc: string[]; lim?: string; hl?: boolean };
+export const CLINIC = { name: "Clínica Barefoot Integral", dates: "17 y 18 de octubre, 2026", short: "17–18 OCT", place: "Monterrey, N.L." };
+export const TIERS: Record<"presencial" | "online", Tier[]> = {
+  presencial: [
+    { n: "Oyente", tg: "Aprende observando", p: 4500, d: "Acceso total a la teoría y observación de las prácticas en pista.", inc: ["Teoría completa de ambos días", "Observación de prácticas con caballos", "Manual digital Bieneq", "Coffee break y comida (2 días)", "Constancia de participación"] },
+    { n: "Practicante", tg: "Aprende haciendo", p: 8500, hl: true, d: "La experiencia completa: practicas con caballos reales bajo supervisión.", inc: ["Todo lo de Oyente", "Práctica personalizada con caballos", "Uso de herramientas Bieneq", "Kit de bienvenida premium", "Grupo de seguimiento posterior"] },
+  ],
+  online: [
+    { n: "Esencial", tg: "Da el primer paso", p: 990, d: "Conoce el enfoque barefoot como espectador de la teoría del primer día, en vivo.", inc: ["Teoría del sábado 17 en vivo", "Transmisión simultánea con la clínica", "Acceso como espectador"], lim: "Sin preguntas, grabaciones, manual ni constancia. No incluye el segundo día." },
+    { n: "Participativo", tg: "Aprende y resuelve dudas", p: 2490, d: "Sigue la teoría de ambos días y participa en los bloques de preguntas.", inc: ["Teoría de ambos días en vivo", "Preguntas en bloques designados", "Moderador de preguntas", "Grabaciones por 7 días", "Manual digital Bieneq"], lim: "Sin constancia, revisión de caso ni sesión posterior." },
+    { n: "VIP", tg: "Mayor acompañamiento", p: 3500, hl: true, d: "Aprende en vivo, repasa con calma y vuelve con tus dudas a una sesión grupal.", inc: ["Todo lo de Participativo", "Grabaciones por 30 días", "Constancia digital", "Sesión grupal posterior", "Revisión educativa de un caso"], lim: "El seguimiento es grupal; no incluye asesoría individual." },
+  ],
+};
