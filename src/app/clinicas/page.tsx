@@ -94,6 +94,7 @@ export default function Clinicas() {
         <div className="wrap">
           <div className="head rv"><span className="num">04 · Historial</span><h2 className="disp">Clínicas <span className="lime">anteriores.</span></h2></div>
           <div className="past rv" style={{ marginTop: 0 }}>
+            <div style={pastBorder}><span><b>Barefoot Integral</b><small>17 y 18 oct 2026 · Monterrey</small></span><i>Realizada</i></div>
             <div style={pastBorder}><span><b>Barefoot Integral</b><small>15 y 16 ago 2026 · Monterrey</small></span><i>Realizada</i></div>
             <div style={pastBorder}><span><b>Clínica Barefoot 03</b><small>Tampico, Tamps. · 12 h</small></span><i>Agotada</i></div>
             <div style={pastBorder}><span><b>Clínica 01</b><small>Oct 2023 · Monterrey</small></span><i>Agotada</i></div>
