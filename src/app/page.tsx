@@ -164,7 +164,7 @@ export default function Home() {
               </ul>
             </div>
             <div className="stub">
-              <div><div className="mono" style={{ opacity: 0.6 }}>Octubre</div><div className="big-date">17·18</div></div>
+              <div><div className="mono" style={{ opacity: 0.6 }}>{CLINIC.month}</div><div className="big-date">{CLINIC.days}</div></div>
               <Link className="btn btn-lime" href="/clinicas">Ver planes y reservar <Arrow /></Link>
             </div>
           </article>

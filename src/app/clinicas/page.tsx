@@ -8,8 +8,8 @@ import { CLINIC } from "@/lib/data";
 export const metadata: Metadata = { title: "Clínicas", description: "Clínica Barefoot Integral: dos días de teoría y práctica con caballos reales, presencial en Monterrey o en línea." };
 
 const DAYS = [
-  { d: "Sábado 17", h: "Teoría y biomecánica", s: [["10:00", "Bienvenida y fundamentos", "Introducción al sistema barefoot y anatomía básica."], ["13:00", "Comida", "Espacio para convivir; comida incluida en planes presenciales."], ["14:00", "Taller práctico", "Evaluación de aplomos y primeras prácticas con herramientas."], ["17:00", "Cierre de jornada", "Preguntas y reflexiones del primer día."]] },
-  { d: "Domingo 18", h: "Inmersión técnica", s: [["10:00", "Revisión y ajuste", "Análisis de casos reales y técnica de corte."], ["13:00", "Comida", "Comida en las instalaciones."], ["14:00", "Práctica intensiva", "Cada alumno trabaja bajo supervisión directa."], ["17:00", "Constancias", "Entrega de reconocimientos y convivencia final."]] },
+  { d: CLINIC.day1, h: "Teoría y biomecánica", s: [["10:00", "Bienvenida y fundamentos", "Introducción al sistema barefoot y anatomía básica."], ["13:00", "Comida", "Espacio para convivir; comida incluida en planes presenciales."], ["14:00", "Taller práctico", "Evaluación de aplomos y primeras prácticas con herramientas."], ["17:00", "Cierre de jornada", "Preguntas y reflexiones del primer día."]] },
+  { d: CLINIC.day2, h: "Inmersión técnica", s: [["10:00", "Revisión y ajuste", "Análisis de casos reales y técnica de corte."], ["13:00", "Comida", "Comida en las instalaciones."], ["14:00", "Práctica intensiva", "Cada alumno trabaja bajo supervisión directa."], ["17:00", "Constancias", "Entrega de reconocimientos y convivencia final."]] },
 ];
 const FAQ = [
   ["¿Necesito llevar mis propias herramientas?", "No es necesario. Bieneq te proporciona un kit profesional completo durante la clínica. Si ya tienes las tuyas, tráelas y te asesoramos sobre su mantenimiento y uso correcto."],

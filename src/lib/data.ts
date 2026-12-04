@@ -51,14 +51,24 @@ export const COURSES: Course[] = [
 
 
 export type Tier = { n: string; tg: string; p: number; d: string; inc: string[]; lim?: string; hl?: boolean };
-export const CLINIC = { name: "Clínica Barefoot Integral", dates: "17 y 18 de octubre, 2026", short: "17–18 OCT", place: "Monterrey, N.L." };
+/* Próxima clínica: cambia aquí la fecha y se actualiza en todo el sitio. */
+export const CLINIC = {
+  name: "Clínica Barefoot Integral",
+  dates: "6 y 7 de febrero, 2027",
+  short: "6–7 FEB",
+  month: "Febrero 2027",
+  days: "6·7",
+  day1: "Sábado 6",
+  day2: "Domingo 7",
+  place: "Monterrey, N.L.",
+};
 export const TIERS: Record<"presencial" | "online", Tier[]> = {
   presencial: [
     { n: "Oyente", tg: "Aprende observando", p: 4500, d: "Acceso total a la teoría y observación de las prácticas en pista.", inc: ["Teoría completa de ambos días", "Observación de prácticas con caballos", "Manual digital Bieneq", "Coffee break y comida (2 días)", "Constancia de participación"] },
     { n: "Practicante", tg: "Aprende haciendo", p: 8500, hl: true, d: "La experiencia completa: practicas con caballos reales bajo supervisión.", inc: ["Todo lo de Oyente", "Práctica personalizada con caballos", "Uso de herramientas Bieneq", "Kit de bienvenida premium", "Grupo de seguimiento posterior"] },
   ],
   online: [
-    { n: "Esencial", tg: "Da el primer paso", p: 990, d: "Conoce el enfoque barefoot como espectador de la teoría del primer día, en vivo.", inc: ["Teoría del sábado 17 en vivo", "Transmisión simultánea con la clínica", "Acceso como espectador"], lim: "Sin preguntas, grabaciones, manual ni constancia. No incluye el segundo día." },
+    { n: "Esencial", tg: "Da el primer paso", p: 990, d: "Conoce el enfoque barefoot como espectador de la teoría del primer día, en vivo.", inc: [`Teoría del ${CLINIC.day1.toLowerCase()} en vivo`, "Transmisión simultánea con la clínica", "Acceso como espectador"], lim: "Sin preguntas, grabaciones, manual ni constancia. No incluye el segundo día." },
     { n: "Participativo", tg: "Aprende y resuelve dudas", p: 2490, d: "Sigue la teoría de ambos días y participa en los bloques de preguntas.", inc: ["Teoría de ambos días en vivo", "Preguntas en bloques designados", "Moderador de preguntas", "Grabaciones por 7 días", "Manual digital Bieneq"], lim: "Sin constancia, revisión de caso ni sesión posterior." },
     { n: "VIP", tg: "Mayor acompañamiento", p: 3500, hl: true, d: "Aprende en vivo, repasa con calma y vuelve con tus dudas a una sesión grupal.", inc: ["Todo lo de Participativo", "Grabaciones por 30 días", "Constancia digital", "Sesión grupal posterior", "Revisión educativa de un caso"], lim: "El seguimiento es grupal; no incluye asesoría individual." },
   ],
