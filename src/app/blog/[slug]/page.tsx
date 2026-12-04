@@ -6,9 +6,12 @@ import { Foto } from "@/components/Foto";
 import JsonLd from "@/components/JsonLd";
 import PostCard from "@/components/PostCard";
 import Share from "@/components/Share";
+import Toc from "@/components/Toc";
 import { FOTOS } from "@/lib/photos";
 import { POSTS, fmtDate, getPost } from "@/lib/posts";
 import { SITE, abs } from "@/lib/site";
+
+const slug = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -31,6 +34,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   if (!p) notFound();
   const url = abs(`/blog/${p.slug}`);
   const related = POSTS.filter(x => x.slug !== p.slug).slice(0, 3);
+  const idx = POSTS.findIndex(x => x.slug === p.slug), newer = POSTS[idx - 1], older = POSTS[idx + 1];
+  const toc = p.body.flatMap(b => ("h" in b ? [{ id: slug(b.h), t: b.h }] : []));
   return (
     <>
       <JsonLd data={{
@@ -52,15 +57,20 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <figure className="art-cover"><Foto k={p.cover} alt={p.title} fill priority sizes="(max-width:1300px) 100vw, 1240px" /></figure>
           <div className="art-b">
             <aside className="art-side">
+              <Toc items={toc} />
               <Share url={url} title={p.title} />
               {p.reel && <a className="btn btn-ink" href={p.reel} target="_blank" rel="noopener noreferrer">Ver el reel ↗</a>}
             </aside>
             <div className="prose">
               {p.body.map((b, i) =>
-                "h" in b ? <h2 key={i}>{b.h}</h2>
+                "h" in b ? <h2 key={i} id={slug(b.h)}>{b.h}</h2>
                 : "p" in b ? <p key={i}>{b.p}</p>
                 : "ul" in b ? <ul key={i}>{b.ul.map(x => <li key={x}>{x}</li>)}</ul>
                 : <p key={i} className="nt">{b.note}</p>)}
+              <nav className="pn" aria-label="Más artículos">
+                {older ? <Link href={`/blog/${older.slug}`}><span className="mono">← Anterior</span><b>{older.title}</b></Link> : <span />}
+                {newer ? <Link className="nx" href={`/blog/${newer.slug}`}><span className="mono">Siguiente →</span><b>{newer.title}</b></Link> : <span />}
+              </nav>
             </div>
           </div>
         </div>

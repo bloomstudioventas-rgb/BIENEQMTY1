@@ -7,6 +7,7 @@ import Tiers from "@/components/Tiers";
 import { CLINIC, TIERS, WA } from "@/lib/data";
 import JsonLd from "@/components/JsonLd";
 import Countdown from "@/components/Countdown";
+import AddToCalendar from "@/components/AddToCalendar";
 import { SITE, abs } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/clinicas" }, title: "Clínicas", description: "Clínica Barefoot Integral: dos días de teoría y práctica con caballos reales, presencial en Monterrey o en línea." };
@@ -99,6 +100,7 @@ export default function Clinicas() {
           <Countdown compact />
           <Pill dot>Inscripciones abiertas</Pill><Pill>{CLINIC.dates}</Pill><Pill>Sede {CLINIC.place}</Pill><Pill>Presencial o en línea</Pill>
           <a className="btn btn-lime" href="#planes" style={{ marginTop: 8 }}>Ver planes <Arrow /></a>
+          <AddToCalendar />
         </>} />
 
       <section className="sec paper grid-bg" id="planes">

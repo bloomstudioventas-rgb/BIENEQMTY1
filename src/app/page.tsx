@@ -9,6 +9,7 @@ import Strip from "@/components/Strip";
 import { Foto } from "@/components/Foto";
 import type { FotoKey } from "@/lib/photos";
 import Countdown from "@/components/Countdown";
+import AddToCalendar from "@/components/AddToCalendar";
 import PostCard from "@/components/PostCard";
 import { POSTS } from "@/lib/posts";
 import { CLINIC } from "@/lib/data";
@@ -193,6 +194,7 @@ export default function Home() {
                 <div><dt>Duración</dt><dd>16 horas</dd></div>
               </dl>
               <div style={{ margin: "26px 0 8px" }}><Countdown /></div>
+              <AddToCalendar />
               <ul>
                 <li>Anatomía funcional del casco</li>
                 <li>Práctica supervisada con caballos</li>

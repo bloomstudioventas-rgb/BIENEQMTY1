@@ -12,6 +12,11 @@ const TIMES = ["09:00", "10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "1
 const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 const DIA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const STEPS = ["Modalidad", "Fecha y hora", "Tus datos", "Confirmar"];
+const DRAFT = "bq-cita";
+const PREP: Record<Mode, string[]> = {
+  presencial: ["Caballo limpio y con los cascos secos", "Un espacio plano y firme para verlo caminar", "Historial de herrajes o tratamientos, si lo tienes"],
+  online: ["Video del caballo caminando de frente, de lado y de espaldas", "Fotos de los cuatro cascos (de lado y por abajo)", "Radiografías, si las tienes", "Buena conexión y el teléfono cargado"],
+};
 const fmt = (d: Date) => `${DIA[d.getDay()]} ${d.getDate()} de ${MES[d.getMonth()]}`;
 const lineBtn = { color: "var(--ink)", borderColor: "rgba(11,38,24,.3)" };
 const Lime = ({ children }: { children: React.ReactNode }) => <span style={{ color: "var(--lime-d)" }}>{children}</span>;
@@ -43,7 +48,17 @@ export default function Booking() {
     setToday(t); setView(new Date(t.getFullYear(), t.getMonth(), 1));
     if (location.hash === "#videollamada") setMode("online");
     if (location.hash === "#presencial") setMode("presencial");
+    try {
+      const d = JSON.parse(sessionStorage.getItem(DRAFT) || "null");
+      if (d?.form) setForm(f => ({ ...f, ...d.form }));
+      if (d?.mode && !location.hash) setMode(d.mode);
+    } catch {}
   }, []);
+
+  // Guarda el borrador en esta pestaña para no perder lo escrito si se recarga.
+  useEffect(() => {
+    try { sessionStorage.setItem(DRAFT, JSON.stringify({ mode, form })); } catch {}
+  }, [mode, form]);
 
   useEffect(() => {
     if (first.current) { first.current = false; return; }
@@ -161,7 +176,12 @@ export default function Booking() {
     <div className="book">
       <div>
         <div className="steps">
-          {STEPS.map((t, i) => <span key={t} className={i + 1 === step ? "on" : i + 1 < step ? "ok" : ""}>{String(i + 1).padStart(2, "0")} · {t}</span>)}
+          {STEPS.map((t, i) => {
+            const label = `${String(i + 1).padStart(2, "0")} · ${t}`;
+            return i + 1 < step
+              ? <button key={t} type="button" className="ok" onClick={() => setStep(i + 1)} aria-label={`Volver a ${t}`}>✓ {label}</button>
+              : <span key={t} className={i + 1 === step ? "on" : ""} aria-current={i + 1 === step ? "step" : undefined}>{label}</span>;
+          })}
         </div>
         <div className="panel" ref={panel}>{body}</div>
       </div>
@@ -174,6 +194,12 @@ export default function Booking() {
         <div><span>Caballo</span><span>{form.horse || "—"}</span></div>
         <div><span>Inversión</span><span>{m ? m.p : "—"}</span></div>
         <p className="note">La cita se confirma por WhatsApp. Sin cargos hasta confirmar.</p>
+        {mode && (
+          <div className="prep">
+            <span className="mono lime">Ten listo</span>
+            <ul>{PREP[mode].map(x => <li key={x}>{x}</li>)}</ul>
+          </div>
+        )}
       </aside>
     </div>
   );
