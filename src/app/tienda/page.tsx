@@ -2,13 +2,27 @@ import type { Metadata } from "next";
 import { Cta, PageHero, Pill } from "@/components/blocks";
 import { Tool } from "@/components/art";
 import Shop from "@/components/Shop";
-import { waLink } from "@/lib/data";
+import { PRODUCTS, waLink } from "@/lib/data";
+import JsonLd from "@/components/JsonLd";
+import { FOTOS } from "@/lib/photos";
+import { SITE, abs } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Tienda", description: "Herramientas profesionales para el cuidado del casco: hoofpick, escofina, navaja doble y pinzas One-Touch." };
+export const metadata: Metadata = { alternates: { canonical: "/tienda" }, title: "Tienda", description: "Herramientas profesionales para el cuidado del casco: hoofpick, escofina, navaja doble y pinzas One-Touch." };
 
 export default function Tienda() {
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "ItemList",
+        itemListElement: PRODUCTS.map((p, i) => ({
+          "@type": "ListItem", position: i + 1,
+          item: {
+            "@type": "Product", name: p.name, description: p.desc, brand: { "@type": "Brand", name: SITE.name },
+            ...(p.photos ? { image: abs(FOTOS[p.photos[0]].src) } : { image: abs("/tienda/opengraph-image.jpg") }),
+            offers: { "@type": "Offer", price: p.price, priceCurrency: "MXN", availability: "https://schema.org/InStock", url: abs(`/tienda#${p.id}`) },
+          },
+        })),
+      }} />
       <PageHero crumb="Tienda" title={<>Herramientas <span className="lime">de precisión.</span></>}
         lead="Seleccionadas y probadas en campo por nuestro equipo. Lo mismo que usamos en cada recorte, ahora en tus manos."
         side={<><Pill dot>Envíos a todo México</Pill><Pill>Pedido y pago por WhatsApp</Pill></>}

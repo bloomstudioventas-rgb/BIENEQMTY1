@@ -3,7 +3,7 @@ import { PageHero, Pill } from "@/components/blocks";
 import Booking from "@/components/Booking";
 import { Foto } from "@/components/Foto";
 
-export const metadata: Metadata = { title: "Citas", description: "Agenda una clínica personalizada en Monterrey o una evaluación por videollamada con José Manuel Luna." };
+export const metadata: Metadata = { alternates: { canonical: "/citas" }, title: "Citas", description: "Agenda una clínica personalizada en Monterrey o una evaluación por videollamada con José Manuel Luna." };
 
 export default function Citas() {
   return (

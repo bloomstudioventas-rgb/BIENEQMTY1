@@ -6,7 +6,7 @@ import Download from "@/components/Download";
 import { Foto } from "@/components/Foto";
 import { waLink } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Ebooks y guías", description: "Guías gratuitas de José Manuel Luna: Los 5 pilares del barefoot y Etología y necesidades básicas." };
+export const metadata: Metadata = { alternates: { canonical: "/ebooks" }, title: "Ebooks y guías", description: "Guías gratuitas de José Manuel Luna: Los 5 pilares del barefoot y Etología y necesidades básicas." };
 
 /* Para activar la descarga directa, copia el PDF a /public/ebooks/ y escribe su nombre en `file`. */
 const BOOKS = [

@@ -3,12 +3,21 @@ import { Cta, PageHero, Pill } from "@/components/blocks";
 import { Arrow } from "@/components/icons";
 import { COURSES, waLink } from "@/lib/data";
 import { Foto } from "@/components/Foto";
+import JsonLd from "@/components/JsonLd";
+import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Academia", description: "Bieneq Academy: cursos en línea de anatomía del casco y Barefoot Integral, a tu ritmo." };
+export const metadata: Metadata = { alternates: { canonical: "/academia" }, title: "Academia", description: "Bieneq Academy: cursos en línea de anatomía del casco y Barefoot Integral, a tu ritmo." };
 
 export default function Academia() {
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "ItemList",
+        itemListElement: COURSES.map((c, i) => ({
+          "@type": "ListItem", position: i + 1,
+          item: { "@type": "Course", name: c.title, description: c.desc, inLanguage: "es", provider: { "@type": "Organization", name: SITE.name, sameAs: SITE.url } },
+        })),
+      }} />
       <PageHero crumb="Academia" title={<>Bieneq <span className="lime">Academy.</span></>}
         lead="Cursos en línea para entender el casco y acompañar mejor a tu caballo. Aprende a tu ritmo, desde cualquier lugar, con el método de José Manuel Luna."
         side={<><Pill dot>100% en línea</Pill><Pill>A tu ritmo</Pill><Pill>{COURSES.length} programas</Pill><a className="btn btn-lime" href="#cursos" style={{ marginTop: 8 }}>Ver cursos <Arrow /></a></>} />

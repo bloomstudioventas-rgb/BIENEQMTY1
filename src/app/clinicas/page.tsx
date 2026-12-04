@@ -4,9 +4,12 @@ import { Arrow } from "@/components/icons";
 import { Foto } from "@/components/Foto";
 import Gallery, { type GalGroup } from "@/components/Gallery";
 import Tiers from "@/components/Tiers";
-import { CLINIC } from "@/lib/data";
+import { CLINIC, TIERS, WA } from "@/lib/data";
+import JsonLd from "@/components/JsonLd";
+import Countdown from "@/components/Countdown";
+import { SITE, abs } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Clínicas", description: "Clínica Barefoot Integral: dos días de teoría y práctica con caballos reales, presencial en Monterrey o en línea." };
+export const metadata: Metadata = { alternates: { canonical: "/clinicas" }, title: "Clínicas", description: "Clínica Barefoot Integral: dos días de teoría y práctica con caballos reales, presencial en Monterrey o en línea." };
 
 const DAYS = [
   { d: CLINIC.day1, h: "Teoría y biomecánica", s: [["10:00", "Bienvenida y fundamentos", "Introducción al sistema barefoot y anatomía básica."], ["13:00", "Comida", "Espacio para convivir; comida incluida en planes presenciales."], ["14:00", "Taller práctico", "Evaluación de aplomos y primeras prácticas con herramientas."], ["17:00", "Cierre de jornada", "Preguntas y reflexiones del primer día."]] },
@@ -77,9 +80,23 @@ const pastBorder = { borderColor: "rgba(239,233,220,.2)" };
 export default function Clinicas() {
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "Event", name: CLINIC.name, startDate: CLINIC.start, endDate: CLINIC.end,
+        eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
+        description: "Dos días de teoría y práctica con caballos reales sobre el sistema barefoot y el cuidado del casco, con José Manuel Luna.",
+        image: abs("/clinicas/opengraph-image.jpg"),
+        location: [
+          { "@type": "Place", name: "Instalaciones Bieneq", address: { "@type": "PostalAddress", addressLocality: "Monterrey", addressRegion: "Nuevo León", addressCountry: "MX" } },
+          { "@type": "VirtualLocation", url: abs("/clinicas") },
+        ],
+        organizer: { "@type": "Organization", name: SITE.name, url: SITE.url },
+        performer: { "@type": "Person", name: "José Manuel Luna" },
+        offers: [...TIERS.presencial, ...TIERS.online].map(t => ({ "@type": "Offer", name: t.n, price: t.p, priceCurrency: "MXN", availability: "https://schema.org/InStock", url: `https://wa.me/${WA}` })),
+      }} />
       <PageHero crumb="Clínicas" title={<>Clínica <span className="lime">Barefoot</span> Integral</>}
         lead="Dos días intensivos que combinan teoría científica con práctica real en pista. Nuestra clínica insignia, diseñada para transformar tu forma de ver el casco."
         side={<>
+          <Countdown compact />
           <Pill dot>Inscripciones abiertas</Pill><Pill>{CLINIC.dates}</Pill><Pill>Sede {CLINIC.place}</Pill><Pill>Presencial o en línea</Pill>
           <a className="btn btn-lime" href="#planes" style={{ marginTop: 8 }}>Ver planes <Arrow /></a>
         </>} />

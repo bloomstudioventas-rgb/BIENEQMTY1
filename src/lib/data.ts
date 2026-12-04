@@ -63,6 +63,9 @@ export const CLINIC = {
   day1: "Sábado 6",
   day2: "Domingo 7",
   place: "Monterrey, N.L.",
+  /** Inicio y fin (hora de Monterrey) para la cuenta regresiva y Google. */
+  start: "2027-02-06T10:00:00-06:00",
+  end: "2027-02-07T18:00:00-06:00",
 };
 export const TIERS: Record<"presencial" | "online", Tier[]> = {
   presencial: [

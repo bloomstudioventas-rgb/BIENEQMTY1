@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { cart, cartCount, useCart } from "@/lib/cart";
 import { Bag } from "./icons";
 
-export const PAGES: [string, string][] = [["/", "Inicio"], ["/clinicas", "Clínicas"], ["/academia", "Academia"], ["/tienda", "Tienda"], ["/ebooks", "Ebooks"]];
+export const PAGES: [string, string][] = [["/", "Inicio"], ["/clinicas", "Clínicas"], ["/academia", "Academia"], ["/tienda", "Tienda"], ["/ebooks", "Ebooks"], ["/blog", "Blog"]];
 
 export default function Nav() {
   const path = usePathname();
@@ -14,11 +14,15 @@ export default function Nav() {
   const { items } = useCart();
   const n = cartCount(items);
   const prog = useRef<HTMLDivElement>(null);
+  const [hidden, setHidden] = useState(false);
 
+  // Barra de progreso de lectura + el menú se esconde al bajar y reaparece al subir.
   useEffect(() => {
+    let last = scrollY;
     const on = () => {
-      const h = document.documentElement;
-      if (prog.current) prog.current.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
+      const h = document.documentElement, y = h.scrollTop;
+      if (prog.current) prog.current.style.transform = `scaleX(${y / Math.max(1, h.scrollHeight - h.clientHeight)})`;
+      if (Math.abs(y - last) > 6) { setHidden(y > last && y > 260); last = y; }
     };
     on();
     addEventListener("scroll", on, { passive: true });
@@ -26,10 +30,19 @@ export default function Nav() {
   }, [path]);
 
   const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    addEventListener("keydown", esc);
+    document.body.classList.add("menu-open");
+    return () => { removeEventListener("keydown", esc); document.body.classList.remove("menu-open"); };
+  }, [open]);
   return (
     <>
       <div className="progress" ref={prog} />
-      <header className="nav">
+      <div className={"mnav-bg" + (open ? " on" : "")} onClick={close} />
+      <header className={"nav" + (hidden && !open ? " hide" : "")}>
         <div className="wrap">
           <div className="bar">
             <Link href="/" aria-label="BieneqMty, inicio" onClick={close}>
@@ -37,7 +50,7 @@ export default function Nav() {
             </Link>
             <ul>
               {PAGES.map(([h, l]) => (
-                <li key={h}><Link href={h} aria-current={path === h ? "page" : undefined}>{l}</Link></li>
+                <li key={h}><Link href={h} aria-current={path === h || (h !== "/" && path.startsWith(h + "/")) ? "page" : undefined}>{l}</Link></li>
               ))}
             </ul>
             <button className="cart-b" aria-label="Abrir carrito" onClick={() => cart.open()}>

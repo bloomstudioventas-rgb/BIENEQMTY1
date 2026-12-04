@@ -48,7 +48,9 @@ export default function Gallery({ groups, dark }: { groups: GalGroup[]; dark?: b
               <span className="mono">{String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")} · {cur.alt}</span>
               <button className="x" aria-label="Cerrar" onClick={() => dlg.current?.close()}><Close /></button>
             </div>
-            <div className="lb-img">
+            <div className="lb-img"
+              onPointerDown={e => { (e.currentTarget as HTMLElement).dataset.x = String(e.clientX); }}
+              onPointerUp={e => { const x0 = Number((e.currentTarget as HTMLElement).dataset.x); const dx = e.clientX - x0; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); }}>
               <Image key={cur.k} src={FOTOS[cur.k].src} alt={cur.alt} fill sizes="100vw" style={{ objectFit: "contain" }} />
             </div>
             <button className="lb-n prev" aria-label="Anterior" onClick={() => go(-1)}>‹</button>

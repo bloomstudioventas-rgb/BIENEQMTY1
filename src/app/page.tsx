@@ -8,6 +8,9 @@ import Compare from "@/components/Compare";
 import Strip from "@/components/Strip";
 import { Foto } from "@/components/Foto";
 import type { FotoKey } from "@/lib/photos";
+import Countdown from "@/components/Countdown";
+import PostCard from "@/components/PostCard";
+import { POSTS } from "@/lib/posts";
 import { CLINIC } from "@/lib/data";
 
 const TESTIMONIALS: [string, string, string, FotoKey][] = [
@@ -189,6 +192,7 @@ export default function Home() {
                 <div><dt>Sede</dt><dd>Instalaciones Bieneq, Monterrey</dd></div>
                 <div><dt>Duración</dt><dd>16 horas</dd></div>
               </dl>
+              <div style={{ margin: "26px 0 8px" }}><Countdown /></div>
               <ul>
                 <li>Anatomía funcional del casco</li>
                 <li>Práctica supervisada con caballos</li>
@@ -242,6 +246,19 @@ export default function Home() {
               </a>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* BLOG */}
+      <section className="sec paper home-blog" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="head rv">
+            <span className="num">Lámina 09</span>
+            <h2 className="disp">Aprende <span style={{ color: "var(--lime-d)" }}>gratis.</span></h2>
+            <p>Lo que compartimos en los reels, explicado con calma en el blog.</p>
+          </div>
+          <div className="posts">{POSTS.slice(0, 3).map(p => <PostCard key={p.slug} p={p} />)}</div>
+          <div style={{ marginTop: 28 }}><Link className="btn btn-ink" href="/blog">Ver todos los artículos <Arrow /></Link></div>
         </div>
       </section>
 
