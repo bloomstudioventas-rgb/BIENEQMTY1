@@ -31,7 +31,7 @@ export default function Reels() {
       <div className="reels" ref={rl} tabIndex={0} aria-label="Reels más vistos"
         onKeyDown={e => { if (e.key === "ArrowRight") by(1); if (e.key === "ArrowLeft") by(-1); }}>
         {REELS.map(([t, v, l, ph], i) => (
-          <a className="reel" href={l} key={l} target="_blank" rel="noopener noreferrer">
+          <a className="reel" href={l} key={l} target="_blank" rel="noopener noreferrer" data-tilt="8" data-glare="">
             {ph ? <span className="bg ph"><Foto k={ph} alt="" fill sizes="290px" /></span> : <svg className="bg" viewBox="-10 -10 420 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <g className="hoof" dangerouslySetInnerHTML={{ __html: hoofSVG(i === 4 ? 1 : 0.25 + i * 0.2) }} />
             </svg>}

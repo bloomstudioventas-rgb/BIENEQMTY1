@@ -38,14 +38,15 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="hero grid-bg" id="inicio">
+      <section className="hero grid-bg" id="inicio" data-spot="">
+        <div className="spot" />
         <div className="wrap">
           <div>
             <Link className="kick" href="/clinicas"><b>{CLINIC.short}</b> {CLINIC.name} · Monterrey</Link>
             <h1 className="disp">El casco es el <span className="lime">segundo</span> <span className="o">corazón</span> del caballo.</h1>
             <p className="lead">Podología equina y sistema barefoot con José Manuel Luna. Rehabilitamos, enseñamos y equipamos a quienes cuidan caballos en serio.</p>
             <div className="ctas">
-              <Link className="btn btn-lime" href="/citas">Agendar evaluación <Arrow /></Link>
+              <Link className="btn btn-lime" href="/citas" data-magnet="">Agendar evaluación <Arrow /></Link>
               <a className="btn btn-line" href="#casco">Ver la transformación</a>
             </div>
           </div>
@@ -155,15 +156,15 @@ export default function Home() {
             <p>Herramientas profesionales, cursos a tu ritmo y guías gratuitas para empezar hoy.</p>
           </div>
           <div className="feat rv">
-            <Link href="/tienda" style={{ background: "var(--ink)", color: "var(--bone)" }}>
+            <Link data-tilt="8" data-glare="" href="/tienda" style={{ background: "var(--ink)", color: "var(--bone)" }}>
               <Tool k="rasp" className="t" />
               <span className="mono" style={{ color: "var(--lime)" }}>Tienda · desde $1,249</span><b>Herramientas de precisión</b><span>Hoofpick, escofina, navaja doble y pinzas One-Touch.</span>
             </Link>
-            <Link href="/academia" style={{ background: "var(--lime)", color: "var(--g9)" }}>
+            <Link data-tilt="8" data-glare="" href="/academia" style={{ background: "var(--lime)", color: "var(--g9)" }}>
               <svg className="t" viewBox="-10 -10 420 460" aria-hidden="true"><Hoof /></svg>
               <span className="mono">Academia · 3 programas</span><b>Cursos en línea</b><span>De anatomía del casco a Barefoot Integral Pro con mentoría.</span>
             </Link>
-            <Link href="/ebooks" style={{ background: "var(--bone2)", color: "var(--ink)" }}>
+            <Link data-tilt="8" data-glare="" href="/ebooks" style={{ background: "var(--bone2)", color: "var(--ink)" }}>
               <svg className="t" viewBox="0 0 300 200" aria-hidden="true">
                 <rect x="70" y="30" width="90" height="130" rx="6" fill="#0b2618" />
                 <rect x="140" y="40" width="90" height="130" rx="6" fill="#c98632" transform="rotate(8 185 105)" />
@@ -183,7 +184,7 @@ export default function Home() {
             <h2 className="disp">Aprende con el casco <span style={{ color: "var(--lime-d)" }}>en la mano.</span></h2>
             <p>Clínicas presenciales de dos días: teoría de anatomía por la mañana y práctica supervisada con caballos reales por la tarde. Grupos reducidos.</p>
           </div>
-          <article className="ticket rv">
+          <article className="ticket rv" data-tilt="3">
             <div className="main">
               <span className="mono lime">● Inscripciones abiertas</span>
               <h3 className="disp">{CLINIC.name}</h3>
@@ -263,14 +264,15 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="cta grid-bg" id="agendar" style={{ background: "radial-gradient(70% 80% at 50% 100%,#1b5236,var(--g9) 70%)" }}>
+      <section className="cta grid-bg" id="agendar" data-spot="" style={{ background: "radial-gradient(70% 80% at 50% 100%,#1b5236,var(--g9) 70%)" }}>
+        <div className="spot" />
         <svg className="ghost" viewBox="-10 -10 420 460" aria-hidden="true"><Hoof /></svg>
         <div className="wrap">
           <span className="mono lime" style={{ position: "relative" }}>Empecemos</span>
           <h2 className="disp" style={{ marginTop: 18 }}>¿Tu caballo cojea?<br /><span className="lime">Hablemos.</span></h2>
           <p>Agenda una evaluación presencial en Monterrey o una asesoría remota. Te decimos con claridad qué necesita tu caballo y cuánto tiempo tomará.</p>
           <div className="ctas">
-            <Link className="btn btn-lime" href="/citas">Agendar evaluación <Arrow /></Link>
+            <Link className="btn btn-lime" href="/citas" data-magnet="">Agendar evaluación <Arrow /></Link>
             <Link className="btn btn-line" href="/academia">Ver cursos en línea</Link>
           </div>
         </div>
