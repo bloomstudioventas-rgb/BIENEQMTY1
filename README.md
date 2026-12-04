@@ -28,5 +28,5 @@ npm run dev
 
 - `src/lib/data.ts`: número de WhatsApp, productos y precios, cursos, fecha y planes de la clínica.
 - `src/app/ebooks/page.tsx`: para activar la descarga directa de una guía, copia el PDF a `public/ebooks/` y escribe su nombre en `file`. Mientras no haya PDF, el botón ofrece pedirla por WhatsApp.
-- Las fotos van en los espacios marcados como «Foto · …» (por ejemplo, el del fundador en `src/app/page.tsx`).
+- Fotos: están en `public/fotos/` (optimizadas a 1800 px como máximo) y se registran en `src/lib/photos.ts` con su ancho y alto. Para agregar una, copia el `.jpg` a la carpeta que corresponda, agrégala a `photos.ts` y úsala con `<Foto k="carpeta/nombre" alt="…" />`. Las galerías de clínicas están en `src/app/clinicas/page.tsx` (constante `GALLERY`).
 - Los estilos están en `src/app/globals.css`.

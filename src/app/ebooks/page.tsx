@@ -3,6 +3,7 @@ import { Cta, PageHero, Pill } from "@/components/blocks";
 import { Arrow } from "@/components/icons";
 import { Hoof } from "@/components/art";
 import Download from "@/components/Download";
+import { Foto } from "@/components/Foto";
 import { waLink } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Ebooks y guías", description: "Guías gratuitas de José Manuel Luna: Los 5 pilares del barefoot y Etología y necesidades básicas." };
@@ -45,6 +46,14 @@ export default function Ebooks() {
                 </div>
               </div>
             ))}
+          </div>
+          <div className="author rv">
+            <figure><Foto k="jose/jose-perfil" alt="José Manuel Luna" fill sizes="180px" /></figure>
+            <div>
+              <span className="mono" style={{ color: "var(--lime-d)" }}>Sobre el autor</span>
+              <h3>José Manuel Luna</h3>
+              <p>Fundador de BieneqMty y especialista en podología equina y sistema barefoot. Escribe estas guías para que cualquier persona que cuida caballos entienda el casco y sepa cuándo pedir ayuda profesional.</p>
+            </div>
           </div>
         </div>
       </section>

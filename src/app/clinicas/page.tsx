@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Cta, PageHero, Pill } from "@/components/blocks";
 import { Arrow } from "@/components/icons";
-import { Hoof } from "@/components/art";
+import { Foto } from "@/components/Foto";
+import Gallery, { type GalGroup } from "@/components/Gallery";
 import Tiers from "@/components/Tiers";
 import { CLINIC } from "@/lib/data";
 
@@ -19,6 +20,57 @@ const FAQ = [
   ["¿Qué planes incluyen comida y constancia?", "Oyente y Practicante incluyen comida los dos días y constancia. Online VIP incluye constancia digital; Esencial y Participativo no la incluyen. Los planes en línea no incluyen alimentación, hospedaje ni traslado."],
   ["¿Qué debo llevar?", "Ganas de aprender y cuestionar lo tradicional, ropa cómoda para trabajo en campo y, si eres practicante, guantes de protección."],
 ];
+const GALLERY: GalGroup[] = [
+  { label: "Práctica", items: [
+    { k: "clinicas/practica-4", alt: "Alumnos observan el recorte de un caballo negro" },
+    { k: "clinicas/practica-1", alt: "Alumno recortando un casco" },
+    { k: "clinicas/practica-3", alt: "Práctica supervisada al aire libre" },
+    { k: "clinicas/practica-6", alt: "Alumnos alrededor de un caballo durante la práctica" },
+    { k: "clinicas/practica-2", alt: "Práctica bajo techo con dos caballos" },
+    { k: "clinicas/practica-5", alt: "Revisión de aplomos en grupo" },
+    { k: "clinicas/clinica01-practica-1", alt: "Clínica 01: práctica con un caballo negro" },
+    { k: "clinicas/clinica01-practica-2", alt: "Clínica 01: recorte supervisado" },
+    { k: "clinicas/clinica01-practica-3", alt: "Clínica 01: alumnos en la práctica" },
+    { k: "clinicas/clinica01-practica-4", alt: "Clínica 01: práctica junto a la camioneta" },
+    { k: "jose/jose-caballo-3", alt: "José Manuel Luna con un caballo palomino" },
+  ] },
+  { label: "Teoría", items: [
+    { k: "clinicas/teoria-4", alt: "Clase teórica con presentación" },
+    { k: "clinicas/teoria-2", alt: "Taller de herramientas en el aula" },
+    { k: "clinicas/teoria-3", alt: "Alumnos trabajando en la mesa del aula" },
+    { k: "clinicas/teoria-1", alt: "Explicación de anatomía con material de apoyo" },
+    { k: "clinicas/clinica01-teoria", alt: "Clínica 01: sesión teórica" },
+  ] },
+  { label: "La sede", items: [
+    { k: "sede/alberca-1", alt: "Alberca de las instalaciones" },
+    { k: "sede/terraza", alt: "Terraza techada" },
+    { k: "sede/aula-1", alt: "Aula de teoría" },
+    { k: "sede/aula-2", alt: "Aula de teoría con reconocimientos" },
+    { k: "sede/jardin-1", alt: "Jardín y alberca" },
+    { k: "sede/recamara-1", alt: "Recámara para la estancia" },
+    { k: "sede/recamara-2", alt: "Recámara con dos camas" },
+    { k: "sede/cocina", alt: "Cocina y asador" },
+    { k: "sede/terraza-2", alt: "Vista desde la terraza" },
+    { k: "sede/alberca-2", alt: "Alberca entre árboles" },
+    { k: "sede/jardin-2", alt: "Jardín junto a la alberca" },
+    { k: "sede/potrero-1", alt: "Caballos en el potrero" },
+    { k: "sede/potrero-2", alt: "Potrero con cerca" },
+    { k: "sede/casa-1", alt: "Casa principal y andador" },
+    { k: "sede/casa-2", alt: "Casa principal vista desde el jardín" },
+    { k: "sede/alberca-3", alt: "Alberca y jardín" },
+  ] },
+  { label: "Clínicas anteriores", items: [
+    { k: "clinicas/clinica01-grupo", alt: "Clínica 01, Monterrey: grupo con sus constancias" },
+    { k: "clinicas/tampico-1", alt: "Clínica Tampico: práctica junto al remolque" },
+    { k: "clinicas/tampico-2", alt: "Clínica Tampico: grupo con un caballo blanco" },
+    { k: "clinicas/tampico-3", alt: "Clínica Tampico: teoría bajo la carpa" },
+    { k: "clinicas/tampico-4", alt: "Clínica Tampico: revisión del casco" },
+    { k: "clinicas/tampico-5", alt: "Clínica Tampico: práctica en el jardín" },
+    { k: "clinicas/visita-tommy-vasquez", alt: "Visita de Tommy Vásquez al rancho" },
+  ] },
+];
+const INFO_IMG = { borderColor: "rgba(239,233,220,.2)" };
+
 const lineBorder = { borderColor: "rgba(11,38,24,.25)" };
 const pastBorder = { borderColor: "rgba(239,233,220,.2)" };
 
@@ -55,9 +107,9 @@ export default function Clinicas() {
             ))}
           </div>
           <div className="info rv" style={{ marginTop: 16 }}>
-            <div><span className="mono lime">Incluido</span><b>Kit profesional</b><span>Te prestamos herramientas Bieneq durante la clínica. Si traes las tuyas, te asesoramos sobre su uso.</span></div>
-            <div><span className="mono lime">Extra opcional</span><b>Traslado · $1,000</b><span>Transporte ida y vuelta desde el aeropuerto de Monterrey.</span></div>
-            <div><span className="mono lime">Extra opcional</span><b>Estancia · $1,500</b><span>Hospedaje premium por 2 noches dentro de nuestras instalaciones.</span></div>
+            <div style={INFO_IMG}><div className="im"><Foto k="tienda/hoofpick-2" alt="Hoofpick Bieneq limpiando un casco" fill sizes="(max-width:860px) 100vw, 33vw" /></div><span className="mono lime">Incluido</span><b>Kit profesional</b><span>Te prestamos herramientas Bieneq durante la clínica. Si traes las tuyas, te asesoramos sobre su uso.</span></div>
+            <div><div className="im"><Foto k="sede/casa-1" alt="Llegada a las instalaciones Bieneq" fill sizes="(max-width:860px) 100vw, 33vw" /></div><span className="mono lime">Extra opcional</span><b>Traslado · $1,000</b><span>Transporte ida y vuelta desde el aeropuerto de Monterrey.</span></div>
+            <div><div className="im"><Foto k="sede/recamara-1" alt="Recámara de la estancia" fill sizes="(max-width:860px) 100vw, 33vw" /></div><span className="mono lime">Extra opcional</span><b>Estancia · $1,500</b><span>Hospedaje premium por 2 noches dentro de nuestras instalaciones.</span></div>
           </div>
         </div>
       </section>
@@ -65,9 +117,9 @@ export default function Clinicas() {
       <section className="sec paper">
         <div className="wrap">
           <div className="founder" style={{ alignItems: "center" }}>
-            <div className="slot rv" style={{ background: "var(--ink)" }}>
-              <svg viewBox="-10 -10 420 460" aria-hidden="true" style={{ padding: "12%" }}><Hoof /></svg>
-              <div className="cap mono"><span>Foto · José Manuel Luna</span><span>4:5</span></div>
+            <div className="slot ph rv">
+              <Foto k="jose/jose-caballo-2" alt="José Manuel Luna con un caballo palomino" fill sizes="(max-width:900px) 100vw, 40vw" />
+              <div className="cap mono"><span>José Manuel Luna</span><span>Instructor</span></div>
             </div>
             <div className="rv">
               <span className="mono" style={{ color: "var(--lime-d)" }}>Instructor</span>
@@ -76,14 +128,25 @@ export default function Clinicas() {
               <div className="meta" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 <span className="pill" style={lineBorder}>Certificado IPPELP</span><span className="pill" style={lineBorder}>Especialista en biomecánica</span><span className="pill" style={lineBorder}>100+ casos de éxito</span>
               </div>
+              <div className="recon">
+                <figure><Foto k="sede/reconocimientos-1" alt="Pared con reconocimientos y diplomas" fill sizes="(max-width:860px) 50vw, 25vw" /><figcaption>Reconocimientos</figcaption></figure>
+                <figure><Foto k="sede/reconocimientos-2" alt="Más reconocimientos enmarcados" fill sizes="(max-width:860px) 50vw, 25vw" /></figure>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="sec paper" style={{ paddingTop: 0 }}>
+      <section className="sec grid-bg" style={{ background: "var(--g9)" }} id="galeria">
         <div className="wrap">
-          <div className="head rv"><span className="num">03 · Dudas</span><h2 className="disp">Preguntas <span style={{ color: "var(--lime-d)" }}>frecuentes.</span></h2></div>
+          <div className="head rv"><span className="num">03 · Galería</span><h2 className="disp">Así se <span className="lime">vive.</span></h2><p>Fotos reales de nuestras clínicas y de la sede en Monterrey, donde te hospedas si eliges el extra de estancia.</p></div>
+          <div className="rv"><Gallery groups={GALLERY} dark /></div>
+        </div>
+      </section>
+
+      <section className="sec paper">
+        <div className="wrap">
+          <div className="head rv"><span className="num">04 · Dudas</span><h2 className="disp">Preguntas <span style={{ color: "var(--lime-d)" }}>frecuentes.</span></h2></div>
           <div className="faq rv">
             {FAQ.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
           </div>
@@ -92,7 +155,7 @@ export default function Clinicas() {
 
       <section className="sec" style={{ background: "var(--g8)", paddingTop: "clamp(60px,7vw,100px)" }}>
         <div className="wrap">
-          <div className="head rv"><span className="num">04 · Historial</span><h2 className="disp">Clínicas <span className="lime">anteriores.</span></h2></div>
+          <div className="head rv"><span className="num">05 · Historial</span><h2 className="disp">Clínicas <span className="lime">anteriores.</span></h2></div>
           <div className="past rv" style={{ marginTop: 0 }}>
             <div style={pastBorder}><span><b>Barefoot Integral</b><small>17 y 18 oct 2026 · Monterrey</small></span><i>Realizada</i></div>
             <div style={pastBorder}><span><b>Barefoot Integral</b><small>15 y 16 ago 2026 · Monterrey</small></span><i>Realizada</i></div>

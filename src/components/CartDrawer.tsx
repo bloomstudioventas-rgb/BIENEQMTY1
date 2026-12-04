@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { PRODUCTS, money, waLink } from "@/lib/data";
 import { cart, cartTotal, useCart } from "@/lib/cart";
 import { Tool } from "./art";
+import { Foto } from "./Foto";
 import { Close, Wa } from "./icons";
 
 export default function CartDrawer() {
@@ -42,7 +43,7 @@ export default function CartDrawer() {
             const p = PRODUCTS.find(x => x.id === i.id)!;
             return (
               <div className="ci" key={i.id}>
-                <Tool k={p.draw} className="t" />
+                {p.photos ? <span className="t tp"><Foto k={p.photos[0]} alt="" fill sizes="84px" /></span> : <Tool k={p.draw} className="t" />}
                 <div>
                   <b>{p.name}</b><span>{money(p.price)}</span>
                   <div className="qty">

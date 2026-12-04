@@ -4,13 +4,29 @@ import { Hoof, Tool } from "@/components/art";
 import HeroPlate from "@/components/home/HeroPlate";
 import Transform from "@/components/home/Transform";
 import Reels from "@/components/home/Reels";
+import Compare from "@/components/Compare";
+import Strip from "@/components/Strip";
+import { Foto } from "@/components/Foto";
+import type { FotoKey } from "@/lib/photos";
 import { CLINIC } from "@/lib/data";
 
-const TESTIMONIALS: [string, string, string][] = [
-  ["Alonso Álvarez", "Apaseo el Grande, Gto.", "ClsvEWI-3CI"],
-  ["Antonio Rodríguez", "Parras, Coah.", "QUaaMzjiRB4"],
-  ["Dante Torres", "Toluca, Edo. Méx.", "rM0tBunVGdc"],
-  ["MVZ Iván Huerta", "Puebla, Pue.", "vI-gKEhcdL8"],
+const TESTIMONIALS: [string, string, string, FotoKey][] = [
+  ["Alonso Álvarez", "Apaseo el Grande, Gto.", "ClsvEWI-3CI", "testimonios/alonso-alvarez"],
+  ["Antonio Rodríguez", "Parras, Coah.", "QUaaMzjiRB4", "testimonios/antonio-rodriguez"],
+  ["Dante Torres", "Toluca, Edo. Méx.", "rM0tBunVGdc", "testimonios/dante-torres"],
+  ["MVZ Iván Huerta", "Puebla, Pue.", "vI-gKEhcdL8", "testimonios/ivan-huerta"],
+];
+const CAMPO: { k: FotoKey; alt: string }[] = [
+  { k: "campo/recorte-2", alt: "José Manuel Luna recortando un casco" },
+  { k: "campo/casco-1", alt: "Casco sostenido durante la evaluación" },
+  { k: "jose/jose-caballo-1", alt: "José Manuel Luna con un caballo" },
+  { k: "campo/recorte-1", alt: "Recorte con el casco apoyado en la pierna" },
+  { k: "campo/casco-2", alt: "Vista solar de un casco recortado" },
+  { k: "campo/recorte-3", alt: "Trabajo de recorte en el jardín" },
+  { k: "campo/escofina", alt: "Escofina en mano" },
+  { k: "campo/recorte-4", alt: "Recorte de un caballo negro" },
+  { k: "campo/casco-3", alt: "Casco recién recortado" },
+  { k: "campo/recorte-5", alt: "Revisión del casco antes del recorte" },
 ];
 const TICKER = ["Sistema barefoot", "Rehabilitación", "Biomecánica natural", "Formación profesional", "Herramientas de precisión", "Monterrey · Latam"];
 const ArrowSm = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M7 17 17 7M8 7h9v9" /></svg>;
@@ -46,6 +62,21 @@ export default function Home() {
             <p>La herradura inmoviliza el casco: los talones se cierran y la ranilla se atrofia. Sin ella, y con un recorte funcional, el casco vuelve a expandirse en cada pisada.</p>
           </div>
           <Transform />
+          <div className="head rv" style={{ marginTop: "clamp(70px,8vw,120px)" }}>
+            <span className="num">Casos reales</span>
+            <h2 className="disp">El dibujo explica. <span style={{ color: "var(--lime-d)" }}>El casco lo demuestra.</span></h2>
+            <p>Fotos de cascos de caballos que acompañamos. Desliza para comparar el antes y el después.</p>
+          </div>
+          <div className="cases" style={{ marginTop: 0 }}>
+            <figure className="case rv">
+              <Compare before="casos/caso2-antes" after="casos/caso2-despues" label="Caso 01" />
+              <figcaption><b>Caso 01</b><span>Rehabilitación · vista solar</span></figcaption>
+            </figure>
+            <figure className="case rv">
+              <Compare before="casos/caso1-antes" after="casos/caso1-despues" label="Caso 02" />
+              <figcaption><b>Caso 02</b><span>Transición barefoot · antes y después</span></figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -91,6 +122,7 @@ export default function Home() {
             <span className="num">Lámina 05</span>
             <h2 className="disp">Un ecosistema para el <span className="lime">casco.</span></h2>
           </div>
+          <div className="rv" style={{ marginBottom: "clamp(40px,5vw,70px)" }}><Strip items={CAMPO} /></div>
           <div className="svc rv">
             <Link href="/citas">
               <svg className="ic" viewBox="0 0 64 64"><path d="M32 8c-12 0-20 9-20 22 0 9 4 17 8 22h24c4-5 8-13 8-22 0-13-8-22-20-22Z" /><path d="M32 30c-4 6-6 12-6 22M32 30c4 6 6 12 6 22M24 18h16" /></svg>
@@ -180,16 +212,9 @@ export default function Home() {
       <section className="sec grid-bg" style={{ background: "var(--g8)" }}>
         <div className="wrap">
           <div className="founder">
-            <div className="slot rv" aria-label="Espacio para foto de José Manuel Luna">
-              <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <g fill="none" stroke="rgba(239,233,220,.22)" strokeWidth="1.5">
-                  <path d="M120 470c10-90 30-150 70-190-40-10-80-40-90-90 30 10 50 6 70-10-10-40 0-90 40-120 10 20 30 30 50 30 60 0 110 60 110 150 0 90-40 150-40 230" />
-                  <path d="M232 60c20-30 50-40 70-40-10 20-10 40 0 60" />
-                  <circle cx="262" cy="150" r="7" />
-                  <path d="M180 120c-30 10-60 30-80 60M170 200c-20 0-40 0-60-6" />
-                </g>
-              </svg>
-              <div className="cap mono"><span>Foto · José Manuel Luna</span><span>4:5</span></div>
+            <div className="slot ph rv">
+              <Foto k="jose/jose-sombrero" alt="José Manuel Luna junto a un caballo palomino" fill sizes="(max-width:900px) 100vw, 40vw" style={{ objectPosition: "50% 30%" }} />
+              <div className="cap mono"><span>José Manuel Luna</span><span>Monterrey, N.L.</span></div>
             </div>
             <div className="rv">
               <span className="mono lime">Quién está detrás</span>
@@ -211,9 +236,9 @@ export default function Home() {
             <p>Alumnos de nuestras clínicas, en video.</p>
           </div>
           <div className="tst rv">
-            {TESTIMONIALS.map(([n, p, v]) => (
+            {TESTIMONIALS.map(([n, p, v, f]) => (
               <a key={v} href={`https://www.youtube.com/watch?v=${v}`} target="_blank" rel="noopener noreferrer">
-                <span className="pl"><Play /></span><span><b>{n}</b><span>{p}</span></span><span className="yt">Ver en YouTube ↗</span>
+                <span className="av"><Foto k={f} alt={`${n} con su constancia de la clínica`} fill sizes="96px" style={{ objectPosition: "50% 22%" }} /><span className="pl"><Play /></span></span><span><b>{n}</b><span>{p}</span></span><span className="yt">Ver en YouTube ↗</span>
               </a>
             ))}
           </div>

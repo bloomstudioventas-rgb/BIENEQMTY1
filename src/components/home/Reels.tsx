@@ -2,12 +2,14 @@
 import { useRef } from "react";
 import { hoofSVG } from "@/lib/hoof";
 import { Arrow, Play } from "../icons";
+import { Foto } from "../Foto";
+import type { FotoKey } from "@/lib/photos";
 
-const REELS: [string, string, string][] = [
-  ["No recortar ni raspar la pared del casco", "376K", "https://www.instagram.com/reel/DT4e7whDiWD/"],
-  ["No cortar las vibrisas", "74K", "https://www.instagram.com/reel/DTwiZgMgPqy/"],
-  ["¿Qué es el barefoot?", "12K", "https://www.instagram.com/reel/DO-GYM9gJmP/"],
-  ["Las caballerizas y sus efectos", "10K", "https://www.instagram.com/reel/DOXoCJhDhBF/"],
+const REELS: [string, string, string, FotoKey?][] = [
+  ["No recortar ni raspar la pared del casco", "376K", "https://www.instagram.com/reel/DT4e7whDiWD/", "reels/no-recortar"],
+  ["No cortar las vibrisas", "74K", "https://www.instagram.com/reel/DTwiZgMgPqy/", "reels/vibrisas"],
+  ["¿Qué es el barefoot?", "12K", "https://www.instagram.com/reel/DO-GYM9gJmP/", "reels/barefoot"],
+  ["Las caballerizas y sus efectos", "10K", "https://www.instagram.com/reel/DOXoCJhDhBF/", "reels/caballerizas"],
   ["Ver todos los reels", "→", "https://www.instagram.com/bieneqmty/reels/"],
 ];
 
@@ -28,11 +30,11 @@ export default function Reels() {
       </div>
       <div className="reels" ref={rl} tabIndex={0} aria-label="Reels más vistos"
         onKeyDown={e => { if (e.key === "ArrowRight") by(1); if (e.key === "ArrowLeft") by(-1); }}>
-        {REELS.map(([t, v, l], i) => (
+        {REELS.map(([t, v, l, ph], i) => (
           <a className="reel" href={l} key={l} target="_blank" rel="noopener noreferrer">
-            <svg className="bg" viewBox="-10 -10 420 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            {ph ? <span className="bg ph"><Foto k={ph} alt="" fill sizes="290px" /></span> : <svg className="bg" viewBox="-10 -10 420 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <g className="hoof" dangerouslySetInnerHTML={{ __html: hoofSVG(i === 4 ? 1 : 0.25 + i * 0.2) }} />
-            </svg>
+            </svg>}
             <div className="v">{v}<small>{i === 4 ? "@bieneqmty" : "reproducciones"}</small></div>
             <div><h4>{t}</h4><div className="play" style={{ marginTop: 16 }}>{i === 4 ? <Arrow size={20} /> : <Play />}</div></div>
           </a>

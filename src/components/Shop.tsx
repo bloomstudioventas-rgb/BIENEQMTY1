@@ -4,6 +4,7 @@ import { PRODUCTS, type Product } from "@/lib/data";
 import { cart } from "@/lib/cart";
 import { Tool } from "./art";
 import { Arrow, Close } from "./icons";
+import { Foto } from "./Foto";
 
 type Order = "dest" | "asc" | "desc";
 const ORDERS: [Order, string][] = [["dest", "Destacados"], ["asc", "Menor precio"], ["desc", "Mayor precio"]];
@@ -12,13 +13,14 @@ const lineBtn = { color: "var(--ink)", borderColor: "rgba(11,38,24,.3)" };
 export default function Shop() {
   const [o, setO] = useState<Order>("dest");
   const [sel, setSel] = useState<Product | null>(null);
+  const [ph, setPh] = useState(0);
   const dlg = useRef<HTMLDialogElement>(null);
 
   const list = [...PRODUCTS];
   if (o === "asc") list.sort((a, b) => a.price - b.price);
   if (o === "desc") list.sort((a, b) => b.price - a.price);
 
-  const openP = (p: Product) => { setSel(p); dlg.current?.showModal(); };
+  const openP = (p: Product) => { setSel(p); setPh(0); dlg.current?.showModal(); };
   const closeP = () => dlg.current?.close();
 
   useEffect(() => {
@@ -43,9 +45,9 @@ export default function Shop() {
       <div className="shop">
         {list.map(p => (
           <article className="prod rv in" key={p.id} id={p.id}>
-            <button className="pic" onClick={() => openP(p)} aria-label={`Ver detalle de ${p.name}`}>
+            <button className={"pic" + (p.photos ? " ph" : "")} onClick={() => openP(p)} aria-label={`Ver detalle de ${p.name}`}>
               <span className="tg">{p.tag}</span>
-              <Tool k={p.draw} />
+              {p.photos ? <Foto k={p.photos[0]} alt={p.name} fill sizes="(max-width:900px) 100vw, 50vw" /> : <Tool k={p.draw} />}
               <span className="fig">Fig. {String(PRODUCTS.indexOf(p) + 1).padStart(2, "0")}</span>
             </button>
             <div className="body">
@@ -65,7 +67,16 @@ export default function Shop() {
       <dialog ref={dlg} aria-label="Detalle del producto" onClick={e => { if (e.target === dlg.current) closeP(); }}>
         {sel && (
           <div className="pd">
-            <div className="pic"><Tool k={sel.draw} /></div>
+            {sel.photos ? (
+              <div className="pic phs">
+                <div className="main"><Foto k={sel.photos[ph] ?? sel.photos[0]} alt={`${sel.name}, foto ${ph + 1}`} fill sizes="(max-width:900px) 100vw, 50vw" /></div>
+                <div className="thumbs">
+                  {sel.photos.map((k, j) => (
+                    <button key={k} aria-pressed={ph === j} aria-label={`Ver foto ${j + 1}`} onClick={() => setPh(j)}><Foto k={k} alt="" fill sizes="64px" /></button>
+                  ))}
+                </div>
+              </div>
+            ) : <div className="pic"><Tool k={sel.draw} /></div>}
             <div className="in">
               <button className="x dclose" aria-label="Cerrar" onClick={closeP}><Close /></button>
               <span className="mono" style={{ color: "var(--lime-d)" }}>{sel.tag}</span>

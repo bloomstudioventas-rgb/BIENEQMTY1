@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cta, PageHero, Pill } from "@/components/blocks";
 import { Arrow } from "@/components/icons";
 import { COURSES, waLink } from "@/lib/data";
+import { Foto } from "@/components/Foto";
 
 export const metadata: Metadata = { title: "Academia", description: "Bieneq Academy: cursos en línea de anatomía del casco y Barefoot Integral, a tu ritmo." };
 
@@ -49,6 +50,10 @@ export default function Academia() {
             <div><span className="mono lime">Paso 1</span><b>Crea tu cuenta</b><span>Te inscribes al programa y recibes acceso a tu aula digital.</span></div>
             <div><span className="mono lime">Paso 2</span><b>Estudia a tu ritmo</b><span>Lecciones cortas en video, presentaciones y ejercicios de observación.</span></div>
             <div><span className="mono lime">Paso 3</span><b>Aplica y consulta</b><span>Registra observaciones de tu caballo y aprende cuándo pedir ayuda profesional.</span></div>
+          </div>
+          <div className="pair rv">
+            <figure><Foto k="clinicas/teoria-4" alt="José Manuel Luna dando una clase con presentación" fill sizes="(max-width:860px) 100vw, 55vw" /></figure>
+            <figure><Foto k="campo/casco-1" alt="Observación de un casco durante una evaluación" fill sizes="(max-width:860px) 100vw, 45vw" /></figure>
           </div>
           <p className="note" style={{ marginTop: 40, color: "rgba(239,233,220,.6)" }}>Los cursos son educativos y no sustituyen la valoración de un veterinario o profesional del casco.</p>
         </div>
