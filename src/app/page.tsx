@@ -140,7 +140,7 @@ export default function Home() {
             </Link>
             <Link href="/tienda">
               <svg className="ic" viewBox="0 0 64 64"><path d="M10 50 40 20M36 14l14 14M44 8l12 12-6 6-12-12 6-6Z" /><path d="M14 44l6 6M18 40l6 6M22 36l6 6" /></svg>
-              <h3>Tienda</h3><p>Escofinas, cuchillas y herramientas profesionales seleccionadas por nuestro equipo.</p>
+              <h3>Tienda</h3><p>Herramientas profesionales y, muy pronto, Barefoot Essentials: el mineral esencial para el barefoot.</p>
               <span className="arr"><ArrowSm /></span>
             </Link>
           </div>

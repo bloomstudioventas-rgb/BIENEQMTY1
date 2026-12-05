@@ -16,7 +16,7 @@ function load() {
   loaded = true;
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "[]");
-    if (Array.isArray(v)) state = { ...state, items: v.filter(i => PRODUCTS.some(p => p.id === i?.id) && i.q > 0) };
+    if (Array.isArray(v)) state = { ...state, items: v.filter(i => PRODUCTS.some(p => p.id === i?.id && p.price != null) && i.q > 0) };
   } catch {}
 }
 function set(next: Partial<State>) {
@@ -28,6 +28,7 @@ function set(next: Partial<State>) {
 export const cart = {
   add(id: string, q = 1) {
     load();
+    if (PRODUCTS.find(p => p.id === id)?.price == null) return;
     const has = state.items.some(i => i.id === id);
     set({ items: has ? state.items.map(i => (i.id === id ? { ...i, q: i.q + q } : i)) : [...state.items, { id, q }], open: true });
   },

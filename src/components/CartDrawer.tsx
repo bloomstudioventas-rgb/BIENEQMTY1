@@ -21,7 +21,7 @@ export default function CartDrawer() {
 
   const total = cartTotal(items);
   const msg = "Hola BieneqMty, quiero hacer este pedido:\n" +
-    items.map(i => { const p = PRODUCTS.find(x => x.id === i.id)!; return `• ${i.q} × ${p.name} (${money(p.price)})`; }).join("\n") +
+    items.map(i => { const p = PRODUCTS.find(x => x.id === i.id)!; return `• ${i.q} × ${p.name} (${money(p.price ?? 0)})`; }).join("\n") +
     `\nTotal: ${money(total)}`;
 
   return (
@@ -45,7 +45,7 @@ export default function CartDrawer() {
               <div className="ci" key={i.id}>
                 {p.photos ? <span className="t tp"><Foto k={p.photos[0]} alt="" fill sizes="84px" /></span> : <Tool k={p.draw} className="t" />}
                 <div>
-                  <b>{p.name}</b><span>{money(p.price)}</span>
+                  <b>{p.name}</b><span>{money(p.price ?? 0)}</span>
                   <div className="qty">
                     <button aria-label="Quitar uno" onClick={() => cart.setQ(i.id, i.q - 1)}>−</button>
                     <output>{i.q}</output>

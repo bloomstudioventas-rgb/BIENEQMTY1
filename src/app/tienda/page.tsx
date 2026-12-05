@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { FOTOS } from "@/lib/photos";
 import { SITE, abs } from "@/lib/site";
 
-export const metadata: Metadata = { alternates: { canonical: "/tienda" }, title: "Tienda", description: "Herramientas profesionales para el cuidado del casco: hoofpick, escofina, navaja doble y pinzas One-Touch." };
+export const metadata: Metadata = { alternates: { canonical: "/tienda" }, title: "Tienda", description: "Herramientas profesionales para el cuidado del casco y Barefoot Essentials, el suplemento mineral para el sistema barefoot." };
 
 export default function Tienda() {
   return (
@@ -19,13 +19,13 @@ export default function Tienda() {
           item: {
             "@type": "Product", name: p.name, description: p.desc, brand: { "@type": "Brand", name: SITE.name },
             ...(p.photos ? { image: abs(FOTOS[p.photos[0]].src) } : { image: abs("/tienda/opengraph-image.jpg") }),
-            offers: { "@type": "Offer", price: p.price, priceCurrency: "MXN", availability: "https://schema.org/InStock", url: abs(`/tienda#${p.id}`) },
+            ...(p.price != null ? { offers: { "@type": "Offer", price: p.price, priceCurrency: "MXN", availability: "https://schema.org/InStock", url: abs(`/tienda#${p.id}`) } } : {}),
           },
         })),
       }} />
       <PageHero crumb="Tienda" title={<>Herramientas <span className="lime">de precisión.</span></>}
-        lead="Seleccionadas y probadas en campo por nuestro equipo. Lo mismo que usamos en cada recorte, ahora en tus manos."
-        side={<><Pill dot>Envíos a todo México</Pill><Pill>Pedido y pago por WhatsApp</Pill></>}
+        lead="Seleccionadas y probadas en campo por nuestro equipo. Lo mismo que usamos en cada recorte, ahora en tus manos. Y muy pronto: Barefoot Essentials, nuestro suplemento mineral."
+        side={<><Pill dot>Nuevo: Barefoot Essentials</Pill><Pill>Envíos a todo México</Pill><Pill>Pedido y pago por WhatsApp</Pill></>}
         art={<Tool k="nipper" className="art" style={{ color: "var(--bone)" }} />} />
       <section className="sec paper grid-bg">
         <div className="wrap">

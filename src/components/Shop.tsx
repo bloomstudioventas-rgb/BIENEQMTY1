@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { PRODUCTS, type Product } from "@/lib/data";
+import { PRODUCTS, money, waLink, type Product } from "@/lib/data";
 import { cart } from "@/lib/cart";
 import { Tool } from "./art";
 import { Arrow, Close } from "./icons";
@@ -17,8 +17,11 @@ export default function Shop() {
   const dlg = useRef<HTMLDialogElement>(null);
 
   const list = [...PRODUCTS];
-  if (o === "asc") list.sort((a, b) => a.price - b.price);
-  if (o === "desc") list.sort((a, b) => b.price - a.price);
+  // Los productos sin precio (próximamente) van al final al ordenar por precio.
+  const pr = (p: Product, d: number) => p.price ?? d;
+  if (o === "asc") list.sort((a, b) => pr(a, Infinity) - pr(b, Infinity));
+  if (o === "desc") list.sort((a, b) => pr(b, -Infinity) - pr(a, -Infinity));
+  const ask = (p: Product) => waLink(`Hola BieneqMty, me interesa ${p.name}${p.kind === "Suplemento" ? " (10 kg)" : ""}. ¿Me avisan precio y disponibilidad?`);
 
   const openP = (p: Product) => { setSel(p); setPh(0); dlg.current?.showModal(); };
   const closeP = () => dlg.current?.close();
@@ -54,10 +57,12 @@ export default function Shop() {
               <h3>{p.name}</h3>
               <p>{p.short}</p>
               <div className="row">
-                <b>${p.price.toLocaleString("es-MX")} <small>MXN</small></b>
+                {p.price != null ? <b>${p.price.toLocaleString("es-MX")} <small>MXN</small></b> : <b className="soon">Precio<br />muy pronto</b>}
                 <div style={{ display: "flex", gap: 8 }}>
                   <button className="btn btn-line" style={lineBtn} onClick={() => openP(p)}>Detalles</button>
-                  <button className="btn btn-ink" onClick={() => cart.add(p.id)}>Agregar</button>
+                  {p.price != null
+                    ? <button className="btn btn-ink" onClick={() => cart.add(p.id)}>Agregar</button>
+                    : <a className="btn btn-ink" href={ask(p)} target="_blank" rel="noopener noreferrer">Pedir informes</a>}
                 </div>
               </div>
             </div>
@@ -81,11 +86,22 @@ export default function Shop() {
               <button className="x dclose" aria-label="Cerrar" onClick={closeP}><Close /></button>
               <span className="mono" style={{ color: "var(--lime-d)" }}>{sel.tag}</span>
               <h2 className="disp">{sel.name}</h2>
-              <div style={{ font: "850 48px/1 var(--sans)", fontStretch: "64%" }}>${sel.price.toLocaleString("es-MX")} <small className="mono" style={{ fontSize: 12, opacity: 0.6 }}>MXN</small></div>
+              {sel.price != null
+                ? <div style={{ font: "850 48px/1 var(--sans)", fontStretch: "64%" }}>${sel.price.toLocaleString("es-MX")} <small className="mono" style={{ fontSize: 12, opacity: 0.6 }}>MXN</small></div>
+                : <div className="mono" style={{ fontSize: 13, opacity: 0.7 }}>Precio y fecha de lanzamiento muy pronto</div>}
               <p style={{ margin: 0, opacity: 0.78 }}>{sel.desc}</p>
               <dl className="specs">{sel.specs.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
               <ul style={{ margin: 0, paddingLeft: 18, opacity: 0.85 }}>{sel.feats.map(x => <li key={x}>{x}</li>)}</ul>
-              <button className="btn btn-lime wide" onClick={() => { closeP(); cart.add(sel.id); }}>Agregar al carrito <Arrow /></button>
+              {sel.analysis && (
+                <div className="anl">
+                  <span className="mono">Análisis garantizado</span>
+                  <dl>{sel.analysis.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+                </div>
+              )}
+              {sel.use && <p className="use"><b>Modo de uso.</b> {sel.use}</p>}
+              {sel.price != null
+                ? <button className="btn btn-lime wide" onClick={() => { closeP(); cart.add(sel.id); }}>Agregar al carrito <Arrow /></button>
+                : <a className="btn btn-lime wide" href={ask(sel)} target="_blank" rel="noopener noreferrer">Avísame cuando esté disponible <Arrow /></a>}
             </div>
           </div>
         )}

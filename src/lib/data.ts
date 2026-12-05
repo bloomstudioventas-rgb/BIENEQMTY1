@@ -5,11 +5,22 @@ export const money = (n: number) => "$" + n.toLocaleString("es-MX") + " MXN";
 
 import type { FotoKey } from "./photos";
 
-export type ToolKey = "pick" | "rasp" | "knife" | "nipper";
-export type Product = { id: string; name: string; tag: string; price: number; short: string; desc: string; specs: [string, string][]; feats: string[]; draw: ToolKey; photos?: FotoKey[] };
+export type ToolKey = "pick" | "rasp" | "knife" | "nipper" | "bag";
+/* price sin definir = producto "próximamente": se piden informes por WhatsApp en lugar de agregarlo al carrito. */
+export type Product = { id: string; name: string; tag: string; price?: number; short: string; desc: string; specs: [string, string][]; feats: string[]; draw: ToolKey; photos?: FotoKey[]; analysis?: [string, string][]; use?: string; kind?: string };
 export type Course = { id: string; title: string; short: string; level: string; dur: string; status: string; desc: string; aud: string; out: string[]; mods: string[] };
 
 export const PRODUCTS: Product[] = [
+  {
+    id: "barefoot-essentials", name: "Barefoot Essentials", tag: "Próximamente", kind: "Suplemento",
+    short: "El mineral esencial para el sistema barefoot. Presentación de 10 kg.",
+    desc: "Suplemento mineral de Bieneq para acompañar la transición y el mantenimiento barefoot: aporta minerales, biotina, zinc y aminoácidos esenciales para el crecimiento de un casco sano y resistente. Complementa una buena alimentación, no la sustituye.",
+    specs: [["Presentación", "Costal de 10 kg"], ["Dosis", "100 a 200 g diarios por cada 500 kg de peso"], ["Rendimiento", "50 a 100 días para un caballo de 500 kg"], ["Para", "Caballos de todas las razas y edades"]],
+    feats: ["Crecimiento saludable del casco", "Soporte estructural", "Nutrición optimizada", "Fórmula natural con ingredientes de alta calidad"],
+    analysis: [["Proteína cruda", "18.5 %"], ["Grasa cruda", "7.0 %"], ["Fibra cruda", "9.5 %"], ["Humedad", "11.0 %"], ["Calcio", "1.2 %"], ["Fósforo", "0.8 %"], ["Biotina", "10 mg/kg"], ["Zinc", "150 mg/kg"], ["Aminoácidos esenciales", "Sí"]],
+    use: "Suministrar de 100 a 200 g diarios por cada 500 kg de peso corporal. Ajustar según la actividad y las necesidades del caballo. Proveer siempre agua limpia y fresca.",
+    draw: "bag",
+  },
   { id: "hoofpick", name: "Hoofpick Bieneq Pro", tag: "Exclusivo", price: 1249, short: "Limpiacascos de acero inoxidable 316L con grabado láser y mango antideslizante.", desc: "Diseñado para el profesional que no acepta compromisos. Ergonomía superior y durabilidad extrema: acero inoxidable de alta resistencia con grabado láser que resiste las condiciones más duras del campo.", specs: [["Material", "Acero inoxidable 316L"], ["Mango", "Ergonómico antideslizante"], ["Peso", "180 g"], ["Acabado", "Cepillado con grabado láser"]], feats: ["Punta de precisión para surcos profundos", "Borde dentado para limpieza lateral", "Resistencia total a la corrosión", "Garantía de por vida en la estructura"], draw: "pick", photos: ["tienda/hoofpick-1", "tienda/hoofpick-2", "tienda/hoofpick-3", "tienda/hoofpick-4"] },
   { id: "escofina", name: "Escofina Élite Max Glide", tag: "Alta eficiencia", price: 2400, short: "Superficie de limado 10% mayor y acabado pulido en menos pasadas.", desc: "Una innovación para el mundo barefoot. Superficie de limado 10% superior a modelos convencionales, diseño ligero para jornadas intensas y una disposición de dientes que deja un acabado pulido profesional.", specs: [["Superficie", "+10% área de limado"], ["Dientes por línea", "9 en zona gruesa"], ["Longitud", "14 in (350 mm)"], ["Peso", "Ultraligera"]], feats: ["Densidad distinta en cada cara: desbaste y pulido", "Dientes optimizados para acabado espejo", "Dientes anchos, fáciles de afilar con disco", "Canales altos que desalojan la viruta"], draw: "rasp" },
   { id: "navaja", name: "Navaja Doble Bieneq", tag: "Nuevo", price: 3100, short: "Doble filo de acero quirúrgico 440C y mango de ébano. Incluye estuche de cuero.", desc: "Dos filos paralelos de acero quirúrgico para cortes limpios en ambos sentidos sin cambiar de herramienta. Mango de madera noble contorneado para un agarre seguro, incluso con guantes o en ambientes húmedos.", specs: [["Hoja", "Acero quirúrgico 440C"], ["Mango", "Ébano tratado"], ["Filo", "Doble bisel profesional"], ["Ensamble", "Remaches de latón reforzado"]], feats: ["Filo de larga duración, reafilable", "Perfil delgado para lagunas estrechas", "Diseño ambidiestro", "Estuche de cuero artesanal incluido"], draw: "knife" },
@@ -42,7 +53,23 @@ export const TOOL: Record<ToolKey, string> = {
     <path d="M136 152 q-22 -60 6 -110 q10 -10 18 0 q-14 40 6 100z" fill="url(#stl)"/>
     <path d="M164 152 q22 -60 -6 -110 q-10 -10 -18 0 q14 40 -6 100z" fill="url(#stl)"/>
     <circle cx="150" cy="148" r="12" fill="#d9a24a"/><circle cx="150" cy="148" r="4" fill="#0b2618"/>
-    <path d="M84 250 l-10 14M216 250 l10 14" stroke="#3ee07a" stroke-width="5" stroke-linecap="round"/></g>`
+    <path d="M84 250 l-10 14M216 250 l10 14" stroke="#3ee07a" stroke-width="5" stroke-linecap="round"/></g>`,
+  bag: `<defs><linearGradient id="bgk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c1a12"/><stop offset=".55" stop-color="#1b2e22"/><stop offset="1" stop-color="#08130c"/></linearGradient></defs>
+  <g stroke="#0b2618" stroke-width="2.5" stroke-linejoin="round">
+    <ellipse cx="150" cy="276" rx="88" ry="9" fill="#0b2618" opacity=".18" stroke="none"/>
+    <path d="M74 52 q76 -16 152 0 l10 206 q-86 22 -172 0z" fill="url(#bgk)"/>
+    <path d="M74 52 q76 -16 152 0 l-2 14 q-74 -14 -148 0z" fill="#26402f"/>
+    <g stroke="none">
+      <path d="M70 150 q80 -14 162 0 l2 36 q-84 -12 -166 0z" fill="#3ee07a"/>
+      <path d="M68 186 q84 -12 166 0 l1 8 q-84 -12 -168 0z" fill="#14883f"/>
+      <circle cx="150" cy="96" r="24" fill="none" stroke="#3ee07a" stroke-width="3"/>
+      <path d="M140 108 q-2 -20 14 -26 q-2 12 6 16 q-8 4 -20 10z" fill="#efe9dc"/>
+      <path d="M136 112 q4 -10 14 -10 q-6 8 -14 10z" fill="#3ee07a"/>
+      <text x="150" y="140" text-anchor="middle" fill="#efe9dc" font-size="15" font-weight="800" letter-spacing="1.5" style="font-family:var(--sans)">BAREFOOT</text>
+      <text x="150" y="174" text-anchor="middle" fill="#0b2618" font-size="13" font-weight="800" letter-spacing="2.5" style="font-family:var(--sans)">ESSENTIALS</text>
+      <text x="150" y="222" text-anchor="middle" fill="#efe9dc" font-size="30" font-weight="800" style="font-family:var(--sans)">10 kg</text>
+      <text x="150" y="244" text-anchor="middle" fill="#3ee07a" font-size="8.5" letter-spacing="1.5" style="font-family:var(--mono)">BIENEQ MTY</text>
+    </g></g>`
 };
 
 export const COURSES: Course[] = [
