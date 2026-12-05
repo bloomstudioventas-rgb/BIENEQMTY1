@@ -951,3 +951,6 @@ a.pill{color:inherit;text-decoration:none}a.pill:hover{border-color:var(--lime)}
 .ml-badge{position:absolute;bottom:14px;left:18px;z-index:1;display:inline-flex;align-items:center;gap:6px;background:#ffe600;color:#2d3277;border-radius:999px;padding:5px 11px;font:600 11.5px var(--sans)}
 @media (max-width:980px){.pp-grid{grid-template-columns:1fr}.pg-g{position:relative;top:0}.mcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.pp{padding-top:100px}.bb-row{flex-direction:column;align-items:stretch}.bb-row .pl-n{align-self:flex-start}.pg-g .main,.pg-g.draw{border-radius:20px}}
+.be-save{color:rgba(239,233,220,.75)!important}.be-save s{opacity:.7}.be-save b{color:var(--lime);font:700 12px var(--mono)}
+.bb-save{margin:0;padding:10px 14px;border-radius:14px;background:rgba(62,224,122,.18);font-size:14.5px}.bb-save b{color:var(--lime-d)}
+.prod .row b s.mlp{display:block;margin-top:6px;font:500 12px var(--mono);opacity:.55}

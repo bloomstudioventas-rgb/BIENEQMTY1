@@ -13,6 +13,7 @@ export default function BuyBox({ p }: { p: Product }) {
   const add = () => { cart.add(p.id, q); setAdded(true); };
   return (
     <div className="bbox">
+      {p.mlPrice && p.price && <p className="bb-save">Directo con nosotros ahorras <b>{money(p.mlPrice - p.price)}</b> vs. Mercado Libre ({money(p.mlPrice)})</p>}
       <div className="bb-row">
         <div className="pl-n" aria-label="Cantidad">
           <button type="button" aria-label="Uno menos" disabled={q === 1} onClick={() => setQ(v => Math.max(1, v - 1))}>−</button>

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { PRODUCTS, money, productUrl, waLink } from "@/lib/data";
+import { MAYOREO_MIN, PRODUCTS, money, productUrl, waLink } from "@/lib/data";
 import { cart, cartTotal, useCart } from "@/lib/cart";
 import { Tool } from "./art";
 import { Foto } from "./Foto";
@@ -59,9 +59,9 @@ export default function CartDrawer() {
         <div className="df">
           {!!items.length && (
             <>
-              {(items.find(i => i.id === "barefoot-essentials")?.q ?? 0) >= 3 && (
+              {(items.find(i => i.id === "barefoot-essentials")?.q ?? 0) >= MAYOREO_MIN && (
                 <a className="may-hint" href={waLink("Hola BieneqMty, quiero varios costales de Barefoot Essentials. ¿Qué precio de mayoreo manejan?")} target="_blank" rel="noopener noreferrer">
-                  ¿Varios costales de Barefoot Essentials? <b>Pregunta por precio de mayoreo →</b>
+                  Llevas {MAYOREO_MIN} o más costales: <b>pide tu precio de mayoreo →</b>
                 </a>
               )}
               {!items.some(i => i.id === "barefoot-essentials") && (

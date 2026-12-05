@@ -74,7 +74,7 @@ export default function Shop() {
               <p>{p.short}</p>
               {p.note && <span className="pnote mono">{p.note}</span>}
               <div className="row">
-                <b>${(p.price ?? 0).toLocaleString("es-MX")} <small>MXN</small></b>
+                <b>${(p.price ?? 0).toLocaleString("es-MX")} <small>MXN</small>{p.mlPrice && <s className="mlp">${p.mlPrice.toLocaleString("es-MX")} en ML</s>}</b>
                 <div style={{ display: "flex", gap: 8 }}>
                   <Link className="btn btn-line" style={lineBtn} href={productUrl(p)}>Ver</Link>
                   <button className="btn btn-ink" onClick={() => cart.add(p.id)}>Agregar</button>

@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
-import { BE, BE_PRICE, money, waLink } from "@/lib/data";
+import { MAYOREO_MIN, BE, BE_PRICE, money, waLink } from "@/lib/data";
 import { cart } from "@/lib/cart";
 import { Wa } from "../icons";
 
-const MAYOREO = 3; // a partir de cuántos costales al mes sugerimos pedir precio de mayoreo
+const MAYOREO = MAYOREO_MIN;
 
 /** Calculadora: cuánto Barefoot Essentials necesitas al mes según tus caballos. */
 export default function Calc() {

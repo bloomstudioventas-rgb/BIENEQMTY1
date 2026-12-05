@@ -7,13 +7,14 @@ import type { FotoKey } from "./photos";
 
 export type ToolKey = "pick" | "rasp" | "knife" | "nipper" | "bag";
 /* price sin definir = producto "próximamente": se piden informes por WhatsApp en lugar de agregarlo al carrito. */
-export type Product = { id: string; name: string; tag: string; price?: number; short: string; desc: string; specs: [string, string][]; feats: string[]; draw: ToolKey; photos?: FotoKey[]; analysis?: [string, string][]; use?: string; kind?: string; page?: string; note?: string; cat: "Herramientas" | "Nutrición"; ml?: string };
+export type Product = { id: string; name: string; tag: string; price?: number; short: string; desc: string; specs: [string, string][]; feats: string[]; draw: ToolKey; photos?: FotoKey[]; analysis?: [string, string][]; use?: string; kind?: string; page?: string; note?: string; cat: "Herramientas" | "Nutrición"; ml?: string; mlPrice?: number };
 export const productUrl = (p: Product) => p.page ?? `/tienda/${p.id}`;
 export type Course = { id: string; title: string; short: string; level: string; dur: string; status: string; desc: string; aud: string; out: string[]; mods: string[] };
 
 export const PRODUCTS: Product[] = [
   {
     id: "barefoot-essentials", name: "Barefoot Essentials", tag: "Nuevo", kind: "Suplemento", price: 1150, cat: "Nutrición",
+    mlPrice: 1900,
     ml: "https://www.mercadolibre.com.mx/suplemento-minerales-para-cabllaos-todas-las-edades/up/MLMU6011607489",
     page: "/tienda/barefoot-essentials", note: "Desde $11.50 al día por caballo",
     short: "El mineral esencial para el sistema barefoot. Costal de 10 kg.",
@@ -32,6 +33,8 @@ export const PRODUCTS: Product[] = [
 
 /* Barefoot Essentials: cuentas que usan la página del producto y la calculadora. */
 export const BE = { kg: 10, doseMin: 100, doseMax: 200, refWeight: 500 };
+/** A partir de cuántos costales aplica precio de mayoreo. */
+export const MAYOREO_MIN = 3;
 export const BE_PRICE = PRODUCTS.find(p => p.id === "barefoot-essentials")!.price!;
 export const bePerDay = (dose: number) => (BE_PRICE / (BE.kg * 1000)) * dose;
 

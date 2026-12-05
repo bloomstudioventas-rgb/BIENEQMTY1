@@ -7,7 +7,7 @@ import ProductBar from "@/components/shop/ProductBar";
 import Calc from "@/components/be/Calc";
 import { Wa } from "@/components/icons";
 import JsonLd from "@/components/JsonLd";
-import { BE, BE_PRICE, PRODUCTS, bePerDay, money, waLink } from "@/lib/data";
+import { MAYOREO_MIN, BE, BE_PRICE, PRODUCTS, bePerDay, money, waLink } from "@/lib/data";
 import { SITE, abs } from "@/lib/site";
 
 const P = PRODUCTS.find(p => p.id === "barefoot-essentials")!;
@@ -36,8 +36,8 @@ const FAQ: [string, string][] = [
   ["¿Cuánto me dura un costal?", "Para un caballo de 500 kg, un costal de 10 kg rinde de 50 a 100 días según la dosis. Usa la calculadora para ver tu caso exacto."],
   ["¿Sustituye su alimento?", "No. Es un complemento mineral: acompaña una dieta basada en forraje de buena calidad, no la reemplaza."],
   ["¿Hacen envíos?", "Sí, a todo México. Te confirmamos el costo y el tiempo de entrega por WhatsApp al hacer tu pedido."],
-  ["¿Lo venden en Mercado Libre?", "Sí. Puedes comprarlo en nuestra tienda de Mercado Libre con su Compra Protegida, o directo con nosotros por WhatsApp al precio de esta página."],
-  ["¿Tienen precio de mayoreo?", "Sí. Si compras varios costales, tienes caballeriza o quieres distribuirlo, escríbenos y te cotizamos según el volumen."],
+  ["¿Lo venden en Mercado Libre?", `Sí, ahí cuesta ${money(P.mlPrice ?? 0)} con la Compra Protegida de Mercado Libre. Directo con nosotros por WhatsApp lo pagas a ${money(BE_PRICE)}: te ahorras ${money((P.mlPrice ?? 0) - BE_PRICE)} por costal.`],
+  ["¿Tienen precio de mayoreo?", `Sí, a partir de ${MAYOREO_MIN} costales. Si tienes caballeriza o quieres distribuirlo, escríbenos y te cotizamos según el volumen.`],
   ["¿Lo puede tomar un caballo con herraduras?", "Está pensado para el sistema barefoot, pero cualquier caballo necesita un casco bien nutrido. Si tu caballo tiene alguna condición de salud, consúltalo con tu veterinario."],
 ];
 
@@ -58,15 +58,15 @@ export default function BarefootEssentials() {
             <h1 className="disp">Barefoot <span className="lime">Essentials.</span></h1>
             <p className="lead">El mineral esencial para el sistema barefoot. Lo que el casco necesita para crecer fuerte, en un costal de 10 kg que rinde hasta 100 días.</p>
             <div className="be-price">
-              <div><b>{money(BE_PRICE)}</b><span>Costal de 10 kg · precio directo Bieneq</span></div>
+              <div><b>{money(BE_PRICE)}</b><span>Costal de 10 kg · precio directo Bieneq</span>{P.mlPrice && <span className="be-save"><s>{money(P.mlPrice)}</s> en Mercado Libre · <b>ahorras {money(P.mlPrice - BE_PRICE)}</b></span>}</div>
               <div className="pd-day"><span>Desde</span><b>${lo}</b><span>al día por caballo</span></div>
             </div>
             <div className="ctas">
               <AddBtn />
               <a className="btn btn-line" href={waLink(`Hola BieneqMty, quiero pedir Barefoot Essentials (10 kg, ${money(BE_PRICE)}).`)} target="_blank" rel="noopener noreferrer"><Wa /> Pedir por WhatsApp</a>
             </div>
-            {P.ml && <a className="be-ml" href={P.ml} target="_blank" rel="noopener noreferrer"><span className="ml-dot" aria-hidden="true" />¿Prefieres Mercado Libre? <b>Cómpralo ahí con Compra Protegida →</b></a>}
-            <div className="be-pills"><Pill dot>Envíos a todo México</Pill><Pill>Precio de mayoreo</Pill><Pill>Pedido y pago por WhatsApp</Pill></div>
+            {P.ml && <a className="be-ml" href={P.ml} target="_blank" rel="noopener noreferrer"><span className="ml-dot" aria-hidden="true" />¿Prefieres Mercado Libre? <b>Cómpralo ahí{P.mlPrice ? ` (${money(P.mlPrice)})` : ""} con Compra Protegida →</b></a>}
+            <div className="be-pills"><Pill dot>Envíos a todo México</Pill><Pill>Mayoreo desde {MAYOREO_MIN} costales</Pill><Pill>Pedido y pago por WhatsApp</Pill></div>
           </div>
           <div className="be-art"><Tool k="bag" /></div>
         </div>
@@ -110,7 +110,7 @@ export default function BarefootEssentials() {
 
       <section className="sec" style={{ background: "var(--g9)" }} id="mayoreo">
         <div className="wrap">
-          <div className="head rv"><span className="num">04 · Mayoreo</span><h2 className="disp">¿Compras <span className="lime">por volumen?</span></h2><p>Precio especial para quien alimenta a muchos caballos o quiere venderlo. Escríbenos y te cotizamos según tu volumen.</p></div>
+          <div className="head rv"><span className="num">04 · Mayoreo</span><h2 className="disp">¿Compras <span className="lime">por volumen?</span></h2><p>Precio especial a partir de {MAYOREO_MIN} costales, para quien alimenta a muchos caballos o quiere venderlo. Escríbenos y te cotizamos según tu volumen.</p></div>
           <div className="be-who rv">
             {WHO.map(([t, d, m]) => (
               <a key={t} href={waLink(m)} target="_blank" rel="noopener noreferrer"><b>{t}</b><span>{d}</span><em><Wa /> Cotizar mayoreo</em></a>
