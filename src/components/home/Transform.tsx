@@ -10,6 +10,30 @@ const STATES: [number, string, string][] = [
   [0.95, "Funcional", "Casco ancho, ranilla robusta y talones abiertos: el segundo corazón late de nuevo."],
 ];
 
+const NS = "http://www.w3.org/2000/svg";
+/** Copia atributos de b en a, recursivamente. Devuelve false si la estructura no coincide. */
+function same(a: Element, b: Element): boolean {
+  if (a.tagName !== b.tagName || a.children.length !== b.children.length) return false;
+  for (let i = 0; i < a.children.length; i++) if (!same(a.children[i], b.children[i])) return false;
+  return true;
+}
+function copy(a: Element, b: Element) {
+  for (const { name, value } of Array.from(b.attributes)) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+  for (const { name } of Array.from(a.attributes)) if (!b.hasAttribute(name)) a.removeAttribute(name);
+  for (let i = 0; i < a.children.length; i++) copy(a.children[i], b.children[i]);
+}
+/** Actualiza el dibujo cambiando solo los atributos (sin recrear nodos) cuando la estructura es la misma. */
+function patch(el: SVGGElement, html: string) {
+  const next = document.createElementNS(NS, "g");
+  next.innerHTML = html;
+  // Los clavos los pone placeNails; se comparan sin ellos.
+  next.querySelector("[data-nails]")?.replaceChildren(...Array.from(el.querySelector("[data-nails]")?.children ?? []).map(n => n.cloneNode()));
+  // Se comparan y copian solo los hijos: el contenedor conserva su clase y su ref.
+  const kids = el.children.length === next.children.length && Array.from(el.children).every((c, i) => same(c, next.children[i]));
+  if (el.children.length && kids) Array.from(el.children).forEach((c, i) => copy(c, next.children[i]));
+  else el.replaceChildren(...Array.from(next.childNodes));
+}
+
 export default function Transform() {
   const [v, setV] = useState(0);
   const hoof = useRef<SVGGElement>(null);
@@ -17,11 +41,19 @@ export default function Transform() {
   const touched = useRef(false);
   const t = v / 100, g = geo(t);
 
+  // Mientras se mueve, se dibuja sin filtros (rápido); al detenerse, con la textura completa.
+  const idle = useRef(0);
+  const first = useRef(true);
   useEffect(() => {
-    if (!hoof.current) return;
-    hoof.current.innerHTML = hoofSVG(t, { shoe: true, real: true, id: "tf" });
-    placeNails(hoof.current, t);
+    const el = hoof.current;
+    if (!el) return;
+    const draw = (lite: boolean) => { patch(el, hoofSVG(t, { shoe: true, real: true, id: "tf", lite })); placeNails(el, t); };
+    if (first.current) { first.current = false; draw(false); return; }
+    draw(true);
+    clearTimeout(idle.current);
+    idle.current = window.setTimeout(() => draw(false), 180);
   }, [t]);
+  useEffect(() => () => clearTimeout(idle.current), []);
 
   // Demostración automática una vez, al aparecer en pantalla.
   useEffect(() => {

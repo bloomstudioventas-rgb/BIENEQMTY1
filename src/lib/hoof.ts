@@ -28,10 +28,12 @@ function outline(g: Geo, ins: number): Pt[] {
 }
 
 /** Devuelve el marcado SVG interno del casco. `id` debe ser único por instancia en la página. */
-export function hoofSVG(t: number, o: { real?: boolean; shoe?: boolean; id?: string } = {}) {
+export function hoofSVG(t: number, o: { real?: boolean; shoe?: boolean; id?: string; lite?: boolean } = {}) {
   const g = geo(t), id = o.id ?? "h", hy = g.heelY, hh = g.hh, fh = g.fh, ax = g.apexY;
   const outer = smooth(outline(g, 0)), inner = smooth(outline(g, 25)), wlp = smooth(outline(g, 22.5));
   const R = o.real;
+  // lite: mismos colores sin filtros (ruido y desenfoque), para redibujar en cada cuadro sin trabarse.
+  const FX = R && !o.lite;
   const defs = R ? `<defs>
     <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a24a"/><stop offset=".6" stop-color="#e8b65a"/><stop offset="1" stop-color="#c98632"/></linearGradient>
     <radialGradient id="${id}s" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#a87447"/><stop offset=".7" stop-color="#8c5a32"/><stop offset="1" stop-color="#6c4223"/></radialGradient>
@@ -41,14 +43,14 @@ export function hoofSVG(t: number, o: { real?: boolean; shoe?: boolean; id?: str
     <filter id="${id}bl"><feGaussianBlur stdDeviation="4"/></filter>
     <clipPath id="${id}c"><path d="${inner} Z"/></clipPath>
   </defs>` : "";
-  const F = (k: string) => (R ? `fill="url(#${id}${k})" filter="url(#${id}x)"` : "");
+  const F = (k: string) => (R ? `fill="url(#${id}${k})"` + (FX ? ` filter="url(#${id}x)"` : "") : "");
   const bulbs = [-1, 1].map(s => `<path d="M${f(CX + s * hh)},${f(hy + 6)} C${f(CX + s * (hh + 8))},${f(hy - 38)} ${f(CX + s * hh * 0.55)},${f(hy - lerp(52, 64, t))} ${f(CX + s * hh * 0.28)},${f(hy - lerp(40, 50, t))} C${f(CX + s * 10)},${f(hy - 30)} ${f(CX + s * 4)},${f(hy - 14)} ${CX},${f(hy - 6)} L${CX},${f(hy + 14)} L${f(CX + s * (hh - 14))},${f(hy + 16)}Z"/>`).join("");
   const frog = `M${f(CX - fh)},${f(hy - 4)} C${f(CX - fh * 0.95)},${f(hy + 60)} ${f(CX - 14)},${f(ax - 50)} ${CX},${f(ax)} C${f(CX + 14)},${f(ax - 50)} ${f(CX + fh * 0.95)},${f(hy + 60)} ${f(CX + fh)},${f(hy - 4)} C${f(CX + fh * 0.5)},${f(hy - 14)} ${f(CX + 8)},${f(hy - 10)} ${CX},${f(hy + 4)} C${f(CX - 8)},${f(hy - 10)} ${f(CX - fh * 0.5)},${f(hy - 14)} ${f(CX - fh)},${f(hy - 4)}Z`;
   const sulc = `M${CX},${f(hy + 2)} L${CX},${f(hy + lerp(40, 78, t))}`;
   const bars = [-1, 1].map(s => { const e = [CX + s * (fh * 0.32 + 14), ax - lerp(30, 40, t)]; return `<path d="M${f(CX + s * (hh - 9))},${f(hy + 8)} Q${f(CX + s * (fh + lerp(20, 34, t)))},${f(hy + 60)} ${f(e[0])},${f(e[1])}"/>`; }).join("");
   const grooves = [-1, 1].map(s => `<path d="M${f(CX + s * (fh + 4))},${f(hy + 2)} C${f(CX + s * (fh * 0.95 + 3))},${f(hy + 64)} ${f(CX + s * 18)},${f(ax - 44)} ${f(CX + s * 5)},${f(ax + 6)}"/>`).join("");
   let s = defs + `<path class="wall" data-p="wall" d="${outer} Z" ${F("w")}/><path class="sole" data-p="sole" d="${inner} Z" ${F("s")}/>`;
-  if (R) s += `<g clip-path="url(#${id}c)"><path d="${inner}" fill="none" stroke="rgba(50,25,8,.55)" stroke-width="14" filter="url(#${id}bl)"/><ellipse cx="${CX}" cy="${f(g.midY + 40)}" rx="${f(g.halfW * 0.5)}" ry="${f(lerp(40, 80, t))}" fill="rgba(255,230,190,${f(lerp(0.02, 0.07, t))})" filter="url(#${id}bl)"/></g>`;
+  if (FX) s += `<g clip-path="url(#${id}c)"><path d="${inner}" fill="none" stroke="rgba(50,25,8,.55)" stroke-width="14" filter="url(#${id}bl)"/><ellipse cx="${CX}" cy="${f(g.midY + 40)}" rx="${f(g.halfW * 0.5)}" ry="${f(lerp(40, 80, t))}" fill="rgba(255,230,190,${f(lerp(0.02, 0.07, t))})" filter="url(#${id}bl)"/></g>`;
   s += `<g class="bulb" data-p="heels" ${F("b")}>${bulbs}</g><path class="wl" data-p="wl" d="${wlp}"/><g class="grv">${grooves}</g><g class="bar" data-p="bars">${bars}</g><path class="frog" data-p="frog" d="${frog}" ${F("f")}/><path class="sulc" d="${sulc}"/>`;
   if (o.shoe) s += `<g opacity="${f(Math.max(0, 1 - t * 1.7))}"><path class="shoe" data-shoe d="${smooth(outline(g, 12))}"/><path class="shoe-e" d="${smooth(outline(g, -1.5))}"/><path class="shoe-e" d="${smooth(outline(g, 23))}"/><g data-nails></g></g>`;
   return s;
@@ -59,5 +61,8 @@ export function placeNails(root: Element, t: number) {
   const sp = root.querySelector<SVGPathElement>("[data-shoe]"), n = root.querySelector("[data-nails]");
   if (!sp || !n || t >= 0.6) return;
   const L = sp.getTotalLength();
-  n.innerHTML = [0.2, 0.27, 0.34, 0.66, 0.73, 0.8].map(q => { const p = sp.getPointAtLength(L * q); return `<rect class="nail" x="${f(p.x - 3)}" y="${f(p.y - 5)}" width="6" height="10" rx="1.5"/>`; }).join("");
+  const pts = [0.2, 0.27, 0.34, 0.66, 0.73, 0.8].map(q => sp.getPointAtLength(L * q));
+  // Si ya están, solo se mueven (más barato que recrearlos en cada cuadro).
+  if (n.children.length === pts.length) pts.forEach((p, i) => { n.children[i].setAttribute("x", f(p.x - 3)); n.children[i].setAttribute("y", f(p.y - 5)); });
+  else n.innerHTML = pts.map(p => `<rect class="nail" x="${f(p.x - 3)}" y="${f(p.y - 5)}" width="6" height="10" rx="1.5"/>`).join("");
 }
