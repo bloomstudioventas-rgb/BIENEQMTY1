@@ -140,7 +140,7 @@ export type Case = {
   horse?: string; place?: string; problem?: string; time?: string; result?: string;
 };
 export const CASES: Case[] = [
-  { id: "caso-01", title: "Caso 01", kind: "Rehabilitación · vista solar", before: "casos/caso2-antes", after: "casos/caso2-despues" },
+  { id: "caso-01", title: "Caso 01", kind: "Rehabilitación · vista solar", before: "casos/caso2-despues", after: "casos/caso2-antes" },
   { id: "caso-02", title: "Caso 02", kind: "Transición barefoot", before: "casos/caso1-antes", after: "casos/caso1-despues" },
 ];
 
