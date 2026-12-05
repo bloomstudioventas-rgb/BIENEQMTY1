@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Nav from "@/components/Nav";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
@@ -12,8 +12,15 @@ import { SITE } from "@/lib/site";
 import { WA } from "@/lib/data";
 import "./globals.css";
 
-const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-sans", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
+// Fuentes alojadas en el proyecto (variables): la compilación no depende de descargar Google Fonts.
+const sans = localFont({
+  src: "./fonts/archivo-latin.woff2", weight: "100 900", style: "normal", variable: "--font-sans", display: "swap",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }], fallback: ["system-ui", "Arial", "sans-serif"],
+});
+const mono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2", weight: "400 500", style: "normal", variable: "--font-mono", display: "swap",
+  fallback: ["ui-monospace", "Menlo", "monospace"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
