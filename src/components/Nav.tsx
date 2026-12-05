@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { cart, cartCount, useCart } from "@/lib/cart";
 import { Bag } from "./icons";
 
-export const PAGES: [string, string][] = [["/", "Inicio"], ["/clinicas", "Clínicas"], ["/academia", "Academia"], ["/tienda", "Tienda"], ["/ebooks", "Ebooks"], ["/blog", "Blog"]];
+export const PAGES: [string, string][] = [["/", "Inicio"], ["/clinicas", "Clínicas"], ["/academia", "Academia"], ["/tienda", "Tienda"], ["/ebooks", "Ebooks"], ["/blog", "Blog"], ["/nosotros", "Nosotros"]];
 
 export default function Nav() {
   const path = usePathname();

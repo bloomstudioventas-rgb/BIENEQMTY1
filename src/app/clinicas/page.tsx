@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ClinicHistory from "@/components/ClinicHistory";
 import { Cta, PageHero, Pill } from "@/components/blocks";
 import { Arrow } from "@/components/icons";
 import { Foto } from "@/components/Foto";
@@ -79,7 +80,6 @@ const GALLERY: GalGroup[] = [
 const INFO_IMG = { borderColor: "rgba(239,233,220,.2)" };
 
 const lineBorder = { borderColor: "rgba(11,38,24,.25)" };
-const pastBorder = { borderColor: "rgba(239,233,220,.2)" };
 
 export default function Clinicas() {
   return (
@@ -179,13 +179,8 @@ export default function Clinicas() {
 
       <section className="sec" style={{ background: "var(--g8)", paddingTop: "clamp(60px,7vw,100px)" }}>
         <div className="wrap">
-          <div className="head rv"><span className="num">05 · Historial</span><h2 className="disp">Clínicas <span className="lime">anteriores.</span></h2></div>
-          <div className="past rv" style={{ marginTop: 0 }}>
-            <div style={pastBorder}><span><b>Barefoot Integral</b><small>17 y 18 oct 2026 · Monterrey</small></span><i>Realizada</i></div>
-            <div style={pastBorder}><span><b>Barefoot Integral</b><small>15 y 16 ago 2026 · Monterrey</small></span><i>Realizada</i></div>
-            <div style={pastBorder}><span><b>Clínica Barefoot 03</b><small>Tampico, Tamps. · 12 h</small></span><i>Agotada</i></div>
-            <div style={pastBorder}><span><b>Clínica 01</b><small>Oct 2023 · Monterrey</small></span><i>Agotada</i></div>
-          </div>
+          <div className="head rv"><span className="num">05 · Historial</span><h2 className="disp">Clínicas <span className="lime">realizadas.</span></h2></div>
+          <ClinicHistory dark />
         </div>
       </section>
 

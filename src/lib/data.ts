@@ -143,3 +143,28 @@ export const CASES: Case[] = [
   { id: "caso-01", title: "Caso 01", kind: "Rehabilitación · vista solar", before: "casos/caso2-antes", after: "casos/caso2-despues" },
   { id: "caso-02", title: "Caso 02", kind: "Transición barefoot", before: "casos/caso1-antes", after: "casos/caso1-despues" },
 ];
+
+/** Redes y cifras que se muestran en el sitio. */
+export const SOCIAL = { igFollowers: "70K", igUrl: "https://instagram.com/bieneqmty" };
+
+/** Cifras principales: [número, sufijo, título, detalle]. */
+export const STATS: [number, string, string, string][] = [
+  [70, "K", "Seguidores en Instagram", "Una comunidad que aprende con nosotros."],
+  [60, "", "Caballos rehabilitados", "De cojeras crónicas a rendimiento pleno."],
+  [10, "+", "Clínicas presenciales", "En México y Latinoamérica."],
+  [8, "", "Años de práctica", "Trabajo de campo, caso por caso."],
+  [470, "K", "Vistas en reels", "Divulgación que cambia hábitos."],
+];
+
+/**
+ * Clínicas realizadas, de la más reciente a la más antigua.
+ * Solo lleva foto cuando la foto es de esa clínica.
+ */
+export type PastClinic = { name: string; when?: string; place: string; hours?: string; mark: string; photo?: FotoKey; status: "Realizada" | "Agotada" };
+export const PAST_CLINICS: PastClinic[] = [
+  { name: "Barefoot Integral", when: "17 y 18 oct 2026", place: "Monterrey, N.L.", mark: "Oct 2026", status: "Realizada" },
+  { name: "Barefoot Integral", when: "15 y 16 ago 2026", place: "Monterrey, N.L.", mark: "Ago 2026", status: "Realizada" },
+  { name: "Clínica Intensiva Barefoot", place: "Monterrey, N.L.", hours: "16 h", mark: "Intensiva", status: "Agotada" },
+  { name: "Clínica Barefoot 03", place: "Tampico, Tamps.", hours: "12 h", mark: "Tampico", photo: "clinicas/tampico-1", status: "Agotada" },
+  { name: "Clínica 01", when: "Oct 2023", place: "Monterrey, N.L.", mark: "Oct 2023", photo: "clinicas/clinica01-grupo", status: "Agotada" },
+];

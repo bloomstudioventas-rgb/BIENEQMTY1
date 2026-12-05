@@ -12,7 +12,9 @@ import Countdown from "@/components/Countdown";
 import AddToCalendar from "@/components/AddToCalendar";
 import PostCard from "@/components/PostCard";
 import { POSTS } from "@/lib/posts";
-import { CASES, CLINIC, TESTIMONIALS } from "@/lib/data";
+import { CASES, CLINIC, SOCIAL, TESTIMONIALS } from "@/lib/data";
+import Stats from "@/components/Stats";
+import ClinicHistory from "@/components/ClinicHistory";
 
 const CAMPO: { k: FotoKey; alt: string }[] = [
   { k: "campo/recorte-2", alt: "José Manuel Luna recortando un casco" },
@@ -43,11 +45,27 @@ export default function Home() {
               <Link className="btn btn-lime" href="/citas">Agendar evaluación <Arrow /></Link>
               <a className="btn btn-line" href="#casco">Ver la transformación</a>
             </div>
+            <a className="proof" href={SOCIAL.igUrl} target="_blank" rel="noopener noreferrer">
+              <span className="avs" aria-hidden="true">{TESTIMONIALS.map(([n, , , f]) => <span key={n}><Foto k={f} alt="" fill sizes="40px" style={{ objectPosition: "50% 22%" }} /></span>)}</span>
+              <span><b><em>{SOCIAL.igFollowers}</em> seguidores en Instagram</b><small>y alumnos de más de 10 clínicas en México</small></span>
+            </a>
           </div>
           <HeroPlate />
         </div>
         <div className="ticker" aria-hidden="true">
           <div>{[...TICKER, ...TICKER].map((t, i) => <span key={i}>{t}</span>)}</div>
+        </div>
+      </section>
+
+      {/* CIFRAS */}
+      <section className="sec grid-bg" style={{ background: "var(--g9)" }}>
+        <div className="wrap">
+          <div className="head rv">
+            <span className="num">En cifras</span>
+            <h2 className="disp">Resultados que se <span className="lime">miden.</span></h2>
+          </div>
+          <Stats />
+          <div className="ruler" aria-hidden="true" />
         </div>
       </section>
 
@@ -70,28 +88,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CIFRAS */}
-      <section className="sec grid-bg" style={{ background: "var(--g9)" }}>
-        <div className="wrap">
-          <div className="head rv">
-            <span className="num">Lámina 03</span>
-            <h2 className="disp">Resultados que se <span className="lime">miden.</span></h2>
-          </div>
-          <div className="stats rv">
-            <div className="stat"><b data-c="60">0</b><span>Caballos rehabilitados</span><small>De cojeras crónicas a rendimiento pleno.</small></div>
-            <div className="stat"><b data-c="8">0</b><span>Años de práctica</span><small>Trabajo de campo, caso por caso.</small></div>
-            <div className="stat"><b data-c="10" data-s="+">0</b><span>Clínicas presenciales</span><small>En México y Latinoamérica.</small></div>
-            <div className="stat"><b data-c="470" data-s="K">0</b><span>Vistas en reels</span><small>Divulgación que cambia hábitos.</small></div>
-          </div>
-          <div className="ruler" aria-hidden="true" />
-        </div>
-      </section>
-
       {/* MÉTODO */}
       <section className="sec paper" id="metodo">
         <div className="wrap">
           <div className="head rv">
-            <span className="num">Lámina 04</span>
+            <span className="num">Lámina 03</span>
             <h2 className="disp">90 días. Cuatro <span style={{ color: "var(--lime-d)" }}>etapas.</span></h2>
             <p>Un proceso claro y documentado, con registro fotográfico de cada visita para que veas el avance con tus propios ojos.</p>
           </div>
@@ -109,7 +110,7 @@ export default function Home() {
       <section className="sec" id="servicios" style={{ background: "var(--g8)" }}>
         <div className="wrap">
           <div className="head rv">
-            <span className="num">Lámina 05</span>
+            <span className="num">Lámina 04</span>
             <h2 className="disp">Un ecosistema para el <span className="lime">casco.</span></h2>
           </div>
           <div className="rv" style={{ marginBottom: "clamp(40px,5vw,70px)" }}><Strip items={CAMPO} /></div>
@@ -137,7 +138,7 @@ export default function Home() {
       <section className="sec paper" id="explora">
         <div className="wrap">
           <div className="head rv">
-            <span className="num">Lámina 06</span>
+            <span className="num">Lámina 05</span>
             <h2 className="disp">Explora <span style={{ color: "var(--lime-d)" }}>Bieneq.</span></h2>
             <p>Herramientas profesionales, cursos a tu ritmo y guías gratuitas para empezar hoy.</p>
           </div>
@@ -166,7 +167,7 @@ export default function Home() {
       <section className="sec paper grid-bg" id="clinicas">
         <div className="wrap">
           <div className="head rv">
-            <span className="num">Lámina 07</span>
+            <span className="num">Lámina 06</span>
             <h2 className="disp">Aprende con el casco <span style={{ color: "var(--lime-d)" }}>en la mano.</span></h2>
             <p>Clínicas presenciales de dos días: teoría de anatomía por la mañana y práctica supervisada con caballos reales por la tarde. Grupos reducidos.</p>
           </div>
@@ -192,11 +193,8 @@ export default function Home() {
               <Link className="btn btn-lime" href="/clinicas">Ver planes y reservar <Arrow /></Link>
             </div>
           </article>
-          <div className="past rv">
-            <div><span><b>Clínica Intensiva Barefoot</b><small>Monterrey, N.L. · 16 h</small></span><i>Agotada</i></div>
-            <div><span><b>Clínica Barefoot 03</b><small>Tampico, Tamps. · 12 h</small></span><i>Agotada</i></div>
-            <div><span><b>Clínica 01</b><small>Monterrey, N.L. · Oct 2023</small></span><i>Agotada</i></div>
-          </div>
+          <div className="head rv" style={{ marginTop: "clamp(60px,7vw,100px)" }}><span className="num">Historial</span><h2 className="disp">Clínicas <span style={{ color: "var(--lime-d)" }}>realizadas.</span></h2></div>
+          <ClinicHistory />
         </div>
       </section>
 
@@ -213,7 +211,10 @@ export default function Home() {
               <blockquote style={{ marginTop: 18 }}>“Eleva tus estándares. Trata a los caballos como <span className="lime">merecen.</span>”</blockquote>
               <p style={{ maxWidth: "52ch", margin: "26px 0 0", color: "rgba(239,233,220,.75)", fontSize: 18 }}>Impulsando la revolución del bienestar equino en México: devolverle la salud natural a cada casco con ciencia, educación y herramientas de precisión.</p>
               <div className="sig"><div><b>José Manuel Luna</b><span>Fundador · Podología equina</span></div></div>
-              <Link className="btn btn-line" href="/nosotros" style={{ marginTop: 24 }}>Conoce nuestra historia <Arrow /></Link>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 24px", marginTop: 24 }}>
+                <Link className="btn btn-line" href="/nosotros">Conoce nuestra historia <Arrow /></Link>
+                <a className="ig-cta" href={SOCIAL.igUrl} target="_blank" rel="noopener noreferrer" style={{ marginTop: 0 }}>Síguenos en Instagram · <b>{SOCIAL.igFollowers}</b></a>
+              </div>
             </div>
           </div>
           <Reels />
@@ -224,7 +225,7 @@ export default function Home() {
       <section className="sec paper" id="testimonios">
         <div className="wrap">
           <div className="head rv">
-            <span className="num">Lámina 08</span>
+            <span className="num">Lámina 07</span>
             <h2 className="disp">Lo cuentan quienes ya <span style={{ color: "var(--lime-d)" }}>lo vivieron.</span></h2>
             <p>Alumnos de nuestras clínicas, en video.</p>
           </div>
@@ -242,7 +243,7 @@ export default function Home() {
       <section className="sec paper home-blog" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="head rv">
-            <span className="num">Lámina 09</span>
+            <span className="num">Lámina 08</span>
             <h2 className="disp">Aprende <span style={{ color: "var(--lime-d)" }}>gratis.</span></h2>
             <p>Lo que compartimos en los reels, explicado con calma en el blog.</p>
           </div>

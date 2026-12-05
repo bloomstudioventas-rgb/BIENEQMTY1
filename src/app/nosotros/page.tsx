@@ -5,6 +5,9 @@ import JsonLd from "@/components/JsonLd";
 import { Foto } from "@/components/Foto";
 import { Arrow } from "@/components/icons";
 import { SITE } from "@/lib/site";
+import Stats from "@/components/Stats";
+import ClinicHistory from "@/components/ClinicHistory";
+import { SOCIAL } from "@/lib/data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/nosotros" },
@@ -36,7 +39,7 @@ export default function Nosotros() {
       <JsonLd data={PERSON} />
       <PageHero crumb="Quiénes somos" title={<>Quiénes <span className="lime">somos.</span></>}
         lead="Impulsando la revolución del bienestar equino en México: devolverle la salud natural a cada casco con ciencia, educación y herramientas de precisión."
-        side={<><Pill dot>Monterrey, N.L.</Pill><Pill>Podología equina · barefoot</Pill></>} />
+        side={<><Pill dot>Monterrey, N.L.</Pill><Pill>{SOCIAL.igFollowers} seguidores en Instagram</Pill><Pill>Podología equina · barefoot</Pill></>} />
 
       <section className="sec paper">
         <div className="wrap">
@@ -61,12 +64,15 @@ export default function Nosotros() {
       <section className="sec grid-bg" style={{ background: "var(--g9)" }}>
         <div className="wrap">
           <div className="head rv"><span className="num">En cifras</span><h2 className="disp">Resultados que se <span className="lime">miden.</span></h2></div>
-          <div className="stats rv">
-            <div className="stat"><b data-c="60">0</b><span>Caballos rehabilitados</span><small>De cojeras crónicas a rendimiento pleno.</small></div>
-            <div className="stat"><b data-c="8">0</b><span>Años de práctica</span><small>Trabajo de campo, caso por caso.</small></div>
-            <div className="stat"><b data-c="10" data-s="+">0</b><span>Clínicas presenciales</span><small>En México y Latinoamérica.</small></div>
-            <div className="stat"><b data-c="470" data-s="K">0</b><span>Vistas en reels</span><small>Divulgación que cambia hábitos.</small></div>
-          </div>
+          <Stats />
+        </div>
+      </section>
+
+      <section className="sec paper grid-bg">
+        <div className="wrap">
+          <div className="head rv"><span className="num">Historial</span><h2 className="disp">Clínicas <span style={{ color: "var(--lime-d)" }}>realizadas.</span></h2><p>Teoría y práctica con caballos reales, en Monterrey y otras ciudades de México.</p></div>
+          <ClinicHistory />
+          <div className="rv" style={{ marginTop: 28 }}><Link className="btn btn-ink" href="/clinicas">Próxima clínica <Arrow /></Link></div>
         </div>
       </section>
 
