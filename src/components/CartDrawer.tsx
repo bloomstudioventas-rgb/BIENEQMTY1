@@ -59,6 +59,11 @@ export default function CartDrawer() {
         <div className="df">
           {!!items.length && (
             <>
+              {(items.find(i => i.id === "barefoot-essentials")?.q ?? 0) >= 3 && (
+                <a className="may-hint" href={waLink("Hola BieneqMty, quiero varios costales de Barefoot Essentials. ¿Qué precio de mayoreo manejan?")} target="_blank" rel="noopener noreferrer">
+                  ¿Varios costales de Barefoot Essentials? <b>Pregunta por precio de mayoreo →</b>
+                </a>
+              )}
               <div className="tot"><span>Total</span><b>{money(total)}</b></div>
               <a className="btn btn-lime wide" href={waLink(msg)} target="_blank" rel="noopener noreferrer"><Wa /> Pedir por WhatsApp</a>
               <p className="note">Te confirmamos existencias, envío y forma de pago por WhatsApp.</p>

@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 import { POSTS } from "@/lib/posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: [string, number][] = [["", 1], ["/clinicas", 0.9], ["/citas", 0.9], ["/tienda", 0.8], ["/academia", 0.8], ["/ebooks", 0.7], ["/blog", 0.7]];
+  const pages: [string, number][] = [["", 1], ["/clinicas", 0.9], ["/citas", 0.9], ["/tienda", 0.8], ["/tienda/barefoot-essentials", 0.8], ["/academia", 0.8], ["/ebooks", 0.7], ["/blog", 0.7]];
   return [
     ...pages.map(([p, priority]) => ({ url: SITE.url + p, lastModified: new Date(), changeFrequency: "weekly" as const, priority })),
     ...POSTS.map(p => ({ url: `${SITE.url}/blog/${p.slug}`, lastModified: new Date(p.date), changeFrequency: "monthly" as const, priority: 0.6 })),

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PRODUCTS, money, waLink, type Product } from "@/lib/data";
 import { cart } from "@/lib/cart";
@@ -56,10 +57,13 @@ export default function Shop() {
             <div className="body">
               <h3>{p.name}</h3>
               <p>{p.short}</p>
+              {p.note && <span className="pnote mono">{p.note}</span>}
               <div className="row">
                 {p.price != null ? <b>${p.price.toLocaleString("es-MX")} <small>MXN</small></b> : <b className="soon">Precio<br />muy pronto</b>}
                 <div style={{ display: "flex", gap: 8 }}>
-                  <button className="btn btn-line" style={lineBtn} onClick={() => openP(p)}>Detalles</button>
+                  {p.page
+                    ? <Link className="btn btn-line" style={lineBtn} href={p.page}>Ver más</Link>
+                    : <button className="btn btn-line" style={lineBtn} onClick={() => openP(p)}>Detalles</button>}
                   {p.price != null
                     ? <button className="btn btn-ink" onClick={() => cart.add(p.id)}>Agregar</button>
                     : <a className="btn btn-ink" href={ask(p)} target="_blank" rel="noopener noreferrer">Pedir informes</a>}
@@ -99,6 +103,7 @@ export default function Shop() {
                 </div>
               )}
               {sel.use && <p className="use"><b>Modo de uso.</b> {sel.use}</p>}
+              {sel.page && <Link href={sel.page} className="use" style={{ color: "var(--lime-d)", fontWeight: 700 }}>Calcula cuánto necesitas y precios de mayoreo →</Link>}
               {sel.price != null
                 ? <button className="btn btn-lime wide" onClick={() => { closeP(); cart.add(sel.id); }}>Agregar al carrito <Arrow /></button>
                 : <a className="btn btn-lime wide" href={ask(sel)} target="_blank" rel="noopener noreferrer">Avísame cuando esté disponible <Arrow /></a>}

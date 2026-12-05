@@ -7,13 +7,14 @@ import type { FotoKey } from "./photos";
 
 export type ToolKey = "pick" | "rasp" | "knife" | "nipper" | "bag";
 /* price sin definir = producto "próximamente": se piden informes por WhatsApp en lugar de agregarlo al carrito. */
-export type Product = { id: string; name: string; tag: string; price?: number; short: string; desc: string; specs: [string, string][]; feats: string[]; draw: ToolKey; photos?: FotoKey[]; analysis?: [string, string][]; use?: string; kind?: string };
+export type Product = { id: string; name: string; tag: string; price?: number; short: string; desc: string; specs: [string, string][]; feats: string[]; draw: ToolKey; photos?: FotoKey[]; analysis?: [string, string][]; use?: string; kind?: string; page?: string; note?: string };
 export type Course = { id: string; title: string; short: string; level: string; dur: string; status: string; desc: string; aud: string; out: string[]; mods: string[] };
 
 export const PRODUCTS: Product[] = [
   {
-    id: "barefoot-essentials", name: "Barefoot Essentials", tag: "Próximamente", kind: "Suplemento",
-    short: "El mineral esencial para el sistema barefoot. Presentación de 10 kg.",
+    id: "barefoot-essentials", name: "Barefoot Essentials", tag: "Nuevo", kind: "Suplemento", price: 1150,
+    page: "/tienda/barefoot-essentials", note: "Desde $11.50 al día por caballo",
+    short: "El mineral esencial para el sistema barefoot. Costal de 10 kg.",
     desc: "Suplemento mineral de Bieneq para acompañar la transición y el mantenimiento barefoot: aporta minerales, biotina, zinc y aminoácidos esenciales para el crecimiento de un casco sano y resistente. Complementa una buena alimentación, no la sustituye.",
     specs: [["Presentación", "Costal de 10 kg"], ["Dosis", "100 a 200 g diarios por cada 500 kg de peso"], ["Rendimiento", "50 a 100 días para un caballo de 500 kg"], ["Para", "Caballos de todas las razas y edades"]],
     feats: ["Crecimiento saludable del casco", "Soporte estructural", "Nutrición optimizada", "Fórmula natural con ingredientes de alta calidad"],
@@ -26,6 +27,11 @@ export const PRODUCTS: Product[] = [
   { id: "navaja", name: "Navaja Doble Bieneq", tag: "Nuevo", price: 3100, short: "Doble filo de acero quirúrgico 440C y mango de ébano. Incluye estuche de cuero.", desc: "Dos filos paralelos de acero quirúrgico para cortes limpios en ambos sentidos sin cambiar de herramienta. Mango de madera noble contorneado para un agarre seguro, incluso con guantes o en ambientes húmedos.", specs: [["Hoja", "Acero quirúrgico 440C"], ["Mango", "Ébano tratado"], ["Filo", "Doble bisel profesional"], ["Ensamble", "Remaches de latón reforzado"]], feats: ["Filo de larga duración, reafilable", "Perfil delgado para lagunas estrechas", "Diseño ambidiestro", "Estuche de cuero artesanal incluido"], draw: "knife" },
   { id: "pinzas", name: "Pinzas One-Touch", tag: "Premium", price: 7000, short: "Alta palanca con resorte integrado: se operan con una sola mano.", desc: "Pinzas de alta palanca con resorte interno que las mantiene abiertas automáticamente. Puedes posicionarlas y cortar con una sola mano mientras sostienes el casco: máxima fuerza con el mínimo esfuerzo.", specs: [["Mecanismo", "Resorte de retorno integrado"], ["Material", "Acero cromo-vanadio forjado"], ["Longitud", "12 in de alta palanca"], ["Puntas", "Alineadas con precisión láser"]], feats: ["Operación con una sola mano", "Mangos recubiertos de polímero técnico", "Ideales para caballos inquietos", "Pensadas para trabajar en solitario"], draw: "nipper" }
 ];
+
+/* Barefoot Essentials: cuentas que usan la página del producto y la calculadora. */
+export const BE = { kg: 10, doseMin: 100, doseMax: 200, refWeight: 500 };
+export const BE_PRICE = PRODUCTS.find(p => p.id === "barefoot-essentials")!.price!;
+export const bePerDay = (dose: number) => (BE_PRICE / (BE.kg * 1000)) * dose;
 
 /* Ilustraciones vectoriales de las herramientas (viewBox 0 0 300 300). */
 const STEEL = '<defs><linearGradient id="stl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2ef"/><stop offset=".45" stop-color="#aab6b0"/><stop offset="1" stop-color="#6f7c76"/></linearGradient><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#4e2f18"/></linearGradient></defs>';

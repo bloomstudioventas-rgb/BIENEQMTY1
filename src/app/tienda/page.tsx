@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Cta, PageHero, Pill } from "@/components/blocks";
 import { Tool } from "@/components/art";
 import Shop from "@/components/Shop";
@@ -24,8 +25,8 @@ export default function Tienda() {
         })),
       }} />
       <PageHero crumb="Tienda" title={<>Herramientas <span className="lime">de precisión.</span></>}
-        lead="Seleccionadas y probadas en campo por nuestro equipo. Lo mismo que usamos en cada recorte, ahora en tus manos. Y muy pronto: Barefoot Essentials, nuestro suplemento mineral."
-        side={<><Pill dot>Nuevo: Barefoot Essentials</Pill><Pill>Envíos a todo México</Pill><Pill>Pedido y pago por WhatsApp</Pill></>}
+        lead="Seleccionadas y probadas en campo por nuestro equipo. Lo mismo que usamos en cada recorte, ahora en tus manos. Y ahora también Barefoot Essentials, nuestro mineral para el casco."
+        side={<><Link className="pill" href="/tienda/barefoot-essentials"><i />Nuevo: Barefoot Essentials →</Link><Pill>Envíos a todo México</Pill><Pill>Pedido y pago por WhatsApp</Pill></>}
         art={<Tool k="nipper" className="art" style={{ color: "var(--bone)" }} />} />
       <section className="sec paper grid-bg">
         <div className="wrap">
