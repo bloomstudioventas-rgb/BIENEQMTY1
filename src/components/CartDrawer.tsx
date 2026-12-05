@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { PRODUCTS, money, waLink } from "@/lib/data";
+import { PRODUCTS, money, productUrl, waLink } from "@/lib/data";
 import { cart, cartTotal, useCart } from "@/lib/cart";
 import { Tool } from "./art";
 import { Foto } from "./Foto";
@@ -45,7 +45,7 @@ export default function CartDrawer() {
               <div className="ci" key={i.id}>
                 {p.photos ? <span className="t tp"><Foto k={p.photos[0]} alt="" fill sizes="84px" /></span> : <Tool k={p.draw} className="t" />}
                 <div>
-                  <b>{p.name}</b><span>{money(p.price ?? 0)}</span>
+                  <Link href={productUrl(p)} onClick={() => cart.close()} style={{ textDecoration: "none", color: "inherit" }}><b>{p.name}</b></Link><span>{money(p.price ?? 0)}</span>
                   <div className="qty">
                     <button aria-label="Quitar uno" onClick={() => cart.setQ(i.id, i.q - 1)}>−</button>
                     <output>{i.q}</output>
@@ -64,9 +64,15 @@ export default function CartDrawer() {
                   ¿Varios costales de Barefoot Essentials? <b>Pregunta por precio de mayoreo →</b>
                 </a>
               )}
+              {!items.some(i => i.id === "barefoot-essentials") && (
+                <Link className="may-hint" href="/tienda/barefoot-essentials" onClick={() => cart.close()}>
+                  Complementa con <b>Barefoot Essentials</b>, el mineral para cascos sanos →
+                </Link>
+              )}
               <div className="tot"><span>Total</span><b>{money(total)}</b></div>
               <a className="btn btn-lime wide" href={waLink(msg)} target="_blank" rel="noopener noreferrer"><Wa /> Pedir por WhatsApp</a>
               <p className="note">Te confirmamos existencias, envío y forma de pago por WhatsApp.</p>
+              <Link className="note" href="/tienda" onClick={() => cart.close()} style={{ textAlign: "center" }}>← Seguir comprando</Link>
             </>
           )}
         </div>

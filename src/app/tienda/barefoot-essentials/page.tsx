@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Tool } from "@/components/art";
 import { Cta, Pill } from "@/components/blocks";
 import AddBtn from "@/components/be/AddBtn";
-import BuyBar from "@/components/be/BuyBar";
+import ProductBar from "@/components/shop/ProductBar";
 import Calc from "@/components/be/Calc";
 import { Wa } from "@/components/icons";
 import JsonLd from "@/components/JsonLd";
@@ -36,6 +36,7 @@ const FAQ: [string, string][] = [
   ["¿Cuánto me dura un costal?", "Para un caballo de 500 kg, un costal de 10 kg rinde de 50 a 100 días según la dosis. Usa la calculadora para ver tu caso exacto."],
   ["¿Sustituye su alimento?", "No. Es un complemento mineral: acompaña una dieta basada en forraje de buena calidad, no la reemplaza."],
   ["¿Hacen envíos?", "Sí, a todo México. Te confirmamos el costo y el tiempo de entrega por WhatsApp al hacer tu pedido."],
+  ["¿Lo venden en Mercado Libre?", "Sí. Puedes comprarlo en nuestra tienda de Mercado Libre con su Compra Protegida, o directo con nosotros por WhatsApp al precio de esta página."],
   ["¿Tienen precio de mayoreo?", "Sí. Si compras varios costales, tienes caballeriza o quieres distribuirlo, escríbenos y te cotizamos según el volumen."],
   ["¿Lo puede tomar un caballo con herraduras?", "Está pensado para el sistema barefoot, pero cualquier caballo necesita un casco bien nutrido. Si tu caballo tiene alguna condición de salud, consúltalo con tu veterinario."],
 ];
@@ -64,6 +65,7 @@ export default function BarefootEssentials() {
               <AddBtn />
               <a className="btn btn-line" href={waLink(`Hola BieneqMty, quiero pedir Barefoot Essentials (10 kg, ${money(BE_PRICE)}).`)} target="_blank" rel="noopener noreferrer"><Wa /> Pedir por WhatsApp</a>
             </div>
+            {P.ml && <a className="be-ml" href={P.ml} target="_blank" rel="noopener noreferrer"><span className="ml-dot" aria-hidden="true" />¿Prefieres Mercado Libre? <b>Cómpralo ahí con Compra Protegida →</b></a>}
             <div className="be-pills"><Pill dot>Envíos a todo México</Pill><Pill>Precio de mayoreo</Pill><Pill>Pedido y pago por WhatsApp</Pill></div>
           </div>
           <div className="be-art"><Tool k="bag" /></div>
@@ -143,8 +145,8 @@ export default function BarefootEssentials() {
 
       <Cta title={<>Empieza <span className="lime">hoy.</span></>}
         text={`Un costal de 10 kg por ${money(BE_PRICE)}. Te confirmamos envío y forma de pago por WhatsApp.`}
-        primary={[waLink(`Hola BieneqMty, quiero pedir Barefoot Essentials (10 kg, ${money(BE_PRICE)}).`), "Pedir por WhatsApp"]} secondary={["/tienda", "Ver toda la tienda"]} />
-      <BuyBar />
+        primary={[waLink(`Hola BieneqMty, quiero pedir Barefoot Essentials (10 kg, ${money(BE_PRICE)}).`), "Pedir por WhatsApp"]} secondary={P.ml ? [P.ml, "Comprar en Mercado Libre"] : ["/tienda", "Ver toda la tienda"]} />
+      <ProductBar p={P} second={["#calculadora", "Calcular"]} />
     </>
   );
 }

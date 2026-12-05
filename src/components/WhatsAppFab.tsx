@@ -24,7 +24,7 @@ export default function WhatsAppFab() {
     addEventListener("scroll", on, { passive: true });
     return () => removeEventListener("scroll", on);
   }, []);
-  if (path === "/clinicas" || path === "/tienda/barefoot-essentials") return null;
+  if (path === "/clinicas" || path.startsWith("/tienda/")) return null;
   const msg = MSG[path] ?? "Hola BieneqMty, me gustaría recibir información.";
   return (
     <a className={"fab" + (show && !open ? " on" : "")} href={waLink(msg)} target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" tabIndex={show ? 0 : -1}>
