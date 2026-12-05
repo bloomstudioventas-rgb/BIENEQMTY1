@@ -4,7 +4,7 @@ import { Hoof, Tool } from "@/components/art";
 import HeroPlate from "@/components/home/HeroPlate";
 import Transform from "@/components/home/Transform";
 import Reels from "@/components/home/Reels";
-import Compare from "@/components/Compare";
+import CaseCard from "@/components/CaseCard";
 import Strip from "@/components/Strip";
 import { Foto } from "@/components/Foto";
 import type { FotoKey } from "@/lib/photos";
@@ -12,14 +12,8 @@ import Countdown from "@/components/Countdown";
 import AddToCalendar from "@/components/AddToCalendar";
 import PostCard from "@/components/PostCard";
 import { POSTS } from "@/lib/posts";
-import { CLINIC } from "@/lib/data";
+import { CASES, CLINIC, TESTIMONIALS } from "@/lib/data";
 
-const TESTIMONIALS: [string, string, string, FotoKey][] = [
-  ["Alonso Álvarez", "Apaseo el Grande, Gto.", "ClsvEWI-3CI", "testimonios/alonso-alvarez"],
-  ["Antonio Rodríguez", "Parras, Coah.", "QUaaMzjiRB4", "testimonios/antonio-rodriguez"],
-  ["Dante Torres", "Toluca, Edo. Méx.", "rM0tBunVGdc", "testimonios/dante-torres"],
-  ["MVZ Iván Huerta", "Puebla, Pue.", "vI-gKEhcdL8", "testimonios/ivan-huerta"],
-];
 const CAMPO: { k: FotoKey; alt: string }[] = [
   { k: "campo/recorte-2", alt: "José Manuel Luna recortando un casco" },
   { k: "campo/casco-1", alt: "Casco sostenido durante la evaluación" },
@@ -71,16 +65,8 @@ export default function Home() {
             <h2 className="disp">El dibujo explica. <span style={{ color: "var(--lime-d)" }}>El casco lo demuestra.</span></h2>
             <p>Fotos de cascos de caballos que acompañamos. Desliza para comparar el antes y el después.</p>
           </div>
-          <div className="cases" style={{ marginTop: 0 }}>
-            <figure className="case rv">
-              <Compare before="casos/caso2-antes" after="casos/caso2-despues" label="Caso 01" />
-              <figcaption><b>Caso 01</b><span>Rehabilitación · vista solar</span></figcaption>
-            </figure>
-            <figure className="case rv">
-              <Compare before="casos/caso1-antes" after="casos/caso1-despues" label="Caso 02" />
-              <figcaption><b>Caso 02</b><span>Transición barefoot · antes y después</span></figcaption>
-            </figure>
-          </div>
+          <div className="cases" style={{ marginTop: 0 }}>{CASES.slice(0, 2).map(c => <CaseCard key={c.id} c={c} />)}</div>
+          <div className="rv" style={{ marginTop: 24 }}><Link className="btn btn-ink" href="/casos">Ver casos y testimonios <Arrow /></Link></div>
         </div>
       </section>
 
@@ -227,6 +213,7 @@ export default function Home() {
               <blockquote style={{ marginTop: 18 }}>“Eleva tus estándares. Trata a los caballos como <span className="lime">merecen.</span>”</blockquote>
               <p style={{ maxWidth: "52ch", margin: "26px 0 0", color: "rgba(239,233,220,.75)", fontSize: 18 }}>Impulsando la revolución del bienestar equino en México: devolverle la salud natural a cada casco con ciencia, educación y herramientas de precisión.</p>
               <div className="sig"><div><b>José Manuel Luna</b><span>Fundador · Podología equina</span></div></div>
+              <Link className="btn btn-line" href="/nosotros" style={{ marginTop: 24 }}>Conoce nuestra historia <Arrow /></Link>
             </div>
           </div>
           <Reels />

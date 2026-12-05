@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/track";
 import { waLink } from "@/lib/data";
 import { Arrow, Wa } from "./icons";
 
@@ -166,7 +167,7 @@ export default function Booking() {
         <span className="ok"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6"><path d="m5 12 5 5 9-10" /></svg></span>
         <h2 className="disp">Todo <Lime>listo.</Lime></h2>
         <p style={{ maxWidth: "46ch", opacity: 0.75, margin: 0 }}>Envía tu solicitud por WhatsApp. Te confirmamos disponibilidad{mode === "presencial" ? " y cotización" : ""} lo antes posible.</p>
-        <a className="btn btn-lime" href={waLink(msg)} target="_blank" rel="noopener noreferrer"><Wa /> Enviar por WhatsApp</a>
+        <a className="btn btn-lime" href={waLink(msg)} target="_blank" rel="noopener noreferrer" onClick={() => track("cita_enviada", { modalidad: m.n })}><Wa /> Enviar por WhatsApp</a>
         <button className="btn btn-line" style={lineBtn} onClick={() => setStep(3)}>Editar datos</button>
       </div>
     );

@@ -1,5 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/track";
+import Reminder from "./Reminder";
 import { MAYOREO_MIN, BE, BE_PRICE, money, waLink } from "@/lib/data";
 import { cart } from "@/lib/cart";
 import { Wa } from "../icons";
@@ -17,7 +19,16 @@ export default function Calc() {
   const monthCost = (BE_PRICE / BE.kg) * kgMonth;             // gasto real del mes según consumo
   const days = Math.floor((BE.kg * 1000) / gDay);           // días que dura un costal
   const perHorseDay = (BE_PRICE / (BE.kg * 1000)) * (dose * w) / BE.refWeight;
+  const orderDays = Math.floor((bags * BE.kg * 1000) / gDay); // días que dura el pedido sugerido
   const big = bags >= MAYOREO;
+  // Registra una sola vez que el visitante usó la calculadora (al primer cambio).
+  const used = useRef(false), init = useRef(true);
+  useEffect(() => {
+    if (init.current) { init.current = false; return; }
+    if (used.current) return;
+    used.current = true;
+    track("calculadora", { caballos: n, peso: w, dosis: dose });
+  }, [n, w, dose]);
   const msg = `Hola BieneqMty, quiero Barefoot Essentials.\n• Caballos: ${n} (≈${w} kg)\n• Consumo estimado: ${kgMonth.toFixed(1)} kg al mes\n• Pedido: ${bags} costal${bags > 1 ? "es" : ""} de 10 kg (${money(bags * BE_PRICE)})` + (big ? "\n¿Qué precio de mayoreo manejan?" : "");
   const num = (v: string, min: number, max: number) => Math.min(max, Math.max(min, Number(v) || min));
   return (
@@ -57,6 +68,7 @@ export default function Calc() {
         {big && <p className="may">Con {bags} costales al mes, <b>pregunta por nuestro precio de mayoreo</b>.</p>}
         <a className="btn btn-lime" href={waLink(msg)} target="_blank" rel="noopener noreferrer"><Wa /> {big ? "Pedir precio de mayoreo" : "Pedir por WhatsApp"}</a>
         {!big && <button type="button" className="btn btn-line" onClick={() => cart.add("barefoot-essentials", bags)}>Agregar {bags} al carrito</button>}
+        <Reminder bags={bags} days={orderDays} />
       </aside>
     </div>
   );

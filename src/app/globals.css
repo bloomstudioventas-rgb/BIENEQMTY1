@@ -873,7 +873,7 @@ a.pill{color:inherit;text-decoration:none}a.pill:hover{border-color:var(--lime)}
 .bc-out .big{display:flex;align-items:center;gap:14px;padding:12px 0 16px;border:0}
 .bc-out .big b{font:850 86px/.8 var(--sans);font-stretch:62%;color:var(--lime)}
 .bc-out .big span{font-size:15px;line-height:1.3;opacity:.8}
-.bc-out>div:not(.big){display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(239,233,220,.15);font-size:15px}
+.bc-out>div:not(.big):not(.remind){display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(239,233,220,.15);font-size:15px}
 .bc-out .tot{align-items:baseline;border-top:1.5px solid rgba(239,233,220,.5)!important}
 .bc-out .tot b{font:850 32px/1 var(--sans);font-stretch:70%;color:var(--lime)}
 .bc-out .may{margin:10px 0 0;font-size:14px;padding:12px 14px;border-radius:14px;background:rgba(62,224,122,.14);color:var(--bone)}
@@ -954,3 +954,27 @@ a.pill{color:inherit;text-decoration:none}a.pill:hover{border-color:var(--lime)}
 .be-save{color:rgba(239,233,220,.75)!important}.be-save s{opacity:.7}.be-save b{color:var(--lime);font:700 12px var(--mono)}
 .bb-save{margin:0;padding:10px 14px;border-radius:14px;background:rgba(62,224,122,.18);font-size:14.5px}.bb-save b{color:var(--lime-d)}
 .prod .row b s.mlp{display:block;margin-top:6px;font:500 12px var(--mono);opacity:.55}
+.remind{margin-top:6px;padding:16px;border-radius:18px;border:1px dashed rgba(239,233,220,.3);display:grid;gap:8px}
+.remind .mono{font-size:11.5px;color:var(--lime)}
+.remind p{margin:0;font-size:14.5px;line-height:1.45;color:rgba(239,233,220,.82)}.remind p b{color:var(--bone)}
+.rm-b{display:flex;flex-wrap:wrap;gap:6px}
+.rm-b a,.rm-b button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(239,233,220,.28);background:transparent;color:var(--bone);font:600 13px var(--sans);text-decoration:none;cursor:pointer}
+.rm-b a:hover,.rm-b button:hover{background:var(--bone);color:var(--g9)}
+.rm-b svg{width:14px;height:14px}
+/* casos y nosotros */
+.case-dl{margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:rgba(11,38,24,.15);border:1px solid rgba(11,38,24,.15);border-radius:14px;overflow:hidden}
+.case-dl div{background:var(--bone);padding:10px 12px}.case-dl dt{font:500 11px var(--mono);opacity:.6}.case-dl dd{margin:3px 0 0;font-weight:600;font-size:14.5px}
+.share-case{display:grid;gap:4px;margin-top:28px;padding:22px 24px;border-radius:22px;background:var(--ink);color:var(--bone);text-decoration:none}
+.share-case b{font:850 26px/1 var(--sans);font-stretch:70%;text-transform:uppercase}.share-case span{opacity:.75}.share-case:hover span{color:var(--lime);opacity:1}
+.nos-q{margin:0;font:800 clamp(24px,2.4vw,34px)/1.05 var(--sans);font-stretch:72%;text-transform:uppercase}
+.nos-pill{color:var(--ink);border-color:rgba(11,38,24,.3)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pillar{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:26px;border:1.5px solid rgba(11,38,24,.15);background:#fff6;color:var(--ink);text-decoration:none;transition:transform .3s,box-shadow .3s}
+.pillar:hover{transform:translateY(-4px);box-shadow:0 30px 50px -34px rgba(11,38,24,.5)}
+.pillar .mono{color:var(--lime-d)}.pillar b{font:850 clamp(32px,3vw,44px)/.95 var(--sans);font-stretch:68%;text-transform:uppercase}
+.pillar>span:not(.mono){opacity:.75}.pillar em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:700;display:inline-flex;gap:8px;align-items:center}.pillar em svg{width:16px;height:16px}
+.nos-recon{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+@media (max-width:860px){.pillars{grid-template-columns:1fr}.nos-recon{grid-template-columns:1fr 1fr}.nos-recon figure:last-child{grid-column:span 2;aspect-ratio:16/9}}
+.bc-out .remind{display:grid;justify-content:stretch;gap:8px;padding:16px;border:1px dashed rgba(239,233,220,.3);border-radius:18px;margin-top:8px}
+.bc-out .remind .rm-b{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;padding:0;border:0}
+.bc-out .remind .rm-b a,.bc-out .remind .rm-b button{white-space:nowrap}

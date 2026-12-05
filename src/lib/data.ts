@@ -122,3 +122,24 @@ export const TIERS: Record<"presencial" | "online", Tier[]> = {
     { n: "VIP", tg: "Mayor acompañamiento", p: 3500, hl: true, d: "Aprende en vivo, repasa con calma y vuelve con tus dudas a una sesión grupal.", inc: ["Todo lo de Participativo", "Grabaciones por 30 días", "Constancia digital", "Sesión grupal posterior", "Revisión educativa de un caso"], lim: "El seguimiento es grupal; no incluye asesoría individual." },
   ],
 };
+
+/** Testimonios en video de alumnos: [nombre, lugar, id de YouTube, foto]. */
+export const TESTIMONIALS: [string, string, string, FotoKey][] = [
+  ["Alonso Álvarez", "Apaseo el Grande, Gto.", "ClsvEWI-3CI", "testimonios/alonso-alvarez"],
+  ["Antonio Rodríguez", "Parras, Coah.", "QUaaMzjiRB4", "testimonios/antonio-rodriguez"],
+  ["Dante Torres", "Toluca, Edo. Méx.", "rM0tBunVGdc", "testimonios/dante-torres"],
+  ["MVZ Iván Huerta", "Puebla, Pue.", "vI-gKEhcdL8", "testimonios/ivan-huerta"],
+];
+
+/**
+ * Casos reales (antes / después). Para agregar uno: sube las dos fotos a public/fotos/casos,
+ * regístralas en photos.ts y añade una entrada aquí. Los campos opcionales solo se muestran si existen.
+ */
+export type Case = {
+  id: string; title: string; kind: string; before: FotoKey; after: FotoKey;
+  horse?: string; place?: string; problem?: string; time?: string; result?: string;
+};
+export const CASES: Case[] = [
+  { id: "caso-01", title: "Caso 01", kind: "Rehabilitación · vista solar", before: "casos/caso2-antes", after: "casos/caso2-despues" },
+  { id: "caso-02", title: "Caso 02", kind: "Transición barefoot", before: "casos/caso1-antes", after: "casos/caso1-despues" },
+];

@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Reveals from "@/components/Reveals";
 import JsonLd from "@/components/JsonLd";
 import WhatsAppFab from "@/components/WhatsAppFab";
+import Tracking from "@/components/Tracking";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE } from "@/lib/site";
@@ -44,8 +45,23 @@ const BUSINESS = {
   telephone: `+${WA}`,
   address: { "@type": "PostalAddress", addressLocality: "Monterrey", addressRegion: "Nuevo León", addressCountry: "MX" },
   areaServed: "MX",
-  founder: { "@type": "Person", name: "José Manuel Luna" },
+  founder: { "@type": "Person", name: "José Manuel Luna", url: `${SITE.url}/nosotros` },
+  slogan: "El segundo corazón del caballo",
+  knowsAbout: ["Podología equina", "Sistema barefoot", "Recorte natural de cascos", "Rehabilitación de cascos", "Biomecánica equina"],
+  makesOffer: [
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Evaluación de cascos por videollamada" }, price: 1500, priceCurrency: "MXN" },
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Clínica presencial de podología equina" } },
+  ],
   sameAs: [SITE.instagram, SITE.youtube, SITE.facebook],
+};
+const WEBSITE = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#sitio`,
+  url: SITE.url,
+  name: SITE.name,
+  inLanguage: "es-MX",
+  publisher: { "@id": `${SITE.url}/#negocio` },
 };
 export const viewport: Viewport = { themeColor: "#0b2618" };
 
@@ -55,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip" href="#contenido">Saltar al contenido</a>
         <JsonLd data={BUSINESS} />
+        <JsonLd data={WEBSITE} />
         <Nav />
         <CartDrawer />
         <main id="contenido">{children}</main>
@@ -63,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WhatsAppFab />
         <Analytics />
         <SpeedInsights />
+        <Tracking />
       </body>
     </html>
   );

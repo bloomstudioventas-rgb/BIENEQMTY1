@@ -1,6 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { PRODUCTS } from "./data";
+import { track } from "./track";
 
 export type CartItem = { id: string; q: number };
 type State = { items: CartItem[]; open: boolean };
@@ -29,6 +30,7 @@ export const cart = {
   add(id: string, q = 1) {
     load();
     if (PRODUCTS.find(p => p.id === id)?.price == null) return;
+    track("add_to_cart", { id, q });
     const has = state.items.some(i => i.id === id);
     set({ items: has ? state.items.map(i => (i.id === id ? { ...i, q: i.q + q } : i)) : [...state.items, { id, q }], open: true });
   },
