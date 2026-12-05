@@ -5,9 +5,9 @@ import { CX, f, geo, hoofSVG, lerp, placeNails } from "@/lib/hoof";
 const g0 = geo(0);
 const STATES: [number, string, string][] = [
   [0, "Contraído", "Talones cerrados, ranilla delgada y sin contacto con el suelo. La herradura carga todo el peso en la muralla."],
-  [0.35, "Despertando", "Sin herradura, la ranilla vuelve a tocar el suelo y empieza a recibir estímulo en cada pisada."],
-  [0.7, "Expandiéndose", "Los talones se abren y la palma gana concavidad. El casco recupera su mecanismo natural."],
-  [0.95, "Funcional", "Casco ancho, ranilla robusta y talones abiertos: el segundo corazón late de nuevo."],
+  [0.12, "Despertando", "Alrededor del tercer mes empiezan a notarse los primeros cambios: la ranilla vuelve a tocar el suelo y recibe estímulo en cada pisada."],
+  [0.38, "Expandiéndose", "Desde los 9 meses, aproximadamente, los talones se abren y la palma gana concavidad. El casco recupera su mecanismo natural."],
+  [0.95, "Funcional", "Entre 9 meses y 2 años, según cada caballo: casco ancho, ranilla robusta y talones abiertos. El segundo corazón late de nuevo."],
 ];
 
 const NS = "http://www.w3.org/2000/svg";
@@ -72,7 +72,7 @@ export default function Transform() {
 
   let s = STATES[0];
   for (const x of STATES) if (t >= x[0]) s = x;
-  const day = Math.round(t * 90);
+  const mo = Math.round(t * 24); // la escala del control va de 0 a 24 meses
   const hy = g.heelY - lerp(56, 72, t) - 12, hh = g.hh;
   const r1 = Math.round((g.hh / g0.hh - 1) * 100), r2 = Math.round((g.fh / g0.fh - 1) * 100), r3 = Math.round(Math.min(1, t * 1.15) * 100);
   const tag = t < 0.12 ? "Herrado" : t >= 0.95 ? "Barefoot" : "En transición";
@@ -93,11 +93,11 @@ export default function Transform() {
         <div className="slider">
           <label htmlFor="rng" className="mono" style={{ display: "block", marginBottom: 2 }}>Tiempo en transición</label>
           <input id="rng" type="range" min="0" max="100" value={v} style={{ "--v": v + "%" } as React.CSSProperties}
-            aria-valuetext={`Día ${day}, ${s[1]}`}
+            aria-valuetext={`Mes ${mo}, ${s[1]}`}
             onPointerDown={() => { touched.current = true; }}
             onKeyDown={() => { touched.current = true; }}
             onChange={e => setV(+e.target.value)} />
-          <div className="ends"><span>Día 0 · herrado</span><span>{t >= 1 ? "Día 90+" : `Día ${day}`}</span><span>Día 90+ · barefoot</span></div>
+          <div className="ends"><span>Mes 0 · herrado</span><span>{mo === 1 ? "1 mes" : `${mo} meses`}</span><span>9 a 24 meses · barefoot</span></div>
         </div>
       </div>
       <div className="rv">
@@ -108,7 +108,7 @@ export default function Transform() {
           <div><span>Ancho de ranilla</span><b>+{r2}%</b></div>
           <div><span>Contacto natural con el suelo</span><b>{r3}%</b></div>
         </div>
-        <p className="note">Ilustración esquemática con fines educativos. Cada caballo evoluciona distinto; los porcentajes describen el dibujo, no un caso clínico.</p>
+        <p className="note">Ilustración esquemática con fines educativos. Los tiempos son aproximados: el cambio real toma de 9 meses a 2 años según cada caballo. Los porcentajes describen el dibujo, no un caso clínico.</p>
       </div>
     </div>
   );

@@ -93,15 +93,15 @@ export default function Home() {
         <div className="wrap">
           <div className="head rv">
             <span className="num">Lámina 03</span>
-            <h2 className="disp">90 días. Cuatro <span style={{ color: "var(--lime-d)" }}>etapas.</span></h2>
-            <p>Un proceso claro y documentado, con registro fotográfico de cada visita para que veas el avance con tus propios ojos.</p>
+            <h2 className="disp">9 meses a 2 años. Cuatro <span style={{ color: "var(--lime-d)" }}>etapas.</span></h2>
+            <p>A los 3 meses apenas empiezan a notarse los cambios; el resultado real toma aproximadamente de 9 meses a 2 años, según cada caballo. Funciona para todos los caballos, pero requiere paciencia del dueño. Con registro fotográfico de cada visita para que veas el avance.</p>
           </div>
           <div className="track">
             <div className="fill" />
             <div className="step"><span className="when">Día 0</span><h3>Evaluación</h3><p>Aplomos, casco, entorno, dieta y movimiento. Diagnóstico completo antes de tocar el casco.</p></div>
             <div className="step"><span className="when">Día 1</span><h3>Recorte funcional</h3><p>Recorte barefoot conservador, respetando la anatomía y el momento de cada caballo.</p></div>
-            <div className="step"><span className="when">Semanas 2–12</span><h3>Transición</h3><p>Ajustes periódicos y protección con botas cuando el terreno lo pide.</p></div>
-            <div className="step"><span className="when">Día 90+</span><h3>Seguimiento</h3><p>Plan de mantenimiento y educación al propietario para sostener el resultado.</p></div>
+            <div className="step"><span className="when">Meses 1–9</span><h3>Transición</h3><p>Ajustes periódicos y botas cuando el terreno lo pide. Hacia el tercer mes se notan los primeros cambios.</p></div>
+            <div className="step"><span className="when">Mes 9 a 24</span><h3>Seguimiento</h3><p>El casco termina de remodelarse según cada caballo. Plan de mantenimiento para sostener el resultado.</p></div>
           </div>
         </div>
       </section>

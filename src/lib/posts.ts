@@ -23,7 +23,7 @@ export const POSTS: Post[] = [
         "Movimiento: el casco se fortalece con el uso, idealmente en terrenos variados.",
         "Alimentación adecuada: dietas altas en azúcares y almidones pueden afectar la calidad del casco.",
         "Entorno: espacio, compañía y superficies que permitan moverse.",
-        "Paciencia y seguimiento: la transición lleva semanas o meses y cada caballo va a su ritmo.",
+        "Paciencia y seguimiento: los primeros cambios se notan hacia los 3 meses, pero la transición completa lleva aproximadamente de 9 meses a 2 años, según cada caballo.",
       ] },
       { h: "¿Todos los caballos pueden estar descalzos?" },
       { p: "Muchos sí, con una transición bien acompañada. Algunos necesitan protección temporal, como botas, mientras el casco se adapta o según el terreno y el trabajo que realizan. La decisión debe tomarse caso por caso, observando al caballo y con el apoyo de profesionales." },
