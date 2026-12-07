@@ -15,6 +15,7 @@ import { POSTS } from "@/lib/posts";
 import { CASES, CLINIC, SOCIAL, TESTIMONIALS } from "@/lib/data";
 import Stats from "@/components/Stats";
 import ClinicHistory from "@/components/ClinicHistory";
+import Expectations from "@/components/Expectations";
 
 const CAMPO: { k: FotoKey; alt: string }[] = [
   { k: "campo/recorte-2", alt: "José Manuel Luna recortando un casco" },
@@ -43,7 +44,7 @@ export default function Home() {
             <p className="lead">Podología equina y sistema barefoot con José Manuel Luna. Rehabilitamos, enseñamos y equipamos a quienes cuidan caballos en serio.</p>
             <div className="ctas">
               <Link className="btn btn-lime" href="/citas">Agendar evaluación <Arrow /></Link>
-              <a className="btn btn-line" href="#casco">Ver la transformación</a>
+              <Link className="btn btn-line" href="/test">¿Qué necesita mi caballo?</Link>
             </div>
             <a className="proof" href={SOCIAL.igUrl} target="_blank" rel="noopener noreferrer">
               <span className="avs" aria-hidden="true">{TESTIMONIALS.map(([n, , , f]) => <span key={n}><Foto k={f} alt="" fill sizes="40px" style={{ objectPosition: "50% 22%" }} /></span>)}</span>
@@ -103,6 +104,18 @@ export default function Home() {
             <div className="step"><span className="when">Meses 1–9</span><h3>Transición</h3><p>Ajustes periódicos y botas cuando el terreno lo pide. Hacia el tercer mes se notan los primeros cambios.</p></div>
             <div className="step"><span className="when">Mes 9 a 24</span><h3>Seguimiento</h3><p>El casco termina de remodelarse según cada caballo. Plan de mantenimiento para sostener el resultado.</p></div>
           </div>
+        </div>
+      </section>
+
+      {/* EXPECTATIVAS */}
+      <section className="sec grid-bg" id="expectativas" style={{ background: "var(--g9)" }}>
+        <div className="wrap">
+          <div className="head rv">
+            <span className="num">Expectativas reales</span>
+            <h2 className="disp">Sin atajos. <span className="lime">Sin promesas falsas.</span></h2>
+            <p>Lo que puedes esperar, en cuánto tiempo y qué necesita poner cada quien.</p>
+          </div>
+          <Expectations />
         </div>
       </section>
 
@@ -261,7 +274,7 @@ export default function Home() {
           <p>Agenda una evaluación presencial en Monterrey o una asesoría remota. Te decimos con claridad qué necesita tu caballo y cuánto tiempo tomará.</p>
           <div className="ctas">
             <Link className="btn btn-lime" href="/citas">Agendar evaluación <Arrow /></Link>
-            <Link className="btn btn-line" href="/academia">Ver cursos en línea</Link>
+            <Link className="btn btn-line" href="/test">Haz el test de 1 minuto</Link>
           </div>
         </div>
       </section>

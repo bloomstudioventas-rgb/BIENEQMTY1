@@ -46,7 +46,7 @@ export default function Nav() {
         <div className="wrap">
           <div className="bar">
             <Link href="/" aria-label="BieneqMty, inicio" onClick={close}>
-              <Image className="logo" src="/logo.png" alt="BieneqMty" width={420} height={160} priority />
+              <Image className="logo" src="/logo.png" alt="BieneqMty" width={210} height={80} sizes="120px" priority />
             </Link>
             <ul>
               {PAGES.map(([h, l]) => (

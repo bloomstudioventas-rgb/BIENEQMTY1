@@ -70,7 +70,7 @@ export default function HeroPlate() {
       </div>
       <div className="part-card" aria-live="polite">
         <div className="mono lime">{pad(i)} / 06</div>
-        <h3>{p.n}</h3>
+        <b className="pc-n">{p.n}</b>
         <p>{p.d}</p>
       </div>
       <div className="chips">

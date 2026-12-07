@@ -17,7 +17,7 @@ const DESC = `Suplemento mineral Bieneq para el casco del caballo: biotina, zinc
 
 export const metadata: Metadata = {
   title: TITLE, description: DESC, alternates: { canonical: P.page },
-  openGraph: { title: TITLE, description: DESC, url: P.page, siteName: SITE.name, locale: "es_MX", type: "website", images: [{ url: "/tienda/opengraph-image.jpg", alt: "Tienda BieneqMty" }] },
+  openGraph: { title: TITLE, description: DESC, url: P.page, siteName: SITE.name, locale: "es_MX", type: "website" },
 };
 
 const WHY = [

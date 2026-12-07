@@ -6,6 +6,36 @@ export type Post = { slug: string; title: string; excerpt: string; date: string;
 
 export const POSTS: Post[] = [
   {
+    slug: "cuanto-tarda-la-transicion-barefoot",
+    title: "¿Cuánto tarda la transición barefoot? Tiempos reales, sin promesas",
+    excerpt: "A los 3 meses apenas empiezan a notarse los cambios; el resultado real toma de 9 meses a 2 años. Qué pasa en cada etapa y qué depende de ti.",
+    date: "2026-12-07", read: 4, tag: "Fundamentos", cover: "campo/casco-3",
+    body: [
+      { p: "Es la pregunta que más nos hacen, y la respuesta honesta es: más de lo que mucha gente espera. Quitar la herradura toma un día; que el casco se remodele y recupere su función natural toma meses." },
+      { h: "Los tiempos, en resumen" },
+      { ul: [
+        "Día 0: evaluación completa del casco, los aplomos, el entorno y la alimentación.",
+        "Alrededor de los 3 meses: empiezan a notarse los primeros cambios, poco a poco.",
+        "De 9 meses a 2 años, aproximadamente: el resultado real. El tiempo exacto depende de cada caballo.",
+      ] },
+      { h: "¿Por qué tarda tanto?" },
+      { p: "Porque el casco crece despacio. La muralla tarda muchos meses en renovarse desde la corona hasta el suelo, así que el casco que ves hoy se formó con las condiciones de meses atrás. Cada recorte acompaña ese crecimiento; no lo puede adelantar." },
+      { h: "Qué depende de cada caballo" },
+      { p: "La edad, cuánto tiempo estuvo herrado, el estado de sus cascos al empezar, el terreno donde vive y lo que come. Por eso dos caballos que empiezan el mismo día pueden avanzar a ritmos muy distintos." },
+      { h: "Qué depende de ti" },
+      { ul: [
+        "Paciencia y constancia durante todo el proceso.",
+        "Movimiento diario, idealmente en terrenos variados.",
+        "Alimentación adecuada, baja en azúcares y almidones.",
+        "Recortes periódicos y seguir el plan.",
+        "Botas cuando el terreno lo pide, sobre todo al principio.",
+      ] },
+      { h: "Funciona para todos los caballos, no para todos los dueños" },
+      { p: "El barefoot funciona para todos los caballos, pero no todos los dueños tienen la paciencia que pide. Quien espera resultados en semanas suele abandonar justo cuando el casco empieza a responder. Si sabes desde el inicio que el camino es de meses, es mucho más fácil llegar." },
+      { note: "Este artículo es informativo. Si tu caballo tiene cojera, dolor o cambios en el casco, consulta a un veterinario o a un profesional del casco antes de hacer cambios." },
+    ],
+  },
+  {
     slug: "que-es-el-barefoot",
     title: "¿Qué es el barefoot? El caballo descalzo, explicado sin rodeos",
     excerpt: "Qué significa mantener a un caballo sin herraduras, qué necesita para lograrlo y por qué no se trata solo de quitar el herraje.",
