@@ -16,13 +16,13 @@ export const PRODUCTS: Product[] = [
     id: "barefoot-essentials", name: "Barefoot Essentials", tag: "Nuevo", kind: "Suplemento", price: 1150, cat: "Nutrición",
     mlPrice: 1900,
     ml: "https://www.mercadolibre.com.mx/suplemento-minerales-para-cabllaos-todas-las-edades/up/MLMU6011607489",
-    page: "/tienda/barefoot-essentials", note: "Desde $11.50 al día por caballo",
+    page: "/tienda/barefoot-essentials", note: "Desde $23 al día por caballo",
     short: "El mineral esencial para el sistema barefoot. Costal de 10 kg.",
     desc: "Suplemento mineral de Bieneq para acompañar la transición y el mantenimiento barefoot: aporta minerales, biotina, zinc y aminoácidos esenciales para el crecimiento de un casco sano y resistente. Complementa una buena alimentación, no la sustituye.",
-    specs: [["Presentación", "Costal de 10 kg"], ["Dosis", "100 a 200 g diarios por cada 500 kg de peso"], ["Rendimiento", "50 a 100 días para un caballo de 500 kg"], ["Para", "Caballos de todas las razas y edades"]],
+    specs: [["Presentación", "Costal de 10 kg"], ["Dosis", "200 a 300 g diarios por cada 500 kg de peso"], ["Rendimiento", "33 a 50 días para un caballo de 500 kg"], ["Para", "Caballos de todas las razas y edades"]],
     feats: ["Crecimiento saludable del casco", "Soporte estructural", "Nutrición optimizada", "Fórmula natural con ingredientes de alta calidad"],
     analysis: [["Proteína cruda", "18.5 %"], ["Grasa cruda", "7.0 %"], ["Fibra cruda", "9.5 %"], ["Humedad", "11.0 %"], ["Calcio", "1.2 %"], ["Fósforo", "0.8 %"], ["Biotina", "10 mg/kg"], ["Zinc", "150 mg/kg"], ["Aminoácidos esenciales", "Sí"]],
-    use: "Suministrar de 100 a 200 g diarios por cada 500 kg de peso corporal. Ajustar según la actividad y las necesidades del caballo. Proveer siempre agua limpia y fresca.",
+    use: "Suministrar de 200 a 300 g diarios por cada 500 kg de peso corporal. Ajustar según la actividad y las necesidades del caballo. Proveer siempre agua limpia y fresca.",
     draw: "bag", photos: ["tienda/be-1", "tienda/be-2"],
   },
   { id: "hoofpick", cat: "Herramientas", name: "Hoofpick Bieneq Pro", tag: "Exclusivo", price: 1249, short: "Limpiacascos de acero inoxidable 316L con grabado láser y mango antideslizante.", desc: "Diseñado para el profesional que no acepta compromisos. Ergonomía superior y durabilidad extrema: acero inoxidable de alta resistencia con grabado láser que resiste las condiciones más duras del campo.", specs: [["Material", "Acero inoxidable 316L"], ["Mango", "Ergonómico antideslizante"], ["Peso", "180 g"], ["Acabado", "Cepillado con grabado láser"]], feats: ["Punta de precisión para surcos profundos", "Borde dentado para limpieza lateral", "Resistencia total a la corrosión", "Garantía de por vida en la estructura"], draw: "pick", photos: ["tienda/hoofpick-1", "tienda/hoofpick-2", "tienda/hoofpick-3", "tienda/hoofpick-4", "tienda/hoofpick-5", "tienda/hoofpick-6", "tienda/hoofpick-7", "tienda/hoofpick-8"] },
@@ -32,7 +32,7 @@ export const PRODUCTS: Product[] = [
 ];
 
 /* Barefoot Essentials: cuentas que usan la página del producto y la calculadora. */
-export const BE = { kg: 10, doseMin: 100, doseMax: 200, refWeight: 500 };
+export const BE = { kg: 10, doseMin: 200, doseMax: 300, refWeight: 500 };
 /** A partir de cuántos costales aplica precio de mayoreo. */
 export const MAYOREO_MIN = 3;
 export const BE_PRICE = PRODUCTS.find(p => p.id === "barefoot-essentials")!.price!;

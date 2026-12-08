@@ -32,8 +32,8 @@ const WHO: [string, string, string][] = [
   ["Tiendas y distribuidores", "Vende Barefoot Essentials en tu zona. Cuéntanos de tu negocio.", "Hola BieneqMty, me interesa distribuir Barefoot Essentials en mi zona."],
 ];
 const FAQ: [string, string][] = [
-  ["¿Cuánto le doy a mi caballo?", "De 100 a 200 g diarios por cada 500 kg de peso, mezclado con su ración. Ajusta según su actividad y necesidades, y ofrécele siempre agua limpia y fresca."],
-  ["¿Cuánto me dura un costal?", "Para un caballo de 500 kg, un costal de 10 kg rinde de 50 a 100 días según la dosis. Usa la calculadora para ver tu caso exacto."],
+  ["¿Cuánto le doy a mi caballo?", "De 200 a 300 g diarios por cada 500 kg de peso, mezclado con su ración. Ajusta según su actividad y necesidades, y ofrécele siempre agua limpia y fresca."],
+  ["¿Cuánto me dura un costal?", "Para un caballo de 500 kg, un costal de 10 kg rinde de 33 a 50 días según la dosis. Usa la calculadora para ver tu caso exacto."],
   ["¿Sustituye su alimento?", "No. Es un complemento mineral: acompaña una dieta basada en forraje de buena calidad, no la reemplaza."],
   ["¿Hacen envíos?", "Sí, a todo México. Te confirmamos el costo y el tiempo de entrega por WhatsApp al hacer tu pedido."],
   ["¿Lo venden en Mercado Libre?", `Sí, ahí cuesta ${money(P.mlPrice ?? 0)} con la Compra Protegida de Mercado Libre. Directo con nosotros por WhatsApp lo pagas a ${money(BE_PRICE)}: te ahorras ${money((P.mlPrice ?? 0) - BE_PRICE)} por costal.`],
@@ -56,7 +56,7 @@ export default function BarefootEssentials() {
             <div className="crumb"><Link href="/">Inicio</Link><span>/</span><Link href="/tienda">Tienda</Link><span>/</span><span>Barefoot Essentials</span></div>
             <span className="be-kick mono"><b>Nuevo</b> Nutrición Bieneq</span>
             <h1 className="disp">Barefoot <span className="lime">Essentials.</span></h1>
-            <p className="lead">El mineral esencial para el sistema barefoot. Lo que el casco necesita para crecer fuerte, en un costal de 10 kg que rinde hasta 100 días.</p>
+            <p className="lead">El mineral esencial para el sistema barefoot. Lo que el casco necesita para crecer fuerte, en un costal de 10 kg que rinde hasta 50 días.</p>
             <div className="be-price">
               <div><b>{money(BE_PRICE)}</b><span>Costal de 10 kg · precio directo Bieneq</span>{P.mlPrice && <span className="be-save"><s>{money(P.mlPrice)}</s> en Mercado Libre · <b>ahorras {money(P.mlPrice - BE_PRICE)}</b></span>}</div>
               <div className="pd-day"><span>Desde</span><b>${lo}</b><span>al día por caballo</span></div>
@@ -93,11 +93,11 @@ export default function BarefootEssentials() {
             <div className="be-eq">
               <div><b>{money(BE_PRICE)}</b><span>1 costal de 10 kg</span></div>
               <i>÷</i>
-              <div><b>50–100</b><span>días de uso*</span></div>
+              <div><b>33–50</b><span>días de uso*</span></div>
               <i>=</i>
               <div className="hl"><b>${lo}</b><span>al día, desde</span></div>
             </div>
-            <p className="fine">* Para un caballo de 500 kg, con 100 a 200 g diarios.</p>
+            <p className="fine">* Para un caballo de 500 kg, con 200 a 300 g diarios.</p>
           </div>
         </div>
       </section>

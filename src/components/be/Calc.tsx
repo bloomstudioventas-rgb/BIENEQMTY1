@@ -50,9 +50,9 @@ export default function Calc() {
         <fieldset>
           <legend>Dosis por cada 500 kg</legend>
           <div className="seg2">
-            <button type="button" aria-pressed={dose === BE.doseMin} onClick={() => setDose(BE.doseMin)}><b>100 g</b><small>Mantenimiento</small></button>
-            <button type="button" aria-pressed={dose === 150} onClick={() => setDose(150)}><b>150 g</b><small>Trabajo regular</small></button>
-            <button type="button" aria-pressed={dose === BE.doseMax} onClick={() => setDose(BE.doseMax)}><b>200 g</b><small>Alta exigencia</small></button>
+            <button type="button" aria-pressed={dose === BE.doseMin} onClick={() => setDose(BE.doseMin)}><b>200 g</b><small>Mantenimiento</small></button>
+            <button type="button" aria-pressed={dose === 250} onClick={() => setDose(250)}><b>250 g</b><small>Trabajo regular</small></button>
+            <button type="button" aria-pressed={dose === BE.doseMax} onClick={() => setDose(BE.doseMax)}><b>300 g</b><small>Alta exigencia</small></button>
           </div>
         </fieldset>
       </div>
