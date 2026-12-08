@@ -40,8 +40,8 @@ export default function Showcase() {
       <div className="show-ph">
         {ITEMS.map((x, j) => (
           <div key={x.k} className={"show-f" + (j === i ? " on" : "")} aria-hidden={j !== i}>
-            <div className="d"><Foto k={x.k} alt={x.alt} fill sizes="100vw" style={{ objectPosition: x.pos }} /></div>
-            <div className="m"><Foto k={x.m} alt={x.alt} fill sizes="100vw" style={{ objectPosition: x.mpos }} /></div>
+            <div className="d"><Foto k={x.k} alt={x.alt} fill sizes="100vw" quality={90} priority={j === 0} style={{ objectPosition: x.pos }} /></div>
+            <div className="m"><Foto k={x.m} alt={x.alt} fill sizes="100vw" quality={90} style={{ objectPosition: x.mpos }} /></div>
           </div>
         ))}
       </div>

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: { qualities: [75, 90], formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
       { source: "/recursos", destination: "/ebooks", permanent: true },

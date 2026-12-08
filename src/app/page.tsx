@@ -224,7 +224,7 @@ export default function Home() {
         <div className="wrap">
           <div className="founder">
             <div className="slot ph rv">
-              <Foto k="leccion/jose-sonrie" alt="José Manuel Luna sonriendo junto a un caballo blanco" fill sizes="(max-width:900px) 100vw, 40vw" style={{ objectPosition: "40% 30%" }} />
+              <Foto k="leccion/jose-pulgar" alt="José Manuel Luna sonriendo junto a un caballo palomino" fill sizes="(max-width:900px) 100vw, 40vw" quality={90} style={{ objectPosition: "50% 30%" }} />
               <div className="cap mono"><span>José Manuel Luna</span><span>Monterrey, N.L.</span></div>
             </div>
             <div className="rv">
