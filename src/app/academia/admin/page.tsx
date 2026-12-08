@@ -9,7 +9,7 @@ export default function AdminPage() {
       <div className="wrap" style={{ maxWidth: 720 }}>
         <span className="mono lime">Solo para el equipo Bieneq</span>
         <h1 className="disp">Dar <span className="lime">acceso.</span></h1>
-        <p className="lead">Genera el enlace personal de un alumno que pagó por transferencia o WhatsApp, o que perdió su acceso.</p>
+        <p className="lead">Genera el enlace personal de un alumno que pagó por transferencia o WhatsApp, o que perdió su acceso. Sirve para cursos y ebooks.</p>
         <Admin />
       </div>
     </section>
