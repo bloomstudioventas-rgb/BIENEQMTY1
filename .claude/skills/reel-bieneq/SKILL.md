@@ -106,11 +106,38 @@ Referencia: **HOOK → PROBLEMA → TENSIÓN → VALOR → REVELACIÓN → CTA**
 
 ---
 
+## 4.1 El estándar: el reel "segundo corazón"
+
+`ejemplos/casco-premium/reel.html` es **la referencia de calidad** de BieneqMty: 32 s a 45 fps con desenfoque de movimiento, con la ilustración a lápiz del casco. Antes de crear un video, **lee ese archivo completo** y parte de él. No partas de cero y no bajes de ese nivel. Ahí está resuelto:
+
+- Look **papel** con grano animado, viñeta, texto gigante de fondo y sombra suave.
+- **Hook** con un acercamiento extremo, latido con anillos y alejamiento de cámara, más una capa clara (`#scrim`) para que el texto se lea sobre la imagen.
+- **Cámara por llaves** (`K`) con resorte hacia cada punto de la imagen (en coordenadas de la imagen original).
+- **Foco** con máscara SVG, punto que pulsa, tarjeta editorial y línea guía.
+- **Titulares con revelado de máscara** (`data-split` los parte en líneas automáticamente).
+- Flechas que crecen, partículas sobre curvas, un objeto que cae con sacudida y se va, una línea de tiempo con riel y pulsos, y el cierre con "Guárdalo".
+- **Barra de progreso por capítulos.**
+
+Para un tema nuevo cambia la imagen, las coordenadas de `PARTS`, los textos y los tiempos. Si el tema no tiene imagen, usa el look oscuro de `motor/escenas.html` con el mismo nivel de acabado.
+
+**Para ubicar coordenadas en una imagen nueva:** dibuja una cuadrícula cada 100 px con PIL, mírala y anota los puntos. Comprueba cada punto con `--cuadros` antes del render.
+
+### Estándar mínimo (si no cumple, no se entrega)
+- [ ] Primer cuadro con imagen y movimiento; hook legible en menos de 2 s.
+- [ ] Algo cambia en pantalla cada 1.5 a 3 s; ninguna escena quieta más de 3 s.
+- [ ] Todos los titulares con revelado de máscara o palabra por palabra; ningún texto aparece "de golpe".
+- [ ] Movimientos con resorte, nada lineal; render final con `--blur 3`.
+- [ ] Profundidad: sombra, grano, viñeta y fondo con movimiento sutil.
+- [ ] Una metáfora visual que pruebe el hook.
+- [ ] Barra de capítulos si hay 4 partes o más; CTA única al final.
+- [ ] Todo dentro de las zonas seguras; texto de 36 px o más; sin errores de ortografía.
+- [ ] Cada dato con su fuente del sitio; aviso de salud si aplica.
+
 ## 5. Producción (paso a paso)
 
 Trabaja en el scratchpad, nunca dentro de `public/`.
 
-1. **Copia la plantilla:**
+1. **Copia el ejemplo premium** (`ejemplos/casco-premium`) o, si no hay imagen, la plantilla:
    `cp -r .claude/skills/reel-bieneq/motor <scratchpad>/reel-<tema>` (fuera del repo, `render.js` busca el repo en `/home/user/BIENEQMTY1`; si está en otra ruta, pásala con `RAIZ=/ruta node render.js …`). El ejemplo trae textos y un precio de relleno: reemplázalos todos.
 2. **Arma las escenas en `escenas.html`.** La plantilla trae el motor y un ejemplo. Cada elemento lleva:
    - `data-s` (entra), `data-e` (sale) y `data-a` (`up` | `pop` | `l` | `r` | `card` | `fade`);

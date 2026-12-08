@@ -1,0 +1,233 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url({{RAIZ}}/src/app/fonts/archivo-latin.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:M;src:url({{RAIZ}}/src/app/fonts/jetbrains-mono-latin.woff2);font-weight:400 500}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#efe9dc;color:#0b2618;font-family:A}
+#paper{position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 48%,#f8f5ee 0%,#efe9dc 55%,#ddd3bf 100%)}
+#bgtype{position:absolute;left:-40px;right:-40px;top:760px;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:560px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(11,38,24,.07);white-space:nowrap}
+#grain{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;opacity:.32;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 50%,transparent 55%,rgba(60,48,25,.28) 100%);z-index:49;pointer-events:none}
+#scrim{position:absolute;left:0;right:0;top:0;height:1100px;background:linear-gradient(#efe9dc 0%,rgba(239,233,220,.92) 55%,rgba(239,233,220,0) 100%);z-index:3}
+.lay{position:absolute;inset:0;z-index:4}
+[data-s]{opacity:0;will-change:transform,opacity,filter}
+.big{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.88;letter-spacing:-.012em}
+.c{position:absolute;left:0;right:0;text-align:center}
+.ml{display:block;overflow:hidden;padding:6px 0 4px;margin-bottom:-6px}
+.mi{display:inline-block}
+.hl{position:relative;display:inline-block;padding:0 20px;z-index:0}
+.hl i{position:absolute;inset:6px -2px 0;background:#3ee07a;border-radius:18px;z-index:-1;transform-origin:left;transform:scaleX(0)}
+.chip{display:inline-flex;align-items:center;gap:14px;font:500 27px M;letter-spacing:.06em;text-transform:uppercase;background:#0b2618;color:#efe9dc;border-radius:99px;padding:14px 26px}
+.chip b{width:14px;height:14px;border-radius:50%;background:#3ee07a;box-shadow:0 0 0 6px rgba(62,224,122,.25)}
+#cam{position:absolute;inset:0;z-index:2}
+#hoof{position:absolute}
+#shine{position:absolute;pointer-events:none;-webkit-mask-image:url(casco.webp);-webkit-mask-size:100% 100%;mask-image:url(casco.webp);mask-size:100% 100%;mix-blend-mode:soft-light}
+#shine i{position:absolute;top:-20%;height:140%;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:rotate(18deg)}
+#shadow{position:absolute;border-radius:50%;background:rgba(11,38,24,.42);filter:blur(46px)}
+#ov{position:absolute;overflow:visible}
+/* tarjeta editorial */
+.card{position:absolute;left:64px;right:64px;top:240px;height:300px;display:flex;gap:34px;align-items:flex-start;background:rgba(250,247,240,.9);border:1.5px solid rgba(11,38,24,.12);border-radius:38px;padding:40px 44px;box-shadow:0 40px 80px -36px rgba(11,38,24,.45),0 2px 0 rgba(255,255,255,.8) inset;backdrop-filter:blur(18px)}
+.card .num{font:500 30px M;color:#1f9e52;border:2px solid #1f9e52;border-radius:16px;padding:10px 12px;flex:none}
+.card .k{font:500 24px M;letter-spacing:.08em;text-transform:uppercase;opacity:.5}
+.card h3{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:104px;line-height:.9;margin-top:10px}
+.card p{font-size:36px;line-height:1.28;margin-top:14px;opacity:.82;max-width:740px}
+#lead{position:absolute;left:539px;width:3px;top:540px;height:600px;background:linear-gradient(#0b2618,rgba(11,38,24,.6));transform-origin:top;z-index:4;border-radius:2px}
+.cap{position:absolute;left:70px;right:70px;top:250px;text-align:center;z-index:4}
+.cap .big{font-size:104px}
+.cap em{font-style:normal;color:#1f9e52}
+.tl{position:absolute;left:90px;right:90px;top:660px;z-index:4}
+.st{display:flex;gap:34px;align-items:flex-start;margin-bottom:62px}
+.st .d{flex:none;width:82px;height:82px;border-radius:50%;background:#0b2618;color:#3ee07a;display:grid;place-items:center;font:500 30px M;position:relative}
+.st .d u{position:absolute;inset:-8px;border-radius:50%;border:3px solid #3ee07a;opacity:0}
+.st h4{font-weight:900;font-stretch:66%;text-transform:uppercase;font-size:78px;line-height:.92}
+.st p{font-size:36px;line-height:1.3;margin-top:10px;opacity:.78}
+.rail{position:absolute;left:131px;top:705px;width:4px;border-radius:2px;height:600px;transform-origin:top;z-index:3}
+.logo{width:300px}
+.url{display:inline-block;font:500 38px M;border:2.5px solid #0b2618;border-radius:99px;padding:20px 38px}
+.save{display:inline-flex;align-items:center;gap:22px;background:#0b2618;color:#efe9dc;border-radius:99px;padding:30px 54px;font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:58px;box-shadow:0 30px 60px -24px rgba(11,38,24,.6)}
+.save svg{width:46px}
+.disc{font:500 23px M;opacity:.55;line-height:1.5}
+.prog{position:absolute;left:70px;right:70px;top:165px;display:flex;gap:10px;z-index:6}
+.prog i{flex:1;height:5px;border-radius:3px;background:rgba(11,38,24,.13);overflow:hidden;position:relative}
+.prog i b{position:absolute;inset:0;background:#0b2618;transform-origin:left;transform:scaleX(0)}
+</style></head><body>
+<div id="paper"></div><div id="bgtype">Casco</div>
+<div class="prog" id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+<div id="cam">
+  <div id="shadow"></div>
+  <img id="hoof" src="casco.webp">
+  <div id="shine"><i></i></div>
+  <svg id="ov" viewBox="0 0 1254 1254">
+    <defs>
+      <mask id="spot" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="11254" height="11254"><rect x="-5000" y="-5000" width="11254" height="11254" fill="#fff"/><circle id="hole" cx="600" cy="600" r="200" fill="#000" filter="url(#soft)"/></mask>
+      <filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="46"/></filter>
+      <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="18"/></filter>
+      <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7f6"/><stop offset=".28" stop-color="#9aa5a2"/><stop offset=".5" stop-color="#e3e8e6"/><stop offset=".75" stop-color="#7c8885"/><stop offset="1" stop-color="#4f5957"/></linearGradient>
+      <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1f9e52"/></marker>
+    </defs>
+    <rect id="dim" x="-5000" y="-5000" width="11254" height="11254" fill="#efe9dc" mask="url(#spot)" opacity="0"/>
+    <g id="beat" opacity="0"><circle id="b1" cx="626" cy="560" r="80" fill="none" stroke="#3ee07a" stroke-width="10"/><circle id="b2" cx="626" cy="560" r="80" fill="none" stroke="#3ee07a" stroke-width="6"/><circle cx="626" cy="560" r="120" fill="#3ee07a" opacity=".18" filter="url(#glow)" id="bg"/></g>
+    <g id="dot" opacity="0"><circle id="ring" r="30" fill="none" stroke="#1f9e52" stroke-width="5"/><circle r="17" fill="#3ee07a" stroke="#0b2618" stroke-width="6"/></g>
+    <g id="arrows" opacity="0">
+      <path id="aL" d="" stroke="#1f9e52" stroke-width="16" stroke-linecap="round" marker-end="url(#ar)"/>
+      <path id="aR" d="" stroke="#1f9e52" stroke-width="16" stroke-linecap="round" marker-end="url(#ar)"/>
+    </g>
+    <g id="flow" opacity="0"></g>
+    <g id="shoe" opacity="0">
+      <path id="shoeSh" d="" fill="none" stroke="rgba(11,38,24,.4)" stroke-width="70" stroke-linecap="round" filter="url(#glow)"/>
+      <path id="shoeP" d="" fill="none" stroke="url(#steel)" stroke-width="64" stroke-linecap="round"/>
+      <path id="shoeE" d="" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-linecap="round"/>
+      <path id="shoeF" d="" fill="none" stroke="rgba(35,42,40,.6)" stroke-width="9" stroke-linecap="round"/>
+      <g id="nails"></g>
+    </g>
+  </svg>
+</div>
+<div id="scrim"></div>
+
+<!-- 1 · gancho -->
+<div class="lay">
+  <div class="c" style="top:290px"><span class="chip" data-s=".0" data-e="2.95" data-a="pop"><b></b> Dato que pocos saben</span></div>
+  <div class="c big" style="top:400px;font-size:112px"><span class="ml"><span class="mi" data-s=".08" data-e="2.95" data-a="mask">Tu caballo tiene un</span></span></div>
+  <div class="c big" style="top:515px;font-size:158px"><span class="hl" data-s=".3" data-e="3.0" data-a="pop"><i data-wipe=".62"></i>segundo</span></div>
+  <div class="c big" style="top:670px;font-size:158px"><span class="hl" data-s=".4" data-e="3.0" data-a="pop"><i data-wipe=".74"></i>corazón</span></div>
+  <div class="c" style="top:845px;font-size:46px;font-weight:600"><span class="ml"><span class="mi" data-s="1.25" data-e="2.95" data-a="mask">…y está en sus cascos</span></span></div>
+</div>
+
+<div class="lay" id="parts"></div>
+<div id="lead"></div>
+
+<div class="cap" data-split data-s="12.75" data-e="15.0"><div class="big">Al apoyar, el casco<br><em>se expande</em></div></div>
+<div class="cap" data-split data-s="15.15" data-e="17.6"><div class="big">La ranilla se comprime<br>y <em>ayuda a circular</em><br>la sangre</div></div>
+<div class="cap" data-split data-s="17.85" data-e="20.6"><div class="big">Una herradura clavada<br><em>limita parte</em> de ese<br>movimiento</div></div>
+<div class="cap" data-split data-s="20.8" data-e="23.4"><div class="big">El barefoot busca<br><em>recuperarlo</em>, de forma<br>gradual y segura</div></div>
+
+<div class="lay">
+  <div class="cap" data-split data-s="23.75" data-e="28.6"><div class="big" style="font-size:112px">¿Cuánto tarda<br>la <em>transición</em>?</div></div>
+  <div class="rail" style="background:rgba(11,38,24,.12)" data-s="24.0" data-e="28.6" data-a="fade"></div><div class="rail" id="rail" style="background:#3ee07a" data-s="24.0" data-e="28.6" data-a="fade"></div>
+  <div class="tl">
+    <div class="st" data-s="24.2" data-e="28.6" data-a="l"><span class="d">0<u></u></span><div><h4>Día 0</h4><p>Evaluación del casco, aplomos, entorno y alimentación</p></div></div>
+    <div class="st" data-s="25.0" data-e="28.65" data-a="l"><span class="d">3<u></u></span><div><h4>~3 meses</h4><p>Empiezan a notarse los primeros cambios</p></div></div>
+    <div class="st" data-s="25.8" data-e="28.7" data-a="l"><span class="d">✓<u></u></span><div><h4>9 meses a 2 años</h4><p>El resultado real. Depende de cada caballo</p></div></div>
+  </div>
+</div>
+
+<div class="lay" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:200px 80px 380px;text-align:center">
+  <div class="save" id="save" data-s="28.9" data-a="pop"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="#3ee07a"/></svg>Guárdalo</div>
+  <div class="big" style="font-size:96px;margin-top:56px"><span class="ml"><span class="mi" data-s="29.15" data-a="mask">y compártelo con</span></span><span class="ml" style="color:#1f9e52"><span class="mi" data-s="29.25" data-a="mask">quien tenga caballo</span></span></div>
+  <img class="logo" src="{{RAIZ}}/public/logo.png" style="margin-top:70px" data-s="29.75" data-a="pop">
+  <div class="url" style="margin-top:36px" data-s="30.0">bieneqmty.com/blog</div>
+  <p class="disc" style="margin-top:40px" data-s="30.3" data-a="fade">Información general. Si tu caballo tiene cojera o dolor,<br>consulta a un veterinario o a un profesional del casco.</p>
+</div>
+<div id="vig"></div><canvas id="grain" width="600" height="1020"></canvas>
+
+<script>
+// grano de película (se desplaza en cada cuadro)
+(()=>{const c=document.getElementById('grain'),x=c.getContext('2d'),d=x.createImageData(600,1020);let s=11;const r=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};for(let i=0;i<d.data.length;i+=4){const v=170+r()*85;d.data[i]=v;d.data[i+1]=v-3;d.data[i+2]=v-10;d.data[i+3]=255}x.putImageData(d,0,0)})();
+// partir títulos en líneas con máscara
+document.querySelectorAll('[data-split]').forEach(cap=>{const s=+cap.dataset.s,e=cap.dataset.e;const big=cap.querySelector('.big');const lines=big.innerHTML.split('<br>');
+ big.innerHTML=lines.map((l,i)=>`<span class="ml"><span class="mi" data-s="${(s+i*.08).toFixed(2)}" data-e="${(+e+i*.04).toFixed(2)}" data-a="mask">${l}</span></span>`).join('');cap.removeAttribute('data-s');cap.removeAttribute('data-e');});
+const PARTS=[
+ ['Pared','Soporta el peso del caballo y protege el interior del casco.',[174,760]],
+ ['Línea blanca','La unión entre la pared y la suela.',[628,1122]],
+ ['Suela','Protege el interior del pie. Es ligeramente cóncava.',[860,900]],
+ ['Barras','Prolongan la pared hacia adentro, junto a la ranilla.',[338,450]],
+ ['Ranilla','Se comprime al apoyar y ayuda a la circulación.',[626,560]],
+ ['Talones','La parte de atrás del casco. Ayudan a absorber el impacto.',[800,125]],
+];
+const T0=3.3,DT=1.55,FY=1180;
+const pc=document.getElementById('parts');
+PARTS.forEach(([h,p],i)=>{const s=T0+.12+i*DT,e=T0+(i+1)*DT-.08;pc.insertAdjacentHTML('beforeend',`<div class="card" data-s="${s}" data-e="${e}" data-a="card"><span class="num">${String(i+1).padStart(2,'0')}</span><div><div class="k">Anatomía del casco · ${i+1}/6</div><h3>${h}</h3><p>${p}</p></div></div>`)});
+// herradura ajustada a la pared
+(()=>{const cx=627,cy=650,rx=457,ry=565;let d='';for(let i=0;i<=140;i++){const a=Math.PI*(-.15)+Math.PI*1.3*i/140;d+=(i?'L':'M')+(cx-Math.cos(a)*rx).toFixed(1)+','+(cy+Math.sin(a)*ry).toFixed(1)}
+ for(const k of['shoeSh','shoeP','shoeF'])document.getElementById(k).setAttribute('d',d);
+ let e='';for(let i=0;i<=140;i++){const a=Math.PI*(-.15)+Math.PI*1.3*i/140;e+=(i?'L':'M')+(cx-Math.cos(a)*(rx+26)).toFixed(1)+','+(cy+Math.sin(a)*(ry+26)).toFixed(1)}
+ document.getElementById('shoeE').setAttribute('d',e);
+ const P=document.getElementById('shoeP'),L=P.getTotalLength();let n='';
+ for(const q of[.16,.25,.34,.66,.75,.84]){const p=P.getPointAtLength(L*q);n+=`<g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><g class="nl"><rect x="-12" y="-12" width="24" height="24" rx="5" fill="#2b3331" stroke="#cfd6d4" stroke-width="3"/><rect x="-7" y="-9" width="6" height="6" rx="1" fill="rgba(255,255,255,.5)"/></g></g>`}
+ document.getElementById('nails').innerHTML=n;})();
+(()=>{let g='';for(let i=0;i<22;i++)g+=`<circle r="${8+(i%3)*2}" fill="#3ee07a" stroke="#0b2618" stroke-width="3"/>`;document.getElementById('flow').innerHTML=g})();
+const FP=[[[626,820],[600,560],[520,300],[450,140]],[[626,820],[650,560],[730,300],[800,130]],[[626,700],[560,520],[420,420],[330,300]],[[626,700],[690,520],[830,420],[920,300]]];
+const bz=(P,t)=>{const u=1-t;return[0,1].map(j=>u*u*u*P[0][j]+3*u*u*t*P[1][j]+3*u*t*t*P[2][j]+t*t*t*P[3][j])};
+const cl=x=>x<0?0:x>1?1:x, eo=x=>1-Math.pow(1-cl(x),3), sm=x=>{x=cl(x);return x*x*(3-2*x)}, eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+function spring(s,f=1.4,z=.6){if(s<=0)return 0;const w=2*Math.PI*f,wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*s)*(Math.cos(wd*s)+z*w/wd*Math.sin(wd*s))}
+const els=[...document.querySelectorAll('[data-s]')];
+const $=id=>document.getElementById(id);
+const K=[];
+K.push([0,540,1260,2500]);           // muy cerca de la ranilla
+K.push([.15,540,1260,2500]);
+K.push([2.2,540,1330,780]);           // se aleja y revela el casco
+K.push([3.05,540,1330,780]);
+PARTS.forEach(([,,p],i)=>{const z=1500,ts=T0+i*DT;const cx=540-(p[0]-627)*z/1254,cy=FY-(p[1]-627)*z/1254;K.push([ts+.02,cx,cy,z]);K.push([ts+DT-.2,cx,cy,z]);});
+K.push([12.65,540,1200,880]);K.push([23.35,540,1200,880]);
+K.push([23.95,540,2800,760]);K.push([99,540,2800,760]);
+function cam(t){for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(t<b[0]){const sp=a[0]===0?eio((t-.15)/2.05):Math.min(spring(t-a[0],1.05,.8),1.03);const k=a[0]===0?sp:sp;return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,a[3]+(b[3]-a[3])*k]}}return K[K.length-1].slice(1)}
+window.at=function(t){
+  for(const el of els){
+    const s=+el.dataset.s,e=el.dataset.e?+el.dataset.e:1e9,a=el.dataset.a||'up';
+    const d=t-s,p=spring(d,1.5,.66),o=eo(d/.28),bl=(1-eo(d/.45))*16,q=sm((t-e)/.32);
+    let x=0,y=0,sc=1,op=d<0?0:o*(1-q),blur=(d<0?16:bl)+q*12;
+    if(a==='up')y=(1-p)*110;
+    if(a==='pop')sc=.4+.6*p;
+    if(a==='l')x=-(1-p)*360;
+    if(a==='card'){y=(1-p)*-70;sc=.94+.06*p}
+    if(a==='mask'){const h=el.offsetHeight*1.12;y=(1-spring(d,1.25,.82))*h-eo((t-e)/.4)*h;op=d<0||t>e+.4?0:1;blur=0}
+    if(a!=='mask'){y-=q*60;sc*=1-q*.05}
+    el.style.opacity=op;el.style.filter=blur>.05?`blur(${blur}px)`:'none';
+    el.style.transform=`translate(${x}px,${y}px) scale(${sc})`;
+  }
+  document.querySelectorAll('[data-wipe]').forEach(i=>i.style.transform=`scaleX(${spring(t-+i.dataset.wipe,1.2,.82)})`);
+  const CH=[[0,3.2],[3.2,12.6],[12.6,23.5],[23.5,28.8],[28.8,32]];
+  document.querySelectorAll('#prog b').forEach((b,i)=>b.style.transform=`scaleX(${cl((t-CH[i][0])/(CH[i][1]-CH[i][0]))})`);
+  $('prog').style.opacity=eo((t-.2)/.4);
+  // grano y texto de fondo
+  const fr=Math.floor(t*24);$('grain').style.transform=`translate(${(fr*37)%60}px,${(fr*53)%60}px)`;
+  $('bgtype').style.transform=`translateX(${-t*14}px)`;$('bgtype').style.opacity=.9*(1-sm((t-23.5)/.6));
+  $('scrim').style.opacity=1-sm((t-2.4)/.6);
+  // cámara + latido + temblor de impacto
+  let [cx,cy,W]=cam(t);
+  const hb=t<2.9?[0.35,0.62,1.35,1.62,2.35].reduce((m,b)=>Math.max(m,Math.exp(-Math.pow((t-b)/.07,2))),0):0;
+  const shake=t>18.62&&t<19.2?Math.sin((t-18.62)*70)*26*Math.exp(-(t-18.62)*9):0;
+  cy+=shake;cx+=shake*.35;
+  const ex=t>13.2&&t<20.6?Math.max(0,Math.sin((t-13.2)*Math.PI/1.1)):0;
+  const shoeIn=t>18.1?spring(t-18.1,1.6,.7):0, shoeOut=t>21.0?eio((t-21.0)/.9):0, shoeOn=cl(shoeIn)*(1-shoeOut);
+  const sx=1+ex*.03*(1-shoeOn*.85)+hb*.025, sy=1+hb*.025;
+  const Wx=W*sx,Hy=W*sy, ho=1-sm((t-23.6)/.35);
+  for(const n of[$('hoof'),$('ov'),$('shine')]){n.style.left=(cx-Wx/2)+'px';n.style.top=(cy-Hy/2)+'px';n.style.width=Wx+'px';n.style.height=Hy+'px';n.style.opacity=ho}
+  const sh=$('shadow');sh.style.left=(cx-W*.4)+'px';sh.style.top=(cy+W*.36)+'px';sh.style.width=W*.8+'px';sh.style.height=W*.14+'px';sh.style.opacity=ho*.9;
+  // destello de luz
+  const sw=[2.35,12.9,21.6].map(s=>t-s).find(d=>d>0&&d<1.1);$('shine').querySelector('i').style.left=(sw!==undefined?-40+eio(sw/1.1)*140:-60)+'%';
+  // latido
+  const bt=$('beat');bt.setAttribute('opacity',t<3?1-sm((t-2.6)/.4):0);
+  const ph=((t-.35)%1)/1, ph2=((t-.62)%1)/1;
+  $('b1').setAttribute('r',80+ph*260);$('b1').setAttribute('opacity',t>.35?(1-ph)*.9:0);
+  $('b2').setAttribute('r',80+ph2*220);$('b2').setAttribute('opacity',t>.62?(1-ph2)*.7:0);
+  $('bg').setAttribute('opacity',.1+hb*.35);
+  // anatomía
+  const pi=Math.floor((t-T0)/DT),hole=$('hole'),dot=$('dot'),ring=$('ring');let dimO=0;
+  if(pi>=0&&pi<PARTS.length){const p=PARTS[pi][2],lt=t-T0-pi*DT;hole.setAttribute('cx',p[0]);hole.setAttribute('cy',p[1]);hole.setAttribute('r',150+spring(lt,1.3,.7)*45);dimO=.74*sm((t-T0)/.4)*(1-sm((t-(T0+6*DT-.2))/.3));
+    dot.setAttribute('transform',`translate(${p[0]},${p[1]}) scale(${spring(lt-.32,1.8,.5)})`);dot.setAttribute('opacity',lt>.32?1:0);
+    const rp=((lt-.4)%0.9)/0.9;ring.setAttribute('r',30+rp*55);ring.setAttribute('opacity',lt>.4?1-rp:0);
+    const ld=$('lead');const lp=eio((lt-.18)/.3)*(1-sm((lt-(DT-.28))/.2));ld.style.transform=`scaleY(${lp})`;ld.style.height=(FY-30-540)+'px';ld.style.opacity=lp>0?1:0;}
+  else{dot.setAttribute('opacity',0);$('lead').style.opacity=0}
+  if(t>15.1&&t<17.7){hole.setAttribute('cx',626);hole.setAttribute('cy',560);hole.setAttribute('r',300);dimO=.6*sm((t-15.1)/.4)*(1-sm((t-17.4)/.3))}
+  $('dim').setAttribute('opacity',dimO);
+  // flechas
+  $('arrows').setAttribute('opacity',sm((t-13.0)/.3)*(1-sm((t-20.6)/.3)));
+  const al=40+ex*60*(1-shoeOn*.85);
+  $('aL').setAttribute('d',`M140,680 L${140-al-30},680`);$('aR').setAttribute('d',`M1114,680 L${1114+al+30},680`);
+  $('arrows').style.filter=`saturate(${1-shoeOn*.9})`;
+  // circulación
+  const fl=$('flow');fl.setAttribute('opacity',sm((t-15.6)/.3)*(1-sm((t-17.6)/.3)));
+  [...fl.children].forEach((c,i)=>{const u=(((t-15.6)*.55+i*.113)%1+1)%1,pt=bz(FP[i%4],u);c.setAttribute('cx',pt[0]);c.setAttribute('cy',pt[1]);c.setAttribute('opacity',Math.sin(u*Math.PI))});
+  // herradura: cae con impacto, clavos, y se levanta
+  const so=$('shoe');so.setAttribute('opacity',t>18.1&&shoeOut<1?cl((t-18.1)/.12)*(1-sm((t-21.5)/.4)):0);
+  const yy=(1-Math.min(shoeIn,1))*-1100 - shoeOut*1300, sc=1+(1-Math.min(shoeIn,1))*.25+shoeOut*.12, rot=(1-Math.min(shoeIn,1))*-10+shoeOut*-14;
+  so.setAttribute('transform',`translate(627 650) translate(0 ${yy}) rotate(${rot}) scale(${sc}) translate(-627 -650)`);
+  document.querySelectorAll('#nails .nl').forEach((r,i)=>r.setAttribute('transform',`scale(${spring(t-(18.95+i*.11),2.2,.45)})`));
+  // línea de tiempo
+  $('rail').style.transform=`scaleY(${eio((t-24.3)/2.0)})`;
+  document.querySelectorAll('.st .d u').forEach((u,i)=>{const s=24.4+i*.8,ph=((t-s)%1.2)/1.2;u.style.opacity=t>s&&t<28.6?(1-ph)*.9:0;u.style.transform=`scale(${1+ph*.6})`});
+  // botón guardar respira
+  const sv=$('save');if(t>29.6){sv.style.transform+=` scale(${1+.035*Math.sin((t-29.6)*5)})`}
+};
+</script></body></html>
