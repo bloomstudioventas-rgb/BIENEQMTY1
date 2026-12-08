@@ -56,7 +56,7 @@ export const POSTS: Post[] = [
         "Paciencia y seguimiento: los primeros cambios se notan hacia los 3 meses, pero la transición completa lleva aproximadamente de 9 meses a 2 años, según cada caballo.",
       ] },
       { h: "¿Todos los caballos pueden estar descalzos?" },
-      { p: "Muchos sí, con una transición bien acompañada. Algunos necesitan protección temporal, como botas, mientras el casco se adapta o según el terreno y el trabajo que realizan. La decisión debe tomarse caso por caso, observando al caballo y con el apoyo de profesionales." },
+      { p: "Sí. El barefoot funciona para todos los caballos, con una transición bien acompañada. Algunos necesitan protección temporal, como botas, mientras el casco se adapta o según el terreno y el trabajo que realizan. Lo que cambia de un caballo a otro es el tiempo y el plan, por eso cada caso se evalúa de forma individual, con el apoyo de profesionales." },
       { note: "Este artículo es informativo. Si tu caballo tiene cojera, dolor o cambios en el casco, consulta a un veterinario o a un profesional del casco antes de hacer cambios." },
     ],
   },
