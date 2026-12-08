@@ -1,81 +1,107 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { Cta, PageHero, Pill } from "@/components/blocks";
 import { Arrow } from "@/components/icons";
-import { Hoof } from "@/components/art";
-import Download from "@/components/Download";
+import FreeGet, { type Upsell } from "@/components/FreeGet";
 import { Foto } from "@/components/Foto";
 import { money, waLink } from "@/lib/data";
 import { BuyItem } from "@/components/aula/Buy";
-import { BUNDLE, EBOOKS, EBOOK_CREDIT, PACK, bundleLive, ebookReady, nowPrice, packFull } from "@/lib/offers";
+import { BUNDLE, EBOOKS, EBOOK_CREDIT, FREE, PACK, bundleLive, ebookReady, nowPrice, packFull } from "@/lib/offers";
 
 /* Se regenera cada hora: así refleja las guías que se publiquen. */
 export const revalidate = 3600;
-import Link from "next/link";
 
 export const metadata: Metadata = { alternates: { canonical: "/ebooks" }, title: "Ebooks y guías", description: "Guías de José Manuel Luna: dos gratuitas para empezar y guías prácticas sobre seguimiento del casco, transición y alimentación." };
 
-/* Para activar la descarga directa, copia el PDF a /public/ebooks/ y escribe su nombre en `file`. */
-const BOOKS = [
-  { cv: "cv1", n: "Guía rápida · Vol. 01", meta: "Guía rápida", title: "Los 5 pilares del barefoot", file: undefined as string | undefined, desc: "Una introducción clara al pie descalzo: qué es, sus beneficios y qué necesita tu caballo para lograrlo.", items: ["Qué es el pie descalzo o barefoot", "Anatomía externa e interna del casco", "Alimentación metabólicamente adecuada", "Expansión, contracción y efectos del herrado"] },
-  { cv: "cv2", n: "Guía · Vol. 02", meta: "Guía", title: "Etología y necesidades básicas", file: undefined as string | undefined, desc: "Cómo vive, se mueve y se relaciona el caballo, y qué necesita en su día a día para estar sano y en equilibrio.", items: ["Comportamiento natural del caballo", "Movimiento, manada y entorno", "Forraje, agua y manejo"] },
+const cover = (id: string) => `/ebooks/portadas/${id}.jpg`;
+const pages = (id: string) => [1, 2, 3].map(i => `/ebooks/vista/${id}-${i}.jpg`);
+
+function Peek({ id, title }: { id: string; title: string }) {
+  return (
+    <div className="ebk-peek" aria-label={`Páginas de muestra de ${title}`}>
+      {pages(id).map((src, i) => (
+        <a key={src} href={src} target="_blank" rel="noopener noreferrer" aria-label={`Ver página de muestra ${i + 1}`}>
+          <Image src={src} alt="" width={140} height={181} sizes="90px" />
+        </a>
+      ))}
+      <span className="mono">Mira por dentro</span>
+    </div>
+  );
+}
+
+const ROUTE: [string, string, string, string][] = [
+  ["01", "Guías gratis", "Entiende el casco y lo que necesita tu caballo.", "#gratis"],
+  ["02", "Guías prácticas", `Pasos concretos para aplicarlo. ${money(EBOOKS[0].price)} cada una.`, "#guias"],
+  ["03", "Cursos en línea", "Aprende a observar con video y ejercicios. Lección 1 gratis.", "/academia"],
+  ["04", "Con José", "Videollamada para tu caso o clínica presencial.", "/citas"],
+];
+
+const FAQ: [string, string][] = [
+  ["¿Las guías gratuitas tienen algún costo?", "No. Solo te pedimos tu nombre, WhatsApp y correo una vez, y la guía se descarga al instante. Puedes pedir que borremos tus datos cuando quieras."],
+  ["¿Cómo recibo una guía práctica?", "La pagas con Mercado Pago y se descarga en ese momento. También queda guardada en tu aula para descargarla de nuevo desde tu enlace personal."],
+  ["¿Puedo imprimirlas?", "Sí. Están en tamaño carta e incluyen hojas para llenar a mano, como la ficha de seguimiento, el calendario de 12 meses o el registro de alimentación."],
+  ["¿Cómo funciona el crédito para los cursos?", `Lo que pagues por una guía se descuenta de tu primer curso en línea, hasta ${money(EBOOK_CREDIT)}. Se aplica solo al pagar, desde el mismo dispositivo o con tu enlace personal.`],
+  ["¿Son para principiantes?", "Sí. Están escritas para dueños y cuidadores de caballos, sin lenguaje técnico innecesario y con un glosario al final."],
+  ["¿Sustituyen al veterinario?", "No. Son educativas: te ayudan a observar, registrar y conversar mejor con tu veterinario o tu profesional del casco. Ante cualquier duda de salud, consulta."],
 ];
 
 export default function Ebooks() {
+  const upsell: Upsell[] = EBOOKS.map(b => ({ id: b.id, n: b.n.replace("Guía práctica · ", ""), title: b.title, price: money(b.price), cover: cover(b.id), ready: ebookReady(b) }));
+  const pack = { price: money(PACK.price), full: money(packFull()), credit: money(EBOOK_CREDIT) };
   return (
     <>
       <PageHero crumb="Ebooks" title={<>Ebooks <span className="lime">y guías.</span></>}
         lead="Material escrito por José Manuel Luna para que entiendas el casco y las necesidades de tu caballo. Empieza gratis y sigue con las guías prácticas."
-        side={<><Pill dot>2 guías gratis</Pill><Pill>Guías prácticas desde {money(EBOOKS[0].price)}</Pill><Pill>Formato PDF</Pill></>}
-        art={<svg className="art" viewBox="0 0 300 300" aria-hidden="true"><rect x="60" y="40" width="150" height="210" rx="8" fill="none" stroke="#efe9dc" strokeWidth="3" /><rect x="95" y="25" width="150" height="210" rx="8" fill="none" stroke="#efe9dc" strokeWidth="3" transform="rotate(8 170 130)" /></svg>} />
+        side={<><Pill dot>2 guías gratis</Pill><Pill>Guías prácticas desde {money(EBOOKS[0].price)}</Pill><Pill>PDF tamaño carta</Pill></>}
+        art={<div className="ebk-stack" aria-hidden="true">{["etologia", "pilares", "cuatro-fotos"].map(id => <Image key={id} src={cover(id)} alt="" width={240} height={310} sizes="200px" priority={id === "cuatro-fotos"} />)}</div>} />
 
-      <section className="sec paper grid-bg">
+      <section className="sec paper grid-bg" id="gratis">
         <div className="wrap">
-          <div className="head rv"><span className="num">01 · Biblioteca</span><h2 className="disp">Gratis para <span style={{ color: "var(--lime-d)" }}>empezar.</span></h2><p>Dos guías para dar tus primeros pasos en el bienestar equino. Descárgalas y compártelas.</p></div>
-          <div className="books">
-            {BOOKS.map(b => (
-              <div className="book-c rv" key={b.title}>
-                <div className={"cover " + b.cv}>
-                  {b.cv === "cv1"
-                    ? <svg viewBox="-10 -10 420 460" aria-hidden="true"><Hoof /></svg>
-                    : <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="110" fill="none" stroke="#0b2618" strokeWidth="3" /><circle cx="150" cy="150" r="70" fill="none" stroke="#0b2618" strokeWidth="3" /></svg>}
-                  <span className="n">{b.n}</span><h3>{b.title}</h3><span className="au">José Manuel Luna · BieneqMty</span>
-                </div>
-                <div>
-                  <div className="meta"><span>{b.meta}</span><span>PDF</span></div>
-                  <h4>{b.title}</h4>
+          <div className="head rv"><span className="num">01 · Empieza gratis</span><h2 className="disp">Gratis para <span style={{ color: "var(--lime-d)" }}>empezar.</span></h2><p>Dos guías completas, con el mismo cuidado que las de pago. Déjanos tu WhatsApp y tu correo, y se descargan al instante.</p></div>
+          <div className="ebk-free">
+            {FREE.map(b => (
+              <article className="ebk rv" key={b.id}>
+                <div className="ebk-cv"><Image src={cover(b.id)} alt={`Portada de ${b.title}`} width={360} height={466} sizes="(max-width:860px) 60vw, 240px" /><span className="ebk-tag">Gratis</span></div>
+                <div className="ebk-b">
+                  <div className="meta"><span>{b.n}</span><span>PDF · {b.pages} páginas</span></div>
+                  <h3>{b.title}</h3>
                   <p>{b.desc}</p>
-                  <ul>{b.items.map(i => <li key={i}>{i}</li>)}</ul>
-                  <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+                  <ul>{b.points.map(i => <li key={i}>{i}</li>)}</ul>
+                  <Peek id={b.id} title={b.title} />
+                  <div className="ebk-get">
                     <span className="free">Gratis<small>PDF</small></span>
-                    <Download title={b.title} file={b.file} />
+                    <FreeGet id={b.id} title={b.title} next={b.next} paid={upsell} pack={pack} />
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
-          <div className="author rv">
-            <figure><Foto k="jose/jose-perfil" alt="José Manuel Luna" fill sizes="180px" /></figure>
-            <div>
-              <span className="mono" style={{ color: "var(--lime-d)" }}>Sobre el autor</span>
-              <h3>José Manuel Luna</h3>
-              <p>Fundador de BieneqMty y especialista en podología equina y sistema barefoot. Escribe estas guías para que cualquier persona que cuida caballos entienda el casco y sepa cuándo pedir ayuda profesional.</p>
-            </div>
-          </div>
+        </div>
+      </section>
+
+      <section className="sec ebk-route-s">
+        <div className="wrap">
+          <div className="head rv"><span className="num">Tu ruta</span><h2 className="disp">De la lectura <span style={{ color: "var(--lime-d)" }}>a la práctica.</span></h2></div>
+          <ol className="ebk-route rv">
+            {ROUTE.map(([n, t, d, href]) => <li key={n}><a href={href}><span className="mono">{n}</span><b>{t}</b><p>{d}</p></a></li>)}
+          </ol>
         </div>
       </section>
 
       <section className="sec eb-paid" style={{ background: "var(--g8)" }} id="guias">
         <div className="wrap">
-          <div className="head rv"><span className="num">02 · Guías prácticas</span><h2 className="disp">Cortas, claras <span className="lime">y al grano.</span></h2><p>Cada guía resuelve una sola cosa. Y lo que pagues por una se descuenta de tu primer curso en línea ({money(EBOOK_CREDIT)}).</p></div>
+          <div className="head rv"><span className="num">02 · Guías prácticas</span><h2 className="disp">Cortas, claras <span className="lime">y al grano.</span></h2><p>Cada guía resuelve una sola cosa, con pasos concretos, hojas para imprimir y alertas claras. Y lo que pagues se descuenta de tu primer curso en línea (hasta {money(EBOOK_CREDIT)}).</p></div>
           <div className="eb-grid">
             {EBOOKS.map(b => (
               <article className="eb rv" key={b.id}>
-                <div className={"cover " + b.cv}><span className="n">{b.n}</span><h3>{b.title}</h3><span className="au">José Manuel Luna · BieneqMty</span></div>
+                <div className="ebk-cv dark"><Image src={cover(b.id)} alt={`Portada de ${b.title}`} width={360} height={466} sizes="(max-width:860px) 60vw, 300px" /></div>
                 <div className="eb-b">
                   <div className="meta"><span>{ebookReady(b) ? "Disponible" : "En preparación"}</span><span>PDF · {b.pages} páginas</span></div>
                   <h4>{b.title}</h4>
                   <p>{b.desc}</p>
                   <ul>{b.points.map(i => <li key={i}>{i}</li>)}</ul>
+                  <Peek id={b.id} title={b.title} />
                   <div className="eb-buy">
                     <b>{money(b.price)}</b>
                     {ebookReady(b)
@@ -87,6 +113,7 @@ export default function Ebooks() {
             ))}
           </div>
           <div className="eb-pack rv">
+            <div className="ebk-fan" aria-hidden="true">{EBOOKS.map(b => <Image key={b.id} src={cover(b.id)} alt="" width={120} height={155} sizes="80px" />)}</div>
             <div>
               <span className="mono lime">Ahorra con el paquete</span>
               <h3>{PACK.title} por {money(PACK.price)}</h3>
@@ -95,6 +122,23 @@ export default function Ebooks() {
             {EBOOKS.every(ebookReady)
               ? <BuyItem k={`e:${PACK.id}`} label="Quiero las 3 guías" wa="Hola BieneqMty, quiero el paquete de las 3 guías." cls="btn btn-lime" />
               : <a className="btn btn-lime" href={waLink("Hola BieneqMty, avísenme cuando estén listas las 3 guías prácticas.")} target="_blank" rel="noopener noreferrer">Avísame cuando estén listas <Arrow /></a>}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec paper">
+        <div className="wrap ebk-end">
+          <div>
+            <div className="head rv"><span className="num">03 · Preguntas</span><h2 className="disp">Antes de <span style={{ color: "var(--lime-d)" }}>descargar.</span></h2></div>
+            <div className="faq rv">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+          </div>
+          <div className="author rv">
+            <figure><Foto k="jose/jose-perfil" alt="José Manuel Luna" fill sizes="180px" /></figure>
+            <div>
+              <span className="mono" style={{ color: "var(--lime-d)" }}>Sobre el autor</span>
+              <h3>José Manuel Luna</h3>
+              <p>Fundador de BieneqMty y especialista en podología equina y sistema barefoot. Escribe estas guías para que cualquier persona que cuida caballos entienda el casco y sepa cuándo pedir ayuda profesional.</p>
+            </div>
           </div>
         </div>
       </section>

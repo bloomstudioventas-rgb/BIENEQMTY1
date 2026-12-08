@@ -24,6 +24,16 @@ export const EBOOKS: Ebook[] = [
   { id: "transicion", n: "Guía práctica · Vol. 04", title: "Transición de herrado a descalzo, mes a mes", desc: "Qué esperar en cada etapa del cambio, cómo acompañarlo con movimiento, entorno y botas, y qué señales consultar con un profesional.", points: ["Etapas de la transición", "Uso de botas al inicio", "Alertas para llamar al veterinario"], price: 199, pages: 15, cv: "cv4" },
   { id: "alimentacion", n: "Guía práctica · Vol. 05", title: "Alimentación y minerales para el casco", desc: "La base de la dieta, qué vigilar con azúcares y almidones y qué minerales participan en la calidad del casco, para conversarlo con tu profesional.", points: ["Forraje, agua y sal", "Azúcares y almidones", "Minerales para el casco"], price: 199, pages: 13, cv: "cv5" },
 ];
+/**
+ * Guías gratuitas. El PDF está en /content/ebooks (es gratis, puede ir en el repositorio) y se descarga
+ * desde /api/ebooks/gratis/<id> después de dejar nombre, WhatsApp y correo en el formulario.
+ */
+export type FreeBook = { id: string; n: string; title: string; desc: string; points: string[]; pages: number; next: string };
+export const FREE: FreeBook[] = [
+  { id: "pilares", n: "Guía gratuita · Vol. 01", title: "Los 5 pilares del barefoot", desc: "Qué es el pie descalzo, cómo funciona el casco por fuera y por dentro, y qué necesita tu caballo para lograrlo.", points: ["Qué es (y qué no es) el barefoot", "Anatomía externa e interna del casco", "Expansión, contracción y efectos del herrado", "Autoevaluación de tu caballo"], pages: 12, next: "transicion" },
+  { id: "etologia", n: "Guía gratuita · Vol. 02", title: "Etología y necesidades básicas", desc: "Cómo vive, se mueve y se relaciona el caballo, y qué necesita en su día a día para estar sano y en equilibrio.", points: ["Las 3 necesidades que no se negocian", "Lee el lenguaje corporal de tu caballo", "Rutina diaria y caballerizas", "Cuándo llamar al veterinario"], pages: 12, next: "alimentacion" },
+];
+
 /** Las 3 guías juntas. */
 export const PACK = { id: "pack", title: "Las 3 guías prácticas", price: 449 };
 export const packFull = () => EBOOKS.reduce((s, b) => s + b.price, 0);
