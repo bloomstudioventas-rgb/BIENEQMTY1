@@ -87,6 +87,16 @@ Referencia: **HOOK → PROBLEMA → TENSIÓN → VALOR → REVELACIÓN → CTA**
 - **Foco:** oscurece lo demás y deja un punto que pulsa sobre lo importante.
 - **Trazos que se dibujan** (`stroke-dashoffset`), por ejemplo la herradura, flechas o líneas.
 - **Salidas:** 0.3 s, suben 60 px y se desenfocan. Nunca cortes en seco a mitad de un texto.
+- **Revelado con máscara** (`data-a="mask"` dentro de `<span class="ml">`): las líneas de los titulares suben desde abajo de una máscara, con 80 ms entre líneas. Es el look editorial premium; úsalo en titulares grandes.
+
+**Acabado premium (lo que separa un video pro de una presentación)**
+- **Desenfoque de movimiento real:** renderiza con `--blur 3` (3 subcuadros por cuadro y obturador de 180°). Es obligatorio en la versión final si hay movimientos de cámara.
+- **Primer cuadro con imagen:** abre muy de cerca sobre algo interesante y aleja la cámara mientras aparece el hook. Nunca abras con fondo vacío.
+- **Profundidad:** sombra suave bajo el objeto principal, texto gigante de fondo con contorno a 7 % de opacidad que se mueve despacio, viñeta en las orillas y grano de película que cambia 24 veces por segundo.
+- **Destello de luz** que cruza el objeto (enmascarado con su propia silueta) en momentos clave, como un reveal o un cambio de escena.
+- **Impacto físico:** cuando algo "cae" (una herradura, una tarjeta), entra con resorte y sacude la cámara unos 0.4 s, con una amplitud que decae.
+- **Tarjetas editoriales:** fondo hueso translúcido, número en caja, una etiqueta en mono y una línea que se dibuja desde la tarjeta hasta el punto señalado.
+- **Metáfora visual del hook:** si el hook dice "corazón", el objeto late (doble pulso con anillos). El visual debe probar lo que dice el texto.
 
 **Ritmo y legibilidad**
 - Algo cambia en pantalla cada 1.5 a 3 s: encuadre, texto o elemento.
@@ -110,8 +120,9 @@ Trabaja en el scratchpad, nunca dentro de `public/`.
 3. **Prueba con cuadros sueltos** antes de renderizar todo:
    `node render.js escenas.html --cuadros 1.2,4,9,15,22`
    Luego ve las imágenes `t_*.png` y corrige posiciones y textos.
-4. **Render completo** (45 fps por defecto, en 4 procesos):
-   `node render.js escenas.html --dur 30`
+4. **Render completo** (45 fps por defecto, en 4 procesos, con desenfoque de movimiento):
+   `node render.js escenas.html --dur 30 --blur 3`
+   (tarda unos 10 a 15 min para 30 s; lánzalo en segundo plano y mientras prepara el guion y el copy)
    Genera `video.mp4` (H.264, yuv420p, CRF 17, +faststart). Opciones:
    - `--fps 60` si el usuario lo pide;
    - `--audio musica.mp3` para mezclar audio en AAC;
