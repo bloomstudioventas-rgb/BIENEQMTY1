@@ -45,3 +45,6 @@ public/content/clinics/clinica-01/videos/*.mp4
 public/content/clinics/clinica-01/highlights/*.mp4
 public/images/**/*.mp4
 public/content/recursos/*.pdf
+
+# ebooks de pago: nunca en el repositorio (es público)
+/private/ebooks/*.pdf

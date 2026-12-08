@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ProgressBar, Resume } from "@/components/aula/Progress";
 import { COURSES, courseUrl, waLink } from "@/lib/data";
 import { myPass } from "@/lib/server/aula";
-import { CALL, EBOOKS, EBOOK_CREDIT } from "@/lib/offers";
+import { CALL, EBOOKS, EBOOK_CREDIT, ebookReady } from "@/lib/offers";
 import { money } from "@/lib/data";
 
 export default async function Aula({ searchParams }: { searchParams: Promise<{ acceso?: string }> }) {
@@ -48,7 +48,7 @@ export default async function Aula({ searchParams }: { searchParams: Promise<{ a
           {books.length > 0 && (
             <div className="au-books" id="ebooks">
               <h2 className="disp">Mis <span style={{ color: "var(--lime-d)" }}>ebooks.</span></h2>
-              <div className="au-mini">{books.map(b => b.file
+              <div className="au-mini">{books.map(b => ebookReady(b)
                 ? <a key={b.id} href={`/api/academia/ebook/${b.id}`}><span className="mono">PDF · Descargar</span><b>{b.title}</b><span>Descargar →</span></a>
                 : <div key={b.id} className="au-mini-soon"><span className="mono">En preparación</span><b>{b.title}</b><span>Aparece aquí en cuanto se publique.</span></div>)}</div>
               {!own.length && !me.k && <p className="au-perk">Tienes {money(EBOOK_CREDIT)} de crédito para tu primer curso: se descuentan solos al pagar. <Link href="/academia">Ver cursos →</Link></p>}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { COURSES, waLink } from "@/lib/data";
 import CopyLink from "@/components/aula/CopyLink";
-import { EBOOKS, itemOf } from "@/lib/offers";
+import { EBOOKS, ebookReady, itemOf } from "@/lib/offers";
 
 export const metadata: Metadata = { title: "Confirmación de pago", robots: { index: false } };
 
@@ -13,7 +13,7 @@ export default async function Gracias({ searchParams }: { searchParams: SP }) {
   const it = itemOf(compra ?? (curso ? `c:${curso}` : ""));
   const c = COURSES.find(x => x.id === it?.courses[0]);
   const what = it ? it.title.replace(/^[^:]+: /, "") : c?.title;
-  const books = it ? [...it.books, ...(extra ? [extra] : [])].map(id => EBOOKS.find(b => b.id === id)).filter(b => b?.file) : [];
+  const books = it ? [...it.books, ...(extra ? [extra] : [])].map(id => EBOOKS.find(b => b.id === id)).filter(b => b && ebookReady(b)) : [];
   const into = it && it.courses.length > 1 ? "/aula" : c ? `/aula/${c.id}` : "/aula";
   const link = t ? `/api/academia/acceso?t=${encodeURIComponent(t)}` : null;
   const help = waLink(`Hola BieneqMty, pagué ${what ?? "en Bieneq Academy"}${pago ? ` (pago ${pago})` : ""} y necesito ayuda con mi acceso.`);

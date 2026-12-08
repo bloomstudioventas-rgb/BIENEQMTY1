@@ -6,7 +6,10 @@ import Download from "@/components/Download";
 import { Foto } from "@/components/Foto";
 import { money, waLink } from "@/lib/data";
 import { BuyItem } from "@/components/aula/Buy";
-import { BUNDLE, EBOOKS, EBOOK_CREDIT, PACK, bundleLive, nowPrice, packFull } from "@/lib/offers";
+import { BUNDLE, EBOOKS, EBOOK_CREDIT, PACK, bundleLive, ebookReady, nowPrice, packFull } from "@/lib/offers";
+
+/* Se regenera cada hora: así refleja las guías que se publiquen. */
+export const revalidate = 3600;
 import Link from "next/link";
 
 export const metadata: Metadata = { alternates: { canonical: "/ebooks" }, title: "Ebooks y guías", description: "Guías de José Manuel Luna: dos gratuitas para empezar y guías prácticas sobre seguimiento del casco, transición y alimentación." };
@@ -69,13 +72,13 @@ export default function Ebooks() {
               <article className="eb rv" key={b.id}>
                 <div className={"cover " + b.cv}><span className="n">{b.n}</span><h3>{b.title}</h3><span className="au">José Manuel Luna · BieneqMty</span></div>
                 <div className="eb-b">
-                  <div className="meta"><span>{b.file ? "Disponible" : "En preparación"}</span><span>PDF</span></div>
+                  <div className="meta"><span>{ebookReady(b) ? "Disponible" : "En preparación"}</span><span>PDF · {b.pages} páginas</span></div>
                   <h4>{b.title}</h4>
                   <p>{b.desc}</p>
                   <ul>{b.points.map(i => <li key={i}>{i}</li>)}</ul>
                   <div className="eb-buy">
                     <b>{money(b.price)}</b>
-                    {b.file
+                    {ebookReady(b)
                       ? <BuyItem k={`e:${b.id}`} label="Comprar guía" wa={`Hola BieneqMty, quiero la guía ${b.title}.`} cls="btn btn-lime" />
                       : <a className="btn btn-line" href={waLink(`Hola BieneqMty, avísenme cuando salga la guía ${b.title}.`)} target="_blank" rel="noopener noreferrer">Avísame cuando salga <Arrow /></a>}
                   </div>
@@ -89,7 +92,7 @@ export default function Ebooks() {
               <h3>{PACK.title} por {money(PACK.price)}</h3>
               <p>En lugar de {money(packFull())}. {bundleLive() ? <>Y si compras el <Link href="/academia#paquete">paquete de cursos ({money(nowPrice(BUNDLE)!)})</Link>, las 3 guías ya vienen incluidas.</> : null}</p>
             </div>
-            {EBOOKS.every(b => b.file)
+            {EBOOKS.every(ebookReady)
               ? <BuyItem k={`e:${PACK.id}`} label="Quiero las 3 guías" wa="Hola BieneqMty, quiero el paquete de las 3 guías." cls="btn btn-lime" />
               : <a className="btn btn-lime" href={waLink("Hola BieneqMty, avísenme cuando estén listas las 3 guías prácticas.")} target="_blank" rel="noopener noreferrer">Avísame cuando estén listas <Arrow /></a>}
           </div>

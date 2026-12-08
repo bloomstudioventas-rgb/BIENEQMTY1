@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  outputFileTracingIncludes: { "/api/academia/ebook/[id]": ["./private/ebooks/**/*.pdf"] },
   images: { qualities: [75, 90], formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
