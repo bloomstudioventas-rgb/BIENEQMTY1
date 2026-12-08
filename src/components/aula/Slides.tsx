@@ -79,7 +79,7 @@ function View({ s, uid }: { s: Slide; uid: string }) {
     case "gallery":
       return (
         <div className="sl-pad sl-gal-w"><h2 className="sl-h">{s.title}</h2>
-          <div className="sl-gal">{s.items.map(([k, t, d], j) => <figure key={k}><Ph k={k} alt={t + ": " + d} sizes="(max-width:760px) 33vw, 30vw" /><figcaption><span>{String(j + 1).padStart(2, "0")}</span><b>{t}</b><p>{d}</p></figcaption></figure>)}</div>
+          <div className={"sl-gal n" + s.items.length}>{s.items.map(([k, t, d], j) => <figure key={k}><Ph k={k} alt={t + ": " + d} sizes="(max-width:760px) 33vw, 30vw" /><figcaption><span>{String(j + 1).padStart(2, "0")}</span><b>{t}</b><p>{d}</p></figcaption></figure>)}</div>
         </div>
       );
     case "key":
