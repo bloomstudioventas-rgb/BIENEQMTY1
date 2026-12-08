@@ -74,5 +74,13 @@ export const FOTOS = {
   "tienda/hoofpick-2": P("tienda/hoofpick-2", 1080, 1350),
   "tienda/hoofpick-3": P("tienda/hoofpick-3", 960, 1104),
   "tienda/hoofpick-4": P("tienda/hoofpick-4", 842, 1264),
+  "tienda/hoofpick-5": P("tienda/hoofpick-5", 1080, 1350),
+  "tienda/hoofpick-6": P("tienda/hoofpick-6", 1080, 1350),
+  "tienda/hoofpick-7": P("tienda/hoofpick-7", 1080, 1350),
+  "tienda/hoofpick-8": P("tienda/hoofpick-8", 1080, 1350),
+  "tienda/navaja-1": P("tienda/navaja-1", 1080, 1350),
+  "tienda/navaja-2": P("tienda/navaja-2", 1080, 1350),
+  "tienda/pinzas-1": P("tienda/pinzas-1", 1080, 1350),
+  "tienda/pinzas-2": P("tienda/pinzas-2", 1080, 1350),
 } satisfies Record<string, Photo>;
 export type FotoKey = keyof typeof FOTOS;
