@@ -16,9 +16,9 @@ export const off = (p: Product) => (p.was && p.price ? Math.round((1 - p.price /
 export const productUrl = (p: Product) => p.page ?? `/tienda/${p.id}`;
 /**
  * Curso en línea. `price` en MXN: mientras no tenga precio se inscribe por WhatsApp.
- * `videos[i]` es el enlace del video del módulo i (YouTube, Vimeo o Bunny); vacío = "lección en preparación".
+ * El contenido de cada lección (presentación, ejercicios y video) está en src/lib/lessons.ts.
  */
-export type Course = { id: string; title: string; short: string; level: string; dur: string; status: string; desc: string; aud: string; out: string[]; mods: string[]; price?: number; videos?: string[] };
+export type Course = { id: string; title: string; short: string; level: string; dur: string; status: string; desc: string; aud: string; out: string[]; mods: string[]; price?: number };
 export const courseUrl = (c: Course) => `/academia/${c.id}`;
 
 export const PRODUCTS: Product[] = [

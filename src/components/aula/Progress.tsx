@@ -61,3 +61,19 @@ export function DoneButton({ course, n, next }: { course: string; n: number; nex
     </div>
   );
 }
+
+/** Aviso de curso terminado, con el siguiente paso. */
+export function Finished({ course, total, title, next }: { course: string; total: number; title: string; next?: [string, string] }) {
+  const done = (useProgress()[course] ?? []).filter(n => n >= 1 && n <= total).length;
+  if (done < total) return null;
+  return (
+    <div className="au-fin" role="status">
+      <span className="au-fin-i" aria-hidden="true">✓</span>
+      <div><b>¡Terminaste {title}!</b><p>Repasa las lecciones cuando quieras. Tu siguiente paso:</p></div>
+      <div className="row">
+        {next && <Link className="btn btn-lime" href={next[0]}>{next[1]} →</Link>}
+        <Link className="btn btn-line" href="/clinicas">Practicar en una clínica</Link>
+      </div>
+    </div>
+  );
+}

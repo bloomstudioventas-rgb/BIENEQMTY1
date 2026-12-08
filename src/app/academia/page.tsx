@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Cta, PageHero, Pill } from "@/components/blocks";
 import { Arrow } from "@/components/icons";
 import { COURSES, courseUrl, money, waLink } from "@/lib/data";
+import { courseMinutes, lessonsOf } from "@/lib/lessons";
 import { Foto } from "@/components/Foto";
 import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
@@ -33,7 +34,7 @@ export default function Academia() {
               return (
                 <article className="course rv" key={c.id} id={c.id}>
                   <div className="l">
-                    <div className="meta"><span className={soon ? "soon" : "on"}>{c.status}</span><span>{c.level}</span><span>{c.dur}</span><span>{c.mods.length} módulos</span></div>
+                    <div className="meta"><span className={soon ? "soon" : "on"}>{c.status}</span><span>{c.level}</span><span>{c.dur}</span><span>{c.mods.length} lecciones</span>{courseMinutes(c.id) > 0 && <span>{courseMinutes(c.id)} min</span>}</div>
                     <span className="mono" style={{ opacity: 0.6 }}>Curso {String(i + 1).padStart(2, "0")}</span>
                     <h3><Link href={courseUrl(c)}>{c.short}</Link></h3>
                     <p>{c.desc}</p>
@@ -45,7 +46,7 @@ export default function Academia() {
                     <ol>{c.mods.map(m => <li key={m}>{m}</li>)}</ol>
                     <div className="price"><span className="mono" style={{ opacity: 0.6 }}>Inversión</span><b>{c.price ? money(c.price) : soon ? "Por anunciar" : "Precio por anunciar"}</b></div>
                     <Link className={"btn " + (soon ? "btn-line" : "btn-lime")} href={courseUrl(c)}>{soon ? "Ver curso" : "Ver curso e inscribirme"} <Arrow /></Link>
-                    <a className="ac-alt" href={waLink(msg)} target="_blank" rel="noopener noreferrer">{soon ? "Unirme a la lista de espera" : "Preguntar por WhatsApp"}</a>
+                    {lessonsOf(c.id).length > 0 ? <Link className="ac-alt" href={`${courseUrl(c)}#muestra`}>▶ Ver la lección 1 gratis</Link> : <a className="ac-alt" href={waLink(msg)} target="_blank" rel="noopener noreferrer">{soon ? "Unirme a la lista de espera" : "Preguntar por WhatsApp"}</a>}
                   </div>
                 </article>
               );
@@ -59,7 +60,7 @@ export default function Academia() {
           <div className="head rv"><span className="num">02 · Cómo funciona</span><h2 className="disp">Así <span className="lime">aprendes.</span></h2></div>
           <div className="how rv">
             <div><span className="mono lime">Paso 1</span><b>Inscríbete</b><span>Pagas en línea con Mercado Pago y entras directo a tu aula digital.</span></div>
-            <div><span className="mono lime">Paso 2</span><b>Estudia a tu ritmo</b><span>Lecciones cortas en video, presentaciones y ejercicios de observación.</span></div>
+            <div><span className="mono lime">Paso 2</span><b>Estudia a tu ritmo</b><span>Presentaciones interactivas con diagramas, ejercicios de observación y tus notas. Los videos se agregan conforme se publiquen.</span></div>
             <div><span className="mono lime">Paso 3</span><b>Aplica y consulta</b><span>Registra observaciones de tu caballo y aprende cuándo pedir ayuda profesional.</span></div>
           </div>
           <div className="pair rv">
