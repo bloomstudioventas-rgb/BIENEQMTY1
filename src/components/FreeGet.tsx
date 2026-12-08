@@ -4,7 +4,7 @@ import { Arrow, Close } from "./icons";
 import { track } from "@/lib/track";
 
 export type Upsell = { id: string; n: string; title: string; price: string; cover: string; ready: boolean };
-type Props = { id: string; title: string; next: string; paid: Upsell[]; pack: { price: string; full: string; credit: string }; privacy?: boolean };
+type Props = { id: string; title: string; next: string; paid: Upsell[]; pack: { price: string; full: string; credit: string }; privacy?: boolean; cls?: string; label?: string; more?: string };
 
 const KEY = "bq-lead";
 
@@ -21,7 +21,7 @@ const origen = () => {
  * Descarga de una guía gratuita: pide nombre, WhatsApp y correo una sola vez.
  * Al terminar, la guía se descarga y el panel invita a seguir con las guías prácticas.
  */
-export default function FreeGet({ id, title, next, paid, pack, privacy }: Props) {
+export default function FreeGet({ id, title, next, paid, pack, privacy, cls = "btn btn-ink", label = "Descargar gratis", more = "#guias" }: Props) {
   const dlg = useRef<HTMLDialogElement>(null);
   const [step, setStep] = useState<"form" | "done">("form");
   const [name, setName] = useState("");
@@ -31,7 +31,7 @@ export default function FreeGet({ id, title, next, paid, pack, privacy }: Props)
 
   // Si llegó desde un enlace de descarga sin registro (?guia=id), abre el formulario de esa guía.
   useEffect(() => {
-    if (new URLSearchParams(location.search).get("guia") === id) dlg.current?.showModal();
+    if (new URLSearchParams(location.search).get("guia") === id && !document.querySelector("dialog[open]")) dlg.current?.showModal();
   }, [id]);
 
   const download = () => {
@@ -71,7 +71,7 @@ export default function FreeGet({ id, title, next, paid, pack, privacy }: Props)
 
   return (
     <>
-      <button className="btn btn-ink" onClick={open}>Descargar gratis <Arrow /></button>
+      <button className={cls} onClick={open}>{label} <Arrow /></button>
       <dialog ref={dlg} className="fg" aria-label={`Descargar ${title}`} onClick={e => { if (e.target === dlg.current) close(); }}>
         <div className="fg-in">
           <button className="x fg-x" aria-label="Cerrar" onClick={close}><Close /></button>
@@ -104,12 +104,12 @@ export default function FreeGet({ id, title, next, paid, pack, privacy }: Props)
                     <small>{main.n}</small>
                     <b>{main.title}</b>
                     <p>La guía gratuita te da el porqué. Esta te da el cómo: pasos concretos, hojas para imprimir y alertas claras.</p>
-                    <div className="fg-cta"><strong>{main.price}</strong><a className="btn btn-lime" href="#guias" onClick={close}>{main.ready ? "Ver la guía" : "Conocer la guía"} <Arrow /></a></div>
+                    <div className="fg-cta"><strong>{main.price}</strong><a className="btn btn-lime" href={more} onClick={close}>{main.ready ? "Ver la guía" : "Conocer la guía"} <Arrow /></a></div>
                   </div>
                 </div>
                 <div className="fg-rest">
                   {rest.map(p => (
-                    <a key={p.id} href="#guias" onClick={close}>
+                    <a key={p.id} href={more} onClick={close}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={p.cover} alt="" width={48} height={62} /><span><small>{p.n}</small>{p.title}</span><em>{p.price}</em>
                     </a>
