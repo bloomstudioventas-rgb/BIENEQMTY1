@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { COURSES, waLink } from "@/lib/data";
 import CopyLink from "@/components/aula/CopyLink";
+import PurchaseTrack from "@/components/aula/PurchaseTrack";
 import { EBOOKS, ebookReady, itemOf } from "@/lib/offers";
 
 export const metadata: Metadata = { title: "Confirmación de pago", robots: { index: false } };
 
-type SP = Promise<{ estado?: string; curso?: string; compra?: string; extra?: string; t?: string; pago?: string }>;
+type SP = Promise<{ estado?: string; curso?: string; compra?: string; extra?: string; t?: string; pago?: string; v?: string }>;
 
 export default async function Gracias({ searchParams }: { searchParams: SP }) {
-  const { estado, curso, compra, extra, t, pago } = await searchParams;
+  const { estado, curso, compra, extra, t, pago, v } = await searchParams;
   const it = itemOf(compra ?? (curso ? `c:${curso}` : ""));
   const c = COURSES.find(x => x.id === it?.courses[0]);
   const what = it ? it.title.replace(/^[^:]+: /, "") : c?.title;
@@ -25,6 +26,7 @@ export default async function Gracias({ searchParams }: { searchParams: SP }) {
   }[estado ?? ""] ?? { k: "Confirmación", h: <>No encontramos <span className="lime">tu pago.</span></>, p: "Si ya pagaste, escríbenos por WhatsApp con tu comprobante y te damos acceso." };
   return (
     <section className="phero grid-bg ac-thanks">
+      {estado === "aprobado" && pago && it && <PurchaseTrack pago={pago} item={it.key} value={Number(v) || it.price} />}
       <div className="wrap">
         <div>
           <span className="mono lime">{view.k}</span>

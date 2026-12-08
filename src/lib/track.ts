@@ -6,7 +6,7 @@ declare global {
 }
 
 // Eventos estándar de Meta para los que tienen equivalente; el resto va como evento personalizado.
-const META: Record<string, string> = { add_to_cart: "AddToCart", whatsapp_click: "Contact", cita_enviada: "Schedule", recordatorio: "Subscribe", ebook_gratis: "Lead" };
+const META: Record<string, string> = { add_to_cart: "AddToCart", whatsapp_click: "Contact", cita_enviada: "Schedule", recordatorio: "Subscribe", ebook_gratis: "Lead", purchase: "Purchase" };
 
 /** Registra una acción del visitante en Vercel Analytics y, si están configurados, en Google Analytics y Meta Pixel. */
 export function track(name: string, props: Props = {}) {

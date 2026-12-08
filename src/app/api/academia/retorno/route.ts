@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
   if (!aulaReady()) return to(`/academia/gracias?estado=sin-aula&compra=${compra}&pago=${p.id}`);
   const books = [...it.books, ...(r.bump ? [r.bump] : [])];
   const token = merge(req.cookies.get(COOKIE)?.value, { c: it.courses, b: books, k: r.credit }, p.payer?.email);
-  const res = to(`/academia/gracias?estado=aprobado&compra=${compra}${r.bump ? `&extra=${encodeURIComponent(r.bump)}` : ""}&t=${encodeURIComponent(token)}`);
+  const res = to(`/academia/gracias?estado=aprobado&compra=${compra}${r.bump ? `&extra=${encodeURIComponent(r.bump)}` : ""}&pago=${p.id}&v=${p.transaction_amount}&t=${encodeURIComponent(token)}`);
   res.cookies.set(COOKIE, token, cookieOpts);
   return res;
 }
