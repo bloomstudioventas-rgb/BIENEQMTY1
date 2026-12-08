@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Tool } from "@/components/art";
+import { Foto } from "@/components/Foto";
 import { Cta, Pill } from "@/components/blocks";
 import AddBtn from "@/components/be/AddBtn";
 import ProductBar from "@/components/shop/ProductBar";
@@ -68,7 +68,7 @@ export default function BarefootEssentials() {
             {P.ml && <a className="be-ml" href={P.ml} target="_blank" rel="noopener noreferrer"><span className="ml-dot" aria-hidden="true" />¿Prefieres Mercado Libre? <b>Cómpralo ahí{P.mlPrice ? ` (${money(P.mlPrice)})` : ""} con Compra Protegida →</b></a>}
             <div className="be-pills"><Pill dot>Envíos a todo México</Pill><Pill>Mayoreo desde {MAYOREO_MIN} costales</Pill><Pill>Pedido y pago por WhatsApp</Pill></div>
           </div>
-          <div className="be-art"><Tool k="bag" /></div>
+          <div className="be-art be-photo"><Foto k="tienda/be-1" alt="Costal de Barefoot Essentials de 10 kg frente a un caballo" fill priority sizes="(max-width:980px) 90vw, 45vw" /></div>
         </div>
       </section>
 
@@ -83,6 +83,7 @@ export default function BarefootEssentials() {
 
       <section className="sec" style={{ background: "var(--g8)" }}>
         <div className="wrap">
+          <figure className="be-wide rv"><Foto k="tienda/be-2" alt="Costal de Barefoot Essentials en el campo junto a la huella de un casco" fill sizes="(max-width:1200px) 100vw, 1200px" /></figure>
           <div className="be-cost rv">
             <div>
               <span className="num">02 · Lo que cuesta de verdad</span>

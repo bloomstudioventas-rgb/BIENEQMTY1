@@ -70,6 +70,8 @@ export const FOTOS = {
   "testimonios/antonio-rodriguez": P("testimonios/antonio-rodriguez", 899, 1596),
   "testimonios/dante-torres": P("testimonios/dante-torres", 857, 1527),
   "testimonios/ivan-huerta": P("testimonios/ivan-huerta", 900, 1599),
+  "tienda/be-1": P("tienda/be-1", 1199, 1312),
+  "tienda/be-2": P("tienda/be-2", 1448, 1086),
   "tienda/hoofpick-1": P("tienda/hoofpick-1", 842, 1264),
   "tienda/hoofpick-2": P("tienda/hoofpick-2", 1080, 1350),
   "tienda/hoofpick-3": P("tienda/hoofpick-3", 960, 1104),
