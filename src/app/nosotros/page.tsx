@@ -86,7 +86,7 @@ export default function Nosotros() {
           </div>
           <div className="recon nos-recon rv">
             <figure><Foto k="sede/reconocimientos-1" alt="Pared con reconocimientos y diplomas" fill sizes="(max-width:860px) 50vw, 33vw" /><figcaption>Reconocimientos</figcaption></figure>
-            <figure><Foto k="campo/recorte-2" alt="José Manuel Luna recortando un casco" fill sizes="(max-width:860px) 50vw, 33vw" /><figcaption>En campo</figcaption></figure>
+            <figure><Foto k="leccion/jose-escofina" alt="José Manuel Luna pasando la escofina a un casco" fill sizes="(max-width:860px) 50vw, 33vw" /><figcaption>En campo</figcaption></figure>
             <figure><Foto k="sede/aula-1" alt="Aula de la sede en Monterrey" fill sizes="(max-width:860px) 50vw, 33vw" /><figcaption>Sede Monterrey</figcaption></figure>
           </div>
           <div style={{ marginTop: 28 }}><Link className="btn btn-ink" href="/casos">Ver casos reales <Arrow /></Link></div>

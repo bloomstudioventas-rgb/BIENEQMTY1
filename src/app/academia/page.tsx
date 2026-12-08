@@ -65,7 +65,7 @@ export default function Academia() {
           </div>
           <div className="pair rv">
             <figure><Foto k="clinicas/teoria-4" alt="José Manuel Luna dando una clase con presentación" fill sizes="(max-width:860px) 100vw, 55vw" /></figure>
-            <figure><Foto k="campo/casco-1" alt="Observación de un casco durante una evaluación" fill sizes="(max-width:860px) 100vw, 45vw" /></figure>
+            <figure><Foto k="leccion/suela-cerca" alt="Vista solar de un casco limpio, como la verás en el curso" fill sizes="(max-width:860px) 100vw, 45vw" /></figure>
           </div>
           <p className="note" style={{ marginTop: 40, color: "rgba(239,233,220,.6)" }}>Los cursos son educativos y no sustituyen la valoración de un veterinario o profesional del casco.</p>
         </div>

@@ -133,7 +133,7 @@ export default async function CoursePage({ params }: { params: Promise<{ curso: 
 
       <section className="sec paper">
         <div className="wrap ac-teacher">
-          <figure><Foto k="jose/jose-sombrero" alt="José Manuel Luna junto a un caballo" fill sizes="(max-width:900px) 100vw, 40vw" style={{ objectPosition: "50% 30%" }} /></figure>
+          <figure><Foto k="leccion/jose-sonrie" alt="José Manuel Luna sonriendo junto a un caballo" fill sizes="(max-width:900px) 100vw, 40vw" style={{ objectPosition: "50% 30%" }} /></figure>
           <div>
             <span className="num">04 · Tu instructor</span>
             <h2 className="disp">José Manuel <span style={{ color: "var(--lime-d)" }}>Luna.</span></h2>

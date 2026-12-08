@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Arrow, Play } from "@/components/icons";
 import { Hoof, Tool } from "@/components/art";
 import HeroPlate from "@/components/home/HeroPlate";
+import Showcase from "@/components/home/Showcase";
 import Transform from "@/components/home/Transform";
 import Reels from "@/components/home/Reels";
 import CaseCard from "@/components/CaseCard";
@@ -18,6 +19,11 @@ import ClinicHistory from "@/components/ClinicHistory";
 import Expectations from "@/components/Expectations";
 
 const CAMPO: { k: FotoKey; alt: string }[] = [
+  { k: "leccion/jose-escofina", alt: "José Manuel Luna pasando la escofina a un casco" },
+  { k: "leccion/suela-cerca", alt: "Vista solar de un casco limpio" },
+  { k: "leccion/jose-espalda", alt: "José Manuel Luna trabajando el casco de un caballo blanco" },
+  { k: "leccion/escofina", alt: "Escofina sobre un casco recién recortado" },
+  { k: "leccion/jose-rodilla", alt: "José Manuel Luna recortando un casco de rodillas" },
   { k: "campo/recorte-2", alt: "José Manuel Luna recortando un casco" },
   { k: "campo/casco-1", alt: "Casco sostenido durante la evaluación" },
   { k: "jose/jose-caballo-1", alt: "José Manuel Luna con un caballo" },
@@ -57,6 +63,8 @@ export default function Home() {
           <div>{[...TICKER, ...TICKER].map((t, i) => <span key={i}>{t}</span>)}</div>
         </div>
       </section>
+
+      <Showcase />
 
       {/* CIFRAS */}
       <section className="sec grid-bg" style={{ background: "var(--g9)" }}>
@@ -216,7 +224,7 @@ export default function Home() {
         <div className="wrap">
           <div className="founder">
             <div className="slot ph rv">
-              <Foto k="jose/jose-sombrero" alt="José Manuel Luna junto a un caballo palomino" fill sizes="(max-width:900px) 100vw, 40vw" style={{ objectPosition: "50% 30%" }} />
+              <Foto k="leccion/jose-sonrie" alt="José Manuel Luna sonriendo junto a un caballo blanco" fill sizes="(max-width:900px) 100vw, 40vw" style={{ objectPosition: "40% 30%" }} />
               <div className="cap mono"><span>José Manuel Luna</span><span>Monterrey, N.L.</span></div>
             </div>
             <div className="rv">
