@@ -20,8 +20,9 @@ export async function GET(req: NextRequest) {
   const paid = p.status === "approved" && p.currency_id === "MXN" && p.transaction_amount >= expected;
   if (!paid) {
     const estado = ["pending", "in_process", "authorized"].includes(p.status) ? "pendiente" : "rechazado";
-    return to(`/academia/gracias?estado=${estado}&compra=${compra}&pago=${p.id}`);
+    return to(`/${it.kind === "clinic" ? "clinicas" : "academia"}/gracias?estado=${estado}&compra=${compra}&pago=${p.id}`);
   }
+  if (it.kind === "clinic") return to(`/clinicas/gracias?estado=aprobado&compra=${compra}&pago=${p.id}&v=${p.transaction_amount}`);
   if (!aulaReady()) return to(`/academia/gracias?estado=sin-aula&compra=${compra}&pago=${p.id}`);
   const books = [...it.books, ...(r.bump ? [r.bump] : [])];
   const token = merge(req.cookies.get(COOKIE)?.value, { c: it.courses, b: books, k: r.credit }, p.payer?.email);

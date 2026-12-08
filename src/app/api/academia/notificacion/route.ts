@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
   const hook = process.env.LEADS_WEBHOOK_URL;
   if (!hook) return NextResponse.json({ ok: true });
   const books = [...it.books, ...(r.bump ? [r.bump] : [])];
-  const acceso = aulaReady() ? `${req.nextUrl.origin}/api/academia/acceso?t=${encodeURIComponent(sign(it.courses, p.payer?.email, { b: books, k: r.credit }))}` : "";
+  const acceso = it.kind !== "clinic" && aulaReady() ? `${req.nextUrl.origin}/api/academia/acceso?t=${encodeURIComponent(sign(it.courses, p.payer?.email, { b: books, k: r.credit }))}` : "";
   try {
     await fetch(hook, {
       method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(6000), redirect: "follow",

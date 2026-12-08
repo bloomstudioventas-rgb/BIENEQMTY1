@@ -2,7 +2,7 @@
  * Estrategia de precios de Bieneq Academy: cursos, paquete, ebooks de pago y créditos entre productos.
  * Escalera: guías gratis → ebooks ($199) → Anatomía → Barefoot Integral → videollamada / clínica → Pro.
  */
-import { COURSES, type Course } from "./data";
+import { CLINIC, COURSES, EXTRAS, TIERS, type Course } from "./data";
 
 /** Precio de lanzamiento de los cursos. Al pasar la fecha, todo vuelve solo al precio normal. */
 export const LAUNCH = { ends: "2027-01-31T23:59:59-06:00", endsText: "31 de enero de 2027" };
@@ -58,9 +58,29 @@ export const bundleLive = () => BUNDLE.courses.every(id => live(COURSES.find(c =
 export const bundleFull = (now?: number) => BUNDLE.courses.reduce((s, id) => s + (nowPrice(COURSES.find(c => c.id === id)!, now) ?? 0), 0);
 
 /** Algo que se puede comprar en línea: `c:curso`, `p:paquete`, `e:guía` o `e:pack`. */
-export type Item = { key: string; kind: "course" | "bundle" | "ebook" | "pack"; title: string; price: number; courses: string[]; books: string[]; ok: boolean; back: string };
+export type Item = { key: string; kind: "course" | "bundle" | "ebook" | "pack" | "clinic"; title: string; price: number; courses: string[]; books: string[]; ok: boolean; back: string };
+
+/**
+ * Inscripción a la próxima clínica: `k:<p|o>-<plan>~<extras separados por punto>~<personas>`,
+ * por ejemplo `k:p-Practicante~traslado.estancia~2`. El precio se calcula aquí, nunca en el navegador.
+ */
+export const clinicKey = (m: "presencial" | "online", plan: string, extras: string[], n: number) => `k:${m === "presencial" ? "p" : "o"}-${plan}~${extras.join(".")}~${n}`;
+export function clinicItem(key: string, now = Date.now()): Item | null {
+  const m = /^k:([po])-([A-Za-z]+)~([a-z.]*)~(\d{1,2})$/.exec(key);
+  if (!m) return null;
+  const pres = m[1] === "p";
+  const tier = TIERS[pres ? "presencial" : "online"].find(t => t.n === m[2]);
+  const n = Number(m[4]);
+  const ids = m[3] ? m[3].split(".") : [];
+  const extras = EXTRAS.filter(e => ids.includes(e.id));
+  if (!tier || n < 1 || n > 10 || extras.length !== ids.length || (!pres && extras.length)) return null;
+  const each = tier.p + extras.reduce((s, e) => s + e.p, 0);
+  const name = (pres ? "Presencial " : "Online ") + tier.n + (extras.length ? " + " + extras.map(e => e.n.toLowerCase()).join(" + ") : "");
+  return { key, kind: "clinic", title: `${CLINIC.name} (${CLINIC.dates}): ${name}${n > 1 ? ` × ${n} personas` : ""}`, price: each * n, courses: [], books: [], ok: now < new Date(CLINIC.start).getTime(), back: "/clinicas" };
+}
 
 export function itemOf(key: string, now?: number): Item | null {
+  if (key.startsWith("k:")) return clinicItem(key, now);
   const [t, id] = key.split(":");
   if (t === "c") {
     const c = COURSES.find(x => x.id === id);

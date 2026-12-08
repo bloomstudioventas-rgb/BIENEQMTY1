@@ -2067,3 +2067,4 @@ body:has(.lp) .nav,body:has(.lp) footer:not(.lp-foot),body:has(.lp) .fab,body:ha
 .cl-hero+.lp-tick{margin-top:-18px}
 @media(max-width:900px){.cl-hero{padding-top:120px}.cl-hero .wrap{grid-template-columns:1fr}.cl-hero::after{background:linear-gradient(180deg,rgba(7,26,16,.55),rgba(7,26,16,.8) 40%,var(--g9))}}
 @media(prefers-reduced-motion:reduce){.cl-hero *{animation:none!important}}
+.pl-r form{margin:0}.pl-r form .btn{width:100%}.pl-r form+.btn{margin-top:10px}.pl-r .pl-note{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(62,224,122,.14);opacity:1;color:var(--bone)}

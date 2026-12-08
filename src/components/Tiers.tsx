@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { CLINIC, TIERS, money, waLink } from "@/lib/data";
-import { Wa } from "./icons";
+import { TIERS } from "@/lib/data";
+import { Arrow } from "./icons";
 
 export default function Tiers() {
   const [m, setM] = useState<"presencial" | "online">("presencial");
@@ -22,9 +22,9 @@ export default function Tiers() {
             <p className="d">{t.d}</p>
             <ul>{t.inc.map(i => <li key={i}>{i}</li>)}</ul>
             {t.lim && <p className="lim">{t.lim}</p>}
-            <a className={"btn " + (t.hl ? "btn-lime" : "btn-ink")} target="_blank" rel="noopener noreferrer"
-              href={waLink(`Hola BieneqMty, quiero inscribirme a la ${CLINIC.name} (${CLINIC.dates}) en el plan ${pre}${t.n} (${money(t.p)}).`)}>
-              <Wa /> Reservar lugar
+            <a className={"btn " + (t.hl ? "btn-lime" : "btn-ink")} href="#inscripcion"
+              onClick={() => dispatchEvent(new CustomEvent("bq-plan", { detail: (m === "presencial" ? "p-" : "o-") + t.n }))}>
+              Reservar lugar <Arrow />
             </a>
           </article>
         ))}

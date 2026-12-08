@@ -141,7 +141,7 @@ export default function Clinicas() {
           </div>
           <Tiers />
           <PlanCompare />
-          <Planner />
+          <Planner mp={!!process.env.MP_ACCESS_TOKEN} />
         </div>
       </section>
 

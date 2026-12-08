@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Foto } from "@/components/Foto";
 import Countdown from "@/components/Countdown";
 import Tiers from "@/components/Tiers";
+import Planner from "@/components/Planner";
 import AddToCalendar from "@/components/AddToCalendar";
 import { LpClose, LpEye, LpFaq, LpPerks, LpTrust, LpTicker, LpAuthor, LpBar, LpFoot, LpProof, LpTop } from "@/components/lp/Lp";
 import { CLINIC, TIERS, TESTIMONIALS, money, waLink } from "@/lib/data";
@@ -89,7 +90,7 @@ export default function LpClinica() {
         <LpEye n="03">Planes</LpEye>
         <h2>Elige cómo <em>vivirla</em></h2>
         <p className="lp-sub">En persona con caballos reales o desde cualquier lugar con la transmisión en vivo. Todos incluyen la teoría con José.</p>
-        <div className="lp-tiers"><Tiers /></div>
+        <div className="lp-tiers"><Tiers /><Planner mp={!!process.env.MP_ACCESS_TOKEN} /></div>
       </section>
 
       <section className="lp-sec">
@@ -116,7 +117,7 @@ export default function LpClinica() {
       </section>
 
       <LpClose photo="jose/jose-caballo-2" title={<>Nos vemos <em>en febrero.</em></>} text={`${CLINIC.name}: ${CLINIC.dates}, ${CLINIC.place} Presencial desde ${money(pres)} o en línea desde ${money(from)}.`}>
-        <a className="btn btn-lime lp-cta" href="#planes">Ver planes y reservar</a>
+        <a className="btn btn-lime lp-cta" href="#inscripcion">Reservar mi lugar</a>
         <a className="lp-try" href={wa} target="_blank" rel="noopener noreferrer">Tengo una duda, escribir por WhatsApp</a>
         <div className="lp-cal"><AddToCalendar /></div>
       </LpClose>

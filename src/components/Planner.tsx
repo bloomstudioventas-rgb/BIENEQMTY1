@@ -1,13 +1,24 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CLINIC, EXTRAS, TIERS, money, waLink } from "@/lib/data";
-import { Wa } from "./icons";
+import { clinicKey } from "@/lib/offers";
+import { Arrow, Wa } from "./icons";
 
 const PLANS = [...TIERS.presencial.map(t => ({ ...t, m: "presencial" as const, k: "p-" + t.n })), ...TIERS.online.map(t => ({ ...t, m: "online" as const, k: "o-" + t.n }))];
 
 /** Arma tu inscripción: plan + extras, con el total y el mensaje listo para WhatsApp. */
-export default function Planner() {
+export default function Planner({ mp = false }: { mp?: boolean }) {
   const [k, setK] = useState(PLANS.find(p => p.hl && p.m === "presencial")!.k);
+  const [note, setNote] = useState("");
+  useEffect(() => {
+    // Los botones «Reservar lugar» de cada plan eligen el plan aquí.
+    const pick = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (PLANS.some(p => p.k === v)) setK(v); };
+    addEventListener("bq-plan", pick);
+    const pago = new URLSearchParams(location.search).get("pago");
+    const msgs: Record<string, string> = { rechazado: "El pago no se completó y no se hizo ningún cargo. Puedes intentar de nuevo o pagar por transferencia.", error: "No pudimos abrir Mercado Pago. Intenta de nuevo o paga por transferencia.", "no-disponible": "Las inscripciones en línea para esta clínica ya cerraron. Escríbenos por WhatsApp.", "no-configurado": "El pago en línea no está disponible por ahora. Puedes pagar por transferencia." };
+    if (pago && msgs[pago]) queueMicrotask(() => setNote(msgs[pago]));
+    return () => removeEventListener("bq-plan", pick);
+  }, []);
   const [ex, setEx] = useState<string[]>([]);
   const [n, setN] = useState(1);
   const plan = PLANS.find(p => p.k === k)!;
@@ -61,9 +72,16 @@ export default function Planner() {
         <div><span>{name}</span><span>{money(plan.p)}</span></div>
         {extras.map(e => <div key={e.id}><span>{e.n}</span><span>{money(e.p)}</span></div>)}
         {n > 1 && <div><span>× {n} personas</span><span>{money(each)} c/u</span></div>}
-        <div className="tot"><span>Total estimado</span><b>{money(total)}</b></div>
-        <a className="btn btn-lime" href={waLink(msg)} target="_blank" rel="noopener noreferrer"><Wa /> Reservar por WhatsApp</a>
-        <p>Se abre WhatsApp con tu selección lista. Confirmamos lugar y forma de pago contigo.</p>
+        <div className="tot"><span>Total</span><b>{money(total)}</b></div>
+        {note && <p className="pl-note" role="status">{note}</p>}
+        {mp && (
+          <form action="/api/academia/checkout" method="post">
+            <input type="hidden" name="item" value={clinicKey(plan.m, plan.n, extras.map(e => e.id), n)} />
+            <button className="btn btn-lime" type="submit">Pagar con Mercado Pago <Arrow /></button>
+          </form>
+        )}
+        <a className={"btn " + (mp ? "btn-line" : "btn-lime")} href={waLink(msg + "\n\nQuiero pagar por transferencia. ¿Me pasan los datos?")} target="_blank" rel="noopener noreferrer"><Wa /> Pagar por transferencia</a>
+        <p>{mp ? "Con Mercado Pago pagas con tarjeta, OXXO u otros medios. Si prefieres transferencia directa, se abre WhatsApp con tu selección lista y te mandamos los datos." : "Se abre WhatsApp con tu selección lista y te mandamos los datos para la transferencia."}</p>
       </aside>
     </div>
   );
