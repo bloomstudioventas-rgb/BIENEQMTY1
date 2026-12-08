@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Arrow, Play } from "@/components/icons";
-import { Hoof, Tool } from "@/components/art";
+import { Hoof } from "@/components/art";
 import HeroPlate from "@/components/home/HeroPlate";
 import Showcase from "@/components/home/Showcase";
 import Transform from "@/components/home/Transform";
@@ -13,7 +13,15 @@ import Countdown from "@/components/Countdown";
 import AddToCalendar from "@/components/AddToCalendar";
 import PostCard from "@/components/PostCard";
 import { POSTS } from "@/lib/posts";
-import { CASES, CLINIC, SOCIAL, TESTIMONIALS } from "@/lib/data";
+import { CASES, CLINIC, COURSES, PRODUCTS, SOCIAL, TESTIMONIALS, courseUrl, money } from "@/lib/data";
+import { LAUNCH, launchOn, nowPrice } from "@/lib/offers";
+import Slides from "@/components/aula/Slides";
+import type { Slide } from "@/lib/lessons";
+
+/* Se regenera cada hora para que los precios de lanzamiento terminen solos en su fecha. */
+export const revalidate = 3600;
+
+const QUIZ: Slide = { k: "tap", title: "Ponte a prueba", body: "Un casco real, visto desde abajo. Toca donde creas que está cada parte.", img: "leccion/suela-cerca", alt: "Vista solar de un casco limpio", q: [["la ranilla", 52.5, 43, 9], ["los talones", 50, 25, 11], ["la suela", 29, 59, 11]] };
 import Stats from "@/components/Stats";
 import ClinicHistory from "@/components/ClinicHistory";
 import Expectations from "@/components/Expectations";
@@ -34,6 +42,13 @@ const CAMPO: { k: FotoKey; alt: string }[] = [
   { k: "campo/recorte-4", alt: "Recorte de un caballo negro" },
   { k: "campo/casco-3", alt: "Casco recién recortado" },
   { k: "campo/recorte-5", alt: "Revisión del casco antes del recorte" },
+];
+const minTool = Math.min(...PRODUCTS.filter(p => p.cat === "Herramientas" && p.price).map(p => p.price!));
+const PATHS: [string, string, string, string, React.ReactNode][] = [
+  ["/citas", "Mi caballo necesita ayuda", "Evaluación presencial en Monterrey o por videollamada a cualquier parte.", "Te respondemos por WhatsApp", <><path d="M32 8c-12 0-20 9-20 22 0 9 4 17 8 22h24c4-5 8-13 8-22 0-13-8-22-20-22Z" /><path d="M32 30c-4 6-6 12-6 22M32 30c4 6 6 12 6 22M24 18h16" /></>],
+  ["/academia", "Quiero aprender", "Cursos en línea con fotos reales, exámenes y ejercicios, a tu ritmo.", "Lección 1 gratis", <><path d="M6 24 32 12l26 12-26 12L6 24Z" /><path d="M16 29v12c0 4 8 8 16 8s16-4 16-8V29M58 24v16" /></>],
+  ["/clinicas", "Quiero practicar", "Clínica presencial de dos días con caballos reales y grupos reducidos.", `Próxima: ${CLINIC.short}`, <><rect x="10" y="14" width="44" height="40" rx="4" /><path d="M10 26h44M22 8v12M42 8v12" /></>],
+  ["/tienda", "Busco herramientas", "Herramientas profesionales y Barefoot Essentials, el mineral para el casco.", `Desde ${money(minTool)}`, <><path d="M10 50 40 20M36 14l14 14M44 8l12 12-6 6-12-12 6-6Z" /><path d="M14 44l6 6M18 40l6 6M22 36l6 6" /></>],
 ];
 const TICKER = ["Sistema barefoot", "Rehabilitación", "Biomecánica natural", "Formación profesional", "Herramientas de precisión", "Monterrey · Latam"];
 const ArrowSm = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M7 17 17 7M8 7h9v9" /></svg>;
@@ -65,6 +80,28 @@ export default function Home() {
       </section>
 
       <Showcase />
+
+      {/* QUÉ BUSCAS */}
+      <section className="sec" id="servicios" style={{ background: "var(--g8)" }}>
+        <div className="wrap">
+          <div className="head rv">
+            <span className="num">Empieza aquí</span>
+            <h2 className="disp">¿Qué buscas <span className="lime">hoy?</span></h2>
+            <p>Elige tu caso y te llevamos directo a lo que necesitas.</p>
+          </div>
+          <div className="svc rv">
+            {PATHS.map(([h, t, d, tag, ic]) => (
+              <Link href={h} key={h}>
+                <svg className="ic" viewBox="0 0 64 64">{ic}</svg>
+                <h3>{t}</h3><p>{d}<em className="svc-tag">{tag}</em></p>
+                <span className="arr"><ArrowSm /></span>
+              </Link>
+            ))}
+          </div>
+          <p className="svc-test rv">¿No sabes por dónde empezar? <Link href="/test">Haz el test de 1 minuto →</Link></p>
+          <div className="rv" style={{ marginTop: "clamp(40px,5vw,70px)" }}><Strip items={CAMPO} /></div>
+        </div>
+      </section>
 
       {/* CIFRAS */}
       <section className="sec grid-bg" style={{ background: "var(--g9)" }}>
@@ -127,59 +164,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SERVICIOS */}
-      <section className="sec" id="servicios" style={{ background: "var(--g8)" }}>
+      {/* ACADEMIA: PONTE A PRUEBA */}
+      <section className="sec home-quiz" id="ponte-a-prueba" style={{ background: "var(--g8)" }}>
         <div className="wrap">
           <div className="head rv">
-            <span className="num">Lámina 04</span>
-            <h2 className="disp">Un ecosistema para el <span className="lime">casco.</span></h2>
+            <span className="num">Lámina 04 · Ponte a prueba</span>
+            <h2 className="disp">¿Sabes dónde está <span className="lime">la ranilla?</span></h2>
+            <p>Toca la foto. Así se aprende en Bieneq Academy: con cascos reales, a tu ritmo y desde el celular.</p>
           </div>
-          <div className="rv" style={{ marginBottom: "clamp(40px,5vw,70px)" }}><Strip items={CAMPO} /></div>
-          <div className="svc rv">
-            <Link href="/citas">
-              <svg className="ic" viewBox="0 0 64 64"><path d="M32 8c-12 0-20 9-20 22 0 9 4 17 8 22h24c4-5 8-13 8-22 0-13-8-22-20-22Z" /><path d="M32 30c-4 6-6 12-6 22M32 30c4 6 6 12 6 22M24 18h16" /></svg>
-              <h3>Consultoría</h3><p>Evaluación presencial en Monterrey o asesoría técnica remota a cualquier parte del mundo.</p>
-              <span className="arr"><ArrowSm /></span>
-            </Link>
-            <Link href="/academia">
-              <svg className="ic" viewBox="0 0 64 64"><path d="M6 24 32 12l26 12-26 12L6 24Z" /><path d="M16 29v12c0 4 8 8 16 8s16-4 16-8V29M58 24v16" /></svg>
-              <h3>Academia</h3><p>Cursos en línea de anatomía del casco y barefoot integral, a tu ritmo.</p>
-              <span className="arr"><ArrowSm /></span>
-            </Link>
-            <Link href="/tienda">
-              <svg className="ic" viewBox="0 0 64 64"><path d="M10 50 40 20M36 14l14 14M44 8l12 12-6 6-12-12 6-6Z" /><path d="M14 44l6 6M18 40l6 6M22 36l6 6" /></svg>
-              <h3>Tienda</h3><p>Herramientas profesionales y Barefoot Essentials, nuestro mineral esencial para el barefoot.</p>
-              <span className="arr"><ArrowSm /></span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* EXPLORA */}
-      <section className="sec paper" id="explora">
-        <div className="wrap">
-          <div className="head rv">
-            <span className="num">Lámina 05</span>
-            <h2 className="disp">Explora <span style={{ color: "var(--lime-d)" }}>Bieneq.</span></h2>
-            <p>Herramientas profesionales, cursos a tu ritmo y guías gratuitas para empezar hoy.</p>
-          </div>
-          <div className="feat rv">
-            <Link href="/tienda" style={{ background: "var(--ink)", color: "var(--bone)" }}>
-              <Tool k="rasp" className="t" />
-              <span className="mono" style={{ color: "var(--lime)" }}>Tienda · desde $1,249</span><b>Herramientas de precisión</b><span>Hoofpick, escofina, navaja doble y pinzas One-Touch.</span>
-            </Link>
-            <Link href="/academia" style={{ background: "var(--lime)", color: "var(--g9)" }}>
-              <svg className="t" viewBox="-10 -10 420 460" aria-hidden="true"><Hoof /></svg>
-              <span className="mono">Academia · 3 programas</span><b>Cursos en línea</b><span>De anatomía del casco a Barefoot Integral Pro con mentoría.</span>
-            </Link>
-            <Link href="/ebooks" style={{ background: "var(--bone2)", color: "var(--ink)" }}>
-              <svg className="t" viewBox="0 0 300 200" aria-hidden="true">
-                <rect x="70" y="30" width="90" height="130" rx="6" fill="#0b2618" />
-                <rect x="140" y="40" width="90" height="130" rx="6" fill="#c98632" transform="rotate(8 185 105)" />
-                <text x="82" y="70" fill="#efe9dc" fontWeight="900" fontSize="22" style={{ fontFamily: "var(--sans)", fontStretch: "62%" }}>5 PILARES</text>
-              </svg>
-              <span className="mono" style={{ color: "var(--lime-d)" }}>Ebooks · gratis</span><b>Guías para descargar</b><span>Los 5 pilares del barefoot y Etología y necesidades básicas.</span>
-            </Link>
+          <div className="hq">
+            <div className="rv hq-demo">
+              <Slides slides={[QUIZ]} course="anatomia" n={1} preview end={<Link className="sl-b go" href="/academia">Ver cursos →</Link>} />
+            </div>
+            <div className="rv">
+              <ul className="hq-l">
+                <li><b>Lección 1 gratis</b><span>Pruébala completa antes de comprar.</span></li>
+                <li><b>Cursos desde {money(nowPrice(COURSES[0])!)}</b><span>{launchOn() ? `Precio de lanzamiento hasta el ${LAUNCH.endsText}.` : "Pago único, sin mensualidades."}</span></li>
+                <li><b>2 guías gratis</b><span>Para empezar hoy mismo, en PDF.</span></li>
+              </ul>
+              <div className="ctas">
+                <Link className="btn btn-lime" href={`${courseUrl(COURSES[0])}#muestra`}>Ver la lección 1 gratis <Arrow /></Link>
+                <Link className="btn btn-line" href="/academia">Ver cursos y precios</Link>
+              </div>
+              <Link className="hq-free" href="/ebooks">o descarga las guías gratis →</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -188,7 +196,7 @@ export default function Home() {
       <section className="sec paper grid-bg" id="clinicas">
         <div className="wrap">
           <div className="head rv">
-            <span className="num">Lámina 06</span>
+            <span className="num">Lámina 05</span>
             <h2 className="disp">Aprende con el casco <span style={{ color: "var(--lime-d)" }}>en la mano.</span></h2>
             <p>Clínicas presenciales de dos días: teoría de anatomía por la mañana y práctica supervisada con caballos reales por la tarde. Grupos reducidos.</p>
           </div>
@@ -246,7 +254,7 @@ export default function Home() {
       <section className="sec paper" id="testimonios">
         <div className="wrap">
           <div className="head rv">
-            <span className="num">Lámina 07</span>
+            <span className="num">Lámina 06</span>
             <h2 className="disp">Lo cuentan quienes ya <span style={{ color: "var(--lime-d)" }}>lo vivieron.</span></h2>
             <p>Alumnos de nuestras clínicas, en video.</p>
           </div>
@@ -264,7 +272,7 @@ export default function Home() {
       <section className="sec paper home-blog" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="head rv">
-            <span className="num">Lámina 08</span>
+            <span className="num">Lámina 07</span>
             <h2 className="disp">Aprende <span style={{ color: "var(--lime-d)" }}>gratis.</span></h2>
             <p>Lo que compartimos en los reels, explicado con calma en el blog.</p>
           </div>
@@ -284,6 +292,7 @@ export default function Home() {
             <Link className="btn btn-lime" href="/citas">Agendar evaluación <Arrow /></Link>
             <Link className="btn btn-line" href="/test">Haz el test de 1 minuto</Link>
           </div>
+          <p className="cta-alt">¿Prefieres aprender primero? <Link href={`${courseUrl(COURSES[0])}#muestra`}>Prueba la lección 1 gratis</Link> · <Link href="/ebooks">Descarga las guías gratis</Link></p>
         </div>
       </section>
     </>

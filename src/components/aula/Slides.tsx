@@ -253,9 +253,16 @@ const NOPOS: Record<string, number> = {};
  * Presentación interactiva de una lección: flechas del teclado, deslizar en el celular, índice y pantalla completa.
  * Recuerda la última diapositiva vista y marca la lección como vista al llegar al final (fuera del modo muestra).
  */
-export default function Slides({ slides, course, n, next, preview, end }: { slides: Slide[]; course: string; n: number; next?: string; preview?: boolean; end?: React.ReactNode }) {
+export default function Slides({ slides, course, n, next, preview, end, sync }: { slides: Slide[]; course: string; n: number; next?: string; preview?: boolean; end?: React.ReactNode; sync?: { at: number; seek: (j: number) => void } }) {
   const [i, setI] = useState(0);
   const [dir, setDir] = useState(1);
+  /* Modo video: la diapositiva sigue al video (ajuste de estado durante el render, sin efectos). */
+  const [lastAt, setLastAt] = useState(sync?.at);
+  if (sync && sync.at !== lastAt) {
+    setLastAt(sync.at);
+    setDir(sync.at >= i ? 1 : -1);
+    setI(Math.min(sync.at, slides.length - 1));
+  }
   const [idx, setIdx] = useState(false);
   const [hideResume, setHideResume] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -269,8 +276,9 @@ export default function Slides({ slides, course, n, next, preview, end }: { slid
     setDir(v >= i ? 1 : -1);
     setI(v);
     setIdx(false);
+    sync?.seek(v);
     if (!preview) { savePos(pk, v); if (v === last) toggleDone(course, n, true); }
-  }, [i, last, preview, course, n, pk]);
+  }, [i, last, preview, course, n, pk, sync]);
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -292,7 +300,7 @@ export default function Slides({ slides, course, n, next, preview, end }: { slid
     else el.requestFullscreen?.().catch(() => {});
   };
   const active = ACTIVE.includes(slides[i].k);
-  const resume = !preview && !hideResume && i === 0 && saved > 0 && saved <= last;
+  const resume = !sync && !preview && !hideResume && i === 0 && saved > 0 && saved <= last;
 
   return (
     <div className={"sl c-" + course} ref={box}>

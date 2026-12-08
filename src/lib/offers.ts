@@ -1,0 +1,58 @@
+/**
+ * Estrategia de precios de Bieneq Academy: cursos, paquete, ebooks de pago y créditos entre productos.
+ * Escalera: guías gratis → ebooks ($199) → Anatomía → Barefoot Integral → videollamada / clínica → Pro.
+ */
+import { COURSES, type Course } from "./data";
+
+/** Precio de lanzamiento de los cursos. Al pasar la fecha, todo vuelve solo al precio normal. */
+export const LAUNCH = { ends: "2027-01-31T23:59:59-06:00", endsText: "31 de enero de 2027" };
+export const launchOn = (now = Date.now()) => now < new Date(LAUNCH.ends).getTime();
+export const nowPrice = (x: { price?: number; launch?: number }, now?: number) => (x.price ? (x.launch && launchOn(now) ? x.launch : x.price) : undefined);
+
+/**
+ * Ebooks de pago. Mientras no tengan `file` se muestran «En preparación» y no se pueden comprar.
+ * Para publicar uno: pon el PDF en private/ebooks/ y escribe su nombre en `file`.
+ */
+export type Ebook = { id: string; n: string; title: string; desc: string; points: string[]; price: number; file?: string; cv: string };
+export const EBOOKS: Ebook[] = [
+  { id: "cuatro-fotos", n: "Guía práctica · Vol. 03", title: "Las 4 fotos: seguimiento del casco", desc: "Cómo tomar las fotos lateral, frontal, solar y posterior siempre igual, para comparar mes a mes y llevar un registro útil para tu profesional.", points: ["Ángulos, distancia y luz", "Cómo ordenar tus fotos por fecha y pata", "Ficha de seguimiento incluida"], price: 199, cv: "cv3" },
+  { id: "transicion", n: "Guía práctica · Vol. 04", title: "Transición de herrado a descalzo, mes a mes", desc: "Qué esperar en cada etapa del cambio, cómo acompañarlo con movimiento, entorno y botas, y qué señales consultar con un profesional.", points: ["Etapas de la transición", "Uso de botas al inicio", "Alertas para llamar al veterinario"], price: 199, cv: "cv4" },
+  { id: "alimentacion", n: "Guía práctica · Vol. 05", title: "Alimentación y minerales para el casco", desc: "La base de la dieta, qué vigilar con azúcares y almidones y qué minerales participan en la calidad del casco, para conversarlo con tu profesional.", points: ["Forraje, agua y sal", "Azúcares y almidones", "Minerales para el casco"], price: 199, cv: "cv5" },
+];
+/** Las 3 guías juntas. */
+export const PACK = { id: "pack", title: "Las 3 guías prácticas", price: 449 };
+export const packFull = () => EBOOKS.reduce((s, b) => s + b.price, 0);
+
+/** Paquete de los dos cursos disponibles. Incluye las guías de pago conforme se publiquen. */
+export const BUNDLE = { id: "anatomia-barefoot", title: "Anatomía + Barefoot Integral", short: "Paquete completo", courses: ["anatomia", "barefoot"], price: 2290, launch: 1890 };
+
+/** Lo que pagaste por una guía se descuenta de tu primer curso (una vez). */
+export const EBOOK_CREDIT = 199;
+/** Guía que se ofrece con descuento al comprar un curso. */
+export const BUMP_PRICE = 149;
+export const bumpBook = () => EBOOKS.find(b => b.file);
+/** Videollamada con José: precio normal y precio para alumnos. */
+export const CALL = { price: 1500, student: 1200 };
+
+const live = (c?: Course) => !!c && c.status === "Disponible" && !!c.price;
+export const bundleLive = () => BUNDLE.courses.every(id => live(COURSES.find(c => c.id === id)));
+export const bundleFull = (now?: number) => BUNDLE.courses.reduce((s, id) => s + (nowPrice(COURSES.find(c => c.id === id)!, now) ?? 0), 0);
+
+/** Algo que se puede comprar en línea: `c:curso`, `p:paquete`, `e:guía` o `e:pack`. */
+export type Item = { key: string; kind: "course" | "bundle" | "ebook" | "pack"; title: string; price: number; courses: string[]; books: string[]; ok: boolean; back: string };
+
+export function itemOf(key: string, now?: number): Item | null {
+  const [t, id] = key.split(":");
+  if (t === "c") {
+    const c = COURSES.find(x => x.id === id);
+    if (!c) return null;
+    return { key, kind: "course", title: `Curso en línea: ${c.title}`, price: nowPrice(c, now) ?? 0, courses: [c.id], books: [], ok: live(c), back: `/academia/${c.id}` };
+  }
+  if (t === "p" && id === BUNDLE.id) return { key, kind: "bundle", title: `Paquete: ${BUNDLE.title}`, price: nowPrice(BUNDLE, now)!, courses: BUNDLE.courses, books: EBOOKS.map(b => b.id), ok: bundleLive(), back: "/academia" };
+  if (t === "e" && id === PACK.id) return { key, kind: "pack", title: `Ebooks: ${PACK.title}`, price: PACK.price, courses: [], books: EBOOKS.map(b => b.id), ok: EBOOKS.every(b => b.file), back: "/ebooks" };
+  if (t === "e") {
+    const b = EBOOKS.find(x => x.id === id);
+    return b ? { key, kind: "ebook", title: `Ebook: ${b.title}`, price: b.price, courses: [], books: [b.id], ok: !!b.file, back: "/ebooks" } : null;
+  }
+  return null;
+}

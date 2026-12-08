@@ -1,5 +1,4 @@
 import "server-only";
-import type { Course } from "@/lib/data";
 
 /**
  * Mercado Pago (Checkout Pro) por su API REST.
@@ -10,24 +9,33 @@ const API = () => process.env.MP_API_URL || "https://api.mercadopago.com";
 const auth = () => ({ Authorization: `Bearer ${process.env.MP_ACCESS_TOKEN}`, "Content-Type": "application/json" });
 export const mpReady = () => !!process.env.MP_ACCESS_TOKEN;
 
-/** Referencia externa: curso + identificador aleatorio, para reconocer el pago al regresar. */
-export const refFor = (c: Course) => `${c.id}:${crypto.randomUUID().slice(0, 8)}`;
-export const courseOfRef = (ref?: string | null) => ref?.split(":")[0];
+export type Line = { id: string; title: string; price: number };
 
-export async function createPreference(c: Course, origin: string) {
-  const back = `${origin}/api/academia/retorno`;
-  const res = await fetch(`${API()}/checkout/preferences`, {
+/**
+ * Referencia externa: lo que se compró y el total esperado, para reconocer el pago al regresar.
+ * Formato: clave|guía extra|crédito usado (1/0)|total|aleatorio. La crea el servidor; el comprador no la puede cambiar.
+ */
+export const makeRef = (key: string, bump: string, credit: boolean, total: number) => [key, bump, credit ? 1 : 0, total, crypto.randomUUID().slice(0, 8)].join("|");
+export function readRef(ref?: string | null) {
+  if (!ref) return null;
+  if (!ref.includes("|")) return { key: "c:" + ref.split(":")[0], bump: "", credit: false, total: NaN };
+  const [key, bump, credit, total] = ref.split("|");
+  return { key, bump, credit: credit === "1", total: Number(total) };
+}
+
+export async function createPreference(lines: Line[], ref: string, origin: string, failBack: string) {
+  const back = origin + "/api/academia/retorno";
+  const res = await fetch(API() + "/checkout/preferences", {
     method: "POST", headers: auth(), cache: "no-store",
     body: JSON.stringify({
-      items: [{ id: c.id, title: `Curso en línea: ${c.title}`, description: c.short, category_id: "learnings", quantity: 1, currency_id: "MXN", unit_price: c.price }],
-      external_reference: refFor(c),
-      back_urls: { success: back, pending: back, failure: `${origin}/academia/${c.id}?pago=rechazado` },
+      items: lines.map(l => ({ id: l.id, title: l.title, category_id: "learnings", quantity: 1, currency_id: "MXN", unit_price: l.price })),
+      external_reference: ref,
+      back_urls: { success: back, pending: back, failure: origin + failBack + "?pago=rechazado" },
       auto_return: "approved",
       statement_descriptor: "BIENEQMTY",
-      metadata: { curso: c.id },
     }),
   });
-  if (!res.ok) throw new Error(`Mercado Pago ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw new Error("Mercado Pago " + res.status + ": " + (await res.text()));
   const d = await res.json() as { init_point: string; sandbox_init_point?: string };
   return process.env.MP_ACCESS_TOKEN?.startsWith("TEST-") && d.sandbox_init_point ? d.sandbox_init_point : d.init_point;
 }

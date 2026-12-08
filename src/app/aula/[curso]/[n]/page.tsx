@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { Exercise, Notes } from "@/components/aula/LessonExtras";
 import { Check, DoneButton, ProgressBar } from "@/components/aula/Progress";
 import Slides from "@/components/aula/Slides";
+import VideoLesson from "@/components/aula/VideoLesson";
 import { embedUrl } from "@/components/aula/video";
 import { COURSES, courseUrl, waLink } from "@/lib/data";
 import { lessonsOf } from "@/lib/lessons";
@@ -15,7 +16,8 @@ export default async function Leccion({ params }: { params: Promise<{ curso: str
   if (!c || !Number.isInteger(n) || n < 1 || n > c.mods.length) notFound();
   if (!(await myCourses()).includes(c.id)) redirect(courseUrl(c));
   const L = lessonsOf(c.id)[n - 1];
-  const src = embedUrl(L?.video);
+  const src = embedUrl(L?.video, L?.chapters?.[0]);
+  const synced = !!(src && L?.chapters?.length);
   const total = c.mods.length;
   const prev = n > 1 ? `/aula/${c.id}/${n - 1}` : null, next = n < total ? `/aula/${c.id}/${n + 1}` : null;
   const id = `${c.id}-${n}`;
@@ -24,7 +26,9 @@ export default async function Leccion({ params }: { params: Promise<{ curso: str
       <div className="wrap au-lgrid">
         <div className="au-main">
           <div className="crumb"><Link href="/aula">Mi aula</Link><span>/</span><Link href={`/aula/${c.id}`}>{c.short}</Link><span>/</span><span>Lección {n}</span></div>
-          {src ? (
+          {synced && src && L ? (
+            <VideoLesson src={src} title={c.mods[n - 1]} slides={L.slides} chapters={L.chapters!} course={c.id} n={n} next={next ?? `/aula/${c.id}`} />
+          ) : src ? (
             <div className="au-video"><iframe src={src} title={c.mods[n - 1]} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen /></div>
           ) : L ? (
             <Slides slides={L.slides} course={c.id} n={n} next={next ?? `/aula/${c.id}`} />
@@ -39,7 +43,7 @@ export default async function Leccion({ params }: { params: Promise<{ curso: str
             <DoneButton course={c.id} n={n} next={next ?? undefined} />
           </div>
           {!src && L && <p className="au-tip">Usa las flechas del teclado o desliza con el dedo para avanzar. La lección se marca como vista al llegar a la última diapositiva.</p>}
-          {src && L && (
+          {src && L && !synced && (
             <details className="au-deck"><summary>Presentación de apoyo ({L.slides.length} diapositivas)</summary><Slides slides={L.slides} course={c.id} n={n} next={next ?? undefined} /></details>
           )}
           {L && (

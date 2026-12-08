@@ -9,7 +9,7 @@ export const metadata: Metadata = { alternates: { canonical: "/citas" }, title: 
 
 const FAQ: [string, string][] = [
   ["¿Cuál modalidad me conviene?", "Si estás en Monterrey o puedes traer a tu caballo, la presencial permite revisar aplomos y hacer el recorte en el momento. Si estás lejos o quieres una segunda opinión, la videollamada funciona muy bien con buenos videos y fotos."],
-  ["¿Cuánto cuesta?", "La videollamada cuesta $1,500 MXN. La clínica presencial se cotiza según el caso, y te damos el precio al confirmar por WhatsApp."],
+  ["¿Cuánto cuesta?", "La videollamada cuesta $1,500 MXN, o $1,200 MXN si eres alumno de un curso en línea de Bieneq Academy. La clínica presencial se cotiza según el caso, y te damos el precio al confirmar por WhatsApp."],
   ["¿Cuándo se confirma mi cita?", "Al terminar el formulario se abre WhatsApp con tus datos listos para enviar. Te respondemos para confirmar disponibilidad; no hay ningún cargo hasta entonces."],
   ["¿Qué pasa si necesito cambiar la fecha?", "Escríbenos por WhatsApp lo antes posible y buscamos otro horario juntos."],
   ["¿Cuánto tarda en verse el resultado?", "Los primeros cambios empiezan a notarse alrededor de los 3 meses. El resultado real toma aproximadamente de 9 meses a 2 años, según cada caballo, y requiere constancia del dueño."],

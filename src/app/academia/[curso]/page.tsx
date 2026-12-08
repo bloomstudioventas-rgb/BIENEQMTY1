@@ -5,15 +5,18 @@ import { Cta } from "@/components/blocks";
 import { Arrow } from "@/components/icons";
 import { Foto } from "@/components/Foto";
 import JsonLd from "@/components/JsonLd";
-import Buy, { canPay, waMsg } from "@/components/aula/Buy";
+import Buy, { BuyItem, CreditNote, PriceTag, canPay, waMsg } from "@/components/aula/Buy";
 import CourseBar from "@/components/aula/CourseBar";
 import PayNotice from "@/components/aula/PayNotice";
 import Slides from "@/components/aula/Slides";
 import { COURSES, SOCIAL, TESTIMONIALS, courseUrl, money, waLink } from "@/lib/data";
 import { courseMinutes, lessonsOf } from "@/lib/lessons";
 import { SITE, abs } from "@/lib/site";
+import { BUNDLE, bundleFull, bundleLive, nowPrice } from "@/lib/offers";
 
 export const dynamicParams = false;
+/* Se regenera cada hora para que el precio de lanzamiento termine solo en su fecha. */
+export const revalidate = 3600;
 export const generateStaticParams = () => COURSES.map(c => ({ curso: c.id }));
 const get = (id: string) => COURSES.find(c => c.id === id);
 
@@ -36,7 +39,9 @@ const INCLUDES: [React.ReactNode, string, string][] = [
   [ic("M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"), "Ejercicios de observación", "Para aplicar lo aprendido con tu propio caballo."],
   [ic("M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"), "Notas y avance", "Tus notas y lecciones terminadas se guardan en tu aula."],
   [ic("M7 2h10v20H7zM11 18h2"), "Desde cualquier dispositivo", "Celular, tablet o computadora, con tu enlace personal."],
-  [ic("M23 7l-7 5 7 5zM1 5h15v14H1z"), "Lecciones en video", "Se agregan a tu aula conforme se publiquen."],
+  [ic("M23 7l-7 5 7 5zM1 5h15v14H1z"), "Lecciones en video", "José explica cada lección en video. Se agregan a tu aula conforme se publiquen."],
+  [ic("M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 8v4l3 2"), "Exámenes sobre fotos reales", "Tocas en la foto la parte que se te pide y ves tu resultado al momento."],
+  [ic("M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"), "Ficha de seguimiento", "Para imprimir o guardar en PDF y llevar el registro de tu caballo."],
   [ic("M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"), "Dudas por WhatsApp", "Pregúntanos desde cualquier lección."],
 ];
 
@@ -47,9 +52,13 @@ export default async function CoursePage({ params }: { params: Promise<{ curso: 
   const pay = canPay(c);
   const L = lessonsOf(c.id), mins = courseMinutes(c.id);
   const i = COURSES.indexOf(c);
-  const price = c.price ? money(c.price) : "Por anunciar";
+  const now = nowPrice(c);
+  const price = now ? money(now) : "Por anunciar";
+  const pack = bundleLive() && BUNDLE.courses.includes(c.id);
   const FAQ: [string, string][] = [
-    ["¿Cómo son las lecciones?", "Cada lección es una presentación interactiva con diagramas, puntos clave, un ejercicio de observación y espacio para tus notas. Las lecciones en video se agregan a tu aula conforme se publiquen."],
+    ["¿Cómo son las lecciones?", "Cada lección tiene una presentación interactiva con fotos reales y diagramas, un examen rápido, puntos clave, un ejercicio de observación y espacio para tus notas. Los videos de José se agregan a tu aula conforme se publiquen, sin costo extra."],
+    ["¿Por cuánto tiempo tengo acceso?", "El acceso no vence: entras cuando quieras desde tu enlace personal y ves las lecciones las veces que necesites."],
+    ["¿Me sirve si después voy a una clínica?", "Sí. Lo que pagaste por tus cursos en línea se descuenta de tu inscripción a una clínica presencial. Solo avísanos al inscribirte."],
     ["¿Necesito experiencia previa?", `No necesariamente. Este curso es para: ${c.aud.charAt(0).toLowerCase() + c.aud.slice(1)}`],
     ["¿Cómo entro al curso después de pagar?", "Al aprobarse el pago, Mercado Pago te regresa a nuestro sitio y entras directo a tu aula. Ahí mismo te damos tu enlace personal: guárdalo para entrar desde otros dispositivos."],
     ["Pagué en OXXO, ¿cuándo puedo entrar?", "Cuando Mercado Pago acredite tu pago. Vuelve a la página de confirmación que te mostramos al pagar o escríbenos por WhatsApp con tu comprobante y te damos acceso."],
@@ -62,7 +71,7 @@ export default async function CoursePage({ params }: { params: Promise<{ curso: 
         "@context": "https://schema.org", "@type": "Course", name: c.title, description: c.desc, inLanguage: "es",
         provider: { "@type": "Organization", name: SITE.name, sameAs: SITE.url },
         hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: c.dur, instructor: { "@type": "Person", name: "José Manuel Luna" } },
-        ...(c.price ? { offers: { "@type": "Offer", price: c.price, priceCurrency: "MXN", category: "Paid", url: abs(courseUrl(c)) } } : {}),
+        ...(now ? { offers: { "@type": "Offer", price: now, priceCurrency: "MXN", category: "Paid", url: abs(courseUrl(c)) } } : {}),
       }} />
 
       <section className="phero grid-bg ac-hero">
@@ -77,16 +86,27 @@ export default async function CoursePage({ params }: { params: Promise<{ curso: 
           </div>
           <aside className="ac-buy" id="inscripcion">
             <span className="mono">Inversión</span>
-            <b className="ac-price">{price}</b>
-            {c.price && <small>Pago único · acceso a tu aula en línea</small>}
+            <PriceTag x={c} />
+            {now && <small>Pago único · acceso sin fecha de vencimiento</small>}
             <PayNotice />
             <Buy c={c} />
+            {pay && <CreditNote />}
             <ul className="ac-inc">
               <li>{c.mods.length} lecciones con presentación interactiva</li>
               <li>Ejercicios de observación y notas personales</li>
               <li>Avance guardado, desde cualquier dispositivo</li>
-              <li>Lecciones en video conforme se publiquen</li>
+              <li>Exámenes sobre fotos reales y ficha de seguimiento</li>
+              <li>Videos de José conforme se publiquen</li>
+              <li>Lo que pagas se descuenta de una clínica presencial</li>
             </ul>
+            {pack && (
+              <div className="ac-pack">
+                <span className="mono">Ahorra con el paquete</span>
+                <b>Los 2 cursos por {money(nowPrice(BUNDLE)!)}</b>
+                <small>En lugar de {money(bundleFull())} por separado. Incluye las guías de pago conforme se publiquen.</small>
+                <BuyItem k={`p:${BUNDLE.id}`} label="Quiero el paquete" wa={`Hola BieneqMty, quiero el paquete ${BUNDLE.title}.`} cls="btn btn-line wide" />
+              </div>
+            )}
             {pay && <p className="ac-secure"><span aria-hidden="true">🔒</span> Pago procesado por Mercado Pago. Nosotros nunca vemos los datos de tu tarjeta.</p>}
             <a className="ac-alt" href={waLink(`Hola BieneqMty, tengo dudas sobre el curso ${c.title}.`)} target="_blank" rel="noopener noreferrer">¿Dudas? Pregúntanos por WhatsApp</a>
             <Link className="ac-alt" href="/aula">¿Ya lo compraste? Entra a tu aula →</Link>

@@ -3,6 +3,10 @@
  * Mientras no hay video, cada lección se presenta como una presentación interactiva (diapositivas).
  * Para publicar el video de una lección, agrega su enlace en `video` (YouTube, Vimeo o Bunny):
  * el video aparece arriba y la presentación queda debajo como material de apoyo.
+ * Video sincronizado: agrega también `chapters`, el segundo del video en que empieza cada diapositiva
+ * (uno por diapositiva, en orden). La diapositiva cambia sola mientras José habla.
+ * Un solo video largo para todo el curso: pon el mismo enlace en cada lección y en `chapters`
+ * los segundos de ese video largo; cada lección empieza en su primer capítulo. No hace falta cortarlo.
  * Todo el contenido debe revisarlo José antes de venderse.
  */
 import type { FotoKey } from "./photos";
@@ -29,7 +33,7 @@ export type Slide =
   | { k: "mech"; title: string; body: string }
   | { k: "next"; title: string; body: string; href: string; cta: string };
 
-export type Lesson = { min: number; video?: string; slides: Slide[]; keys: string[]; exercise: { t: string; steps: string[] } };
+export type Lesson = { min: number; video?: string; chapters?: number[]; slides: Slide[]; keys: string[]; exercise: { t: string; steps: string[] } };
 
 const ANATOMIA: Lesson[] = [
   {
