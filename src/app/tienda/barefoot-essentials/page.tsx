@@ -11,9 +11,9 @@ import { MAYOREO_MIN, BE, BE_PRICE, PRODUCTS, bePerDay, money, waLink } from "@/
 import { SITE, abs } from "@/lib/site";
 
 const P = PRODUCTS.find(p => p.id === "barefoot-essentials")!;
-const lo = bePerDay(BE.doseMin).toFixed(2), hi = bePerDay(BE.doseMax).toFixed(0);
+const lo = bePerDay(BE.doseMin).toFixed(2), hi = bePerDay(BE.doseMax).toFixed(2), cap = Math.ceil(bePerDay(BE.doseMax));
 const TITLE = "Barefoot Essentials · Mineral para el sistema barefoot";
-const DESC = `Suplemento mineral Bieneq para el casco del caballo: biotina, zinc, calcio, fósforo y aminoácidos esenciales. Costal de 10 kg a ${money(BE_PRICE)}, desde $${lo} al día.`;
+const DESC = `Suplemento mineral Bieneq para el casco del caballo: biotina, zinc, calcio, fósforo y aminoácidos esenciales. Costal de 10 kg a ${money(BE_PRICE)}, desde $${lo} al día por caballo adulto.`;
 
 export const metadata: Metadata = {
   title: TITLE, description: DESC, alternates: { canonical: P.page },
@@ -32,8 +32,8 @@ const WHO: [string, string, string][] = [
   ["Tiendas y distribuidores", "Vende Barefoot Essentials en tu zona. Cuéntanos de tu negocio.", "Hola BieneqMty, me interesa distribuir Barefoot Essentials en mi zona."],
 ];
 const FAQ: [string, string][] = [
-  ["¿Cuánto le doy a mi caballo?", "De 200 a 300 g diarios por cada 500 kg de peso, mezclado con su ración. Ajusta según su actividad y necesidades, y ofrécele siempre agua limpia y fresca."],
-  ["¿Cuánto me dura un costal?", "Para un caballo de 500 kg, un costal de 10 kg rinde de 33 a 50 días según la dosis. Usa la calculadora para ver tu caso exacto."],
+  ["¿Cuánto le doy a mi caballo?", "Potros: de 300 a 350 g diarios. Caballos adultos: de 450 a 500 g diarios. La cantidad exacta depende del peso de cada caballo. Mézclalo con su ración y ofrécele siempre agua limpia y fresca."],
+  ["¿Cuánto me dura un costal?", "Un costal de 10 kg le dura de 20 a 22 días a un caballo adulto y de 28 a 33 días a un potro, según su peso. Usa la calculadora para ver tu caso exacto."],
   ["¿Sustituye su alimento?", "No. Es un complemento mineral: acompaña una dieta basada en forraje de buena calidad, no la reemplaza."],
   ["¿Hacen envíos?", "Sí, a todo México. Te confirmamos el costo y el tiempo de entrega por WhatsApp al hacer tu pedido."],
   ["¿Lo venden en Mercado Libre?", `Sí, ahí cuesta ${money(P.mlPrice ?? 0)} con la Compra Protegida de Mercado Libre. Directo con nosotros por WhatsApp lo pagas a ${money(BE_PRICE)}: te ahorras ${money((P.mlPrice ?? 0) - BE_PRICE)} por costal.`],
@@ -56,10 +56,10 @@ export default function BarefootEssentials() {
             <div className="crumb"><Link href="/">Inicio</Link><span>/</span><Link href="/tienda">Tienda</Link><span>/</span><span>Barefoot Essentials</span></div>
             <span className="be-kick mono"><b>Nuevo</b> Nutrición Bieneq</span>
             <h1 className="disp">Barefoot <span className="lime">Essentials.</span></h1>
-            <p className="lead">El mineral esencial para el sistema barefoot. Lo que el casco necesita para crecer fuerte, en un costal de 10 kg que rinde hasta 50 días.</p>
+            <p className="lead">El mineral esencial para el sistema barefoot. Lo que el casco necesita para crecer fuerte, en un costal de 10 kg.</p>
             <div className="be-price">
               <div><b>{money(BE_PRICE)}</b><span>Costal de 10 kg · precio directo Bieneq</span>{P.mlPrice && <span className="be-save"><s>{money(P.mlPrice)}</s> en Mercado Libre · <b>ahorras {money(P.mlPrice - BE_PRICE)}</b></span>}</div>
-              <div className="pd-day"><span>Desde</span><b>${lo}</b><span>al día por caballo</span></div>
+              <div className="pd-day"><span>Desde</span><b>${lo}</b><span>al día por caballo adulto</span></div>
             </div>
             <div className="ctas">
               <AddBtn />
@@ -87,17 +87,17 @@ export default function BarefootEssentials() {
           <div className="be-cost rv">
             <div>
               <span className="num">02 · Lo que cuesta de verdad</span>
-              <h2 className="disp">Menos de <span className="lime">${hi} al día.</span></h2>
-              <p>Un costal de {money(BE_PRICE)} se reparte en semanas de uso. Para un caballo de 500 kg, cada día cuesta entre <b>${lo}</b> y <b>${hi}</b>, según la dosis.</p>
+              <h2 className="disp">Menos de <span className="lime">${cap} al día.</span></h2>
+              <p>Un costal de {money(BE_PRICE)} se reparte en unas tres semanas de uso. Para un caballo adulto, cada día cuesta entre <b>${lo}</b> y <b>${hi}</b>, según su peso. Para un potro, entre <b>${bePerDay(BE.foal[0]).toFixed(2)}</b> y <b>${bePerDay(BE.foal[1]).toFixed(2)}</b>.</p>
             </div>
             <div className="be-eq">
               <div><b>{money(BE_PRICE)}</b><span>1 costal de 10 kg</span></div>
               <i>÷</i>
-              <div><b>33–50</b><span>días de uso*</span></div>
+              <div><b>20–22</b><span>días de uso*</span></div>
               <i>=</i>
               <div className="hl"><b>${lo}</b><span>al día, desde</span></div>
             </div>
-            <p className="fine">* Para un caballo de 500 kg, con 200 a 300 g diarios.</p>
+            <p className="fine">* Para un caballo adulto, con 450 a 500 g diarios según su peso. Para un potro (300 a 350 g diarios) el costal rinde de 28 a 33 días.</p>
           </div>
         </div>
       </section>

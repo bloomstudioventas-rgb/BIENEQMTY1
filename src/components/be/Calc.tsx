@@ -10,16 +10,17 @@ const MAYOREO = MAYOREO_MIN;
 
 /** Calculadora: cuánto Barefoot Essentials necesitas al mes según tus caballos. */
 export default function Calc() {
-  const [n, setN] = useState(1);
-  const [w, setW] = useState(450);
-  const [dose, setDose] = useState(BE.doseMin);
-  const gDay = (dose * w) / BE.refWeight * n;               // gramos al día para todos
+  const [n, setN] = useState(1);   // adultos
+  const [f, setF] = useState(0);   // potros
+  const [heavy, setHeavy] = useState<0 | 1>(0); // 0 = dosis menor (más ligeros), 1 = dosis mayor (más pesados)
+  const da = BE.adult[heavy], df = BE.foal[heavy];
+  const gDay = n * da + f * df;                               // gramos al día para todos
   const kgMonth = (gDay * 30) / 1000;
   const bags = Math.max(1, Math.ceil(kgMonth / BE.kg));      // pedido sugerido para un mes (mínimo 1 costal)
   const monthCost = (BE_PRICE / BE.kg) * kgMonth;             // gasto real del mes según consumo
-  const days = Math.floor((BE.kg * 1000) / gDay);           // días que dura un costal
-  const perHorseDay = (BE_PRICE / (BE.kg * 1000)) * (dose * w) / BE.refWeight;
-  const orderDays = Math.floor((bags * BE.kg * 1000) / gDay); // días que dura el pedido sugerido
+  const days = gDay ? Math.floor((BE.kg * 1000) / gDay) : 0; // días que dura un costal
+  const perDay = (g: number) => (BE_PRICE / (BE.kg * 1000)) * g;
+  const orderDays = gDay ? Math.floor((bags * BE.kg * 1000) / gDay) : 0; // días que dura el pedido sugerido
   const big = bags >= MAYOREO;
   // Registra una sola vez que el visitante usó la calculadora (al primer cambio).
   const used = useRef(false), init = useRef(true);
@@ -27,42 +28,49 @@ export default function Calc() {
     if (init.current) { init.current = false; return; }
     if (used.current) return;
     used.current = true;
-    track("calculadora", { caballos: n, peso: w, dosis: dose });
-  }, [n, w, dose]);
-  const msg = `Hola BieneqMty, quiero Barefoot Essentials.\n• Caballos: ${n} (≈${w} kg)\n• Consumo estimado: ${kgMonth.toFixed(1)} kg al mes\n• Pedido: ${bags} costal${bags > 1 ? "es" : ""} de 10 kg (${money(bags * BE_PRICE)})` + (big ? "\n¿Qué precio de mayoreo manejan?" : "");
+    track("calculadora", { adultos: n, potros: f, pesados: heavy });
+  }, [n, f, heavy]);
+  const who = [n ? `${n} adulto${n > 1 ? "s" : ""}` : "", f ? `${f} potro${f > 1 ? "s" : ""}` : ""].filter(Boolean).join(" y ");
+  const msg = `Hola BieneqMty, quiero Barefoot Essentials.\n• Caballos: ${who}\n• Consumo estimado: ${kgMonth.toFixed(1)} kg al mes\n• Pedido: ${bags} costal${bags > 1 ? "es" : ""} de 10 kg (${money(bags * BE_PRICE)})` + (big ? "\n¿Qué precio de mayoreo manejan?" : "");
   const num = (v: string, min: number, max: number) => Math.min(max, Math.max(min, Number(v) || min));
   return (
     <div className="bcalc rv">
       <div className="bc-in">
         <label>
-          <span>Número de caballos</span>
+          <span>Caballos adultos</span>
           <div className="pl-n">
-            <button type="button" aria-label="Un caballo menos" disabled={n === 1} onClick={() => setN(v => Math.max(1, v - 1))}>−</button>
-            <input type="number" inputMode="numeric" min={1} max={500} value={n} aria-label="Número de caballos" onChange={e => setN(num(e.target.value, 1, 500))} />
-            <button type="button" aria-label="Un caballo más" onClick={() => setN(v => Math.min(500, v + 1))}>+</button>
+            <button type="button" aria-label="Un adulto menos" disabled={n === 0} onClick={() => setN(v => Math.max(0, v - 1))}>−</button>
+            <input type="number" inputMode="numeric" min={0} max={500} value={n} aria-label="Caballos adultos" onChange={e => setN(num(e.target.value, 0, 500))} />
+            <button type="button" aria-label="Un adulto más" onClick={() => setN(v => Math.min(500, v + 1))}>+</button>
           </div>
         </label>
         <label>
-          <span>Peso promedio <b>{w} kg</b></span>
-          <input type="range" min={250} max={700} step={25} value={w} onChange={e => setW(+e.target.value)} />
-          <small><span>Pony</span><span>Cuarto de milla</span><span>Pesado</span></small>
+          <span>Potros</span>
+          <div className="pl-n">
+            <button type="button" aria-label="Un potro menos" disabled={f === 0} onClick={() => setF(v => Math.max(0, v - 1))}>−</button>
+            <input type="number" inputMode="numeric" min={0} max={500} value={f} aria-label="Potros" onChange={e => setF(num(e.target.value, 0, 500))} />
+            <button type="button" aria-label="Un potro más" onClick={() => setF(v => Math.min(500, v + 1))}>+</button>
+          </div>
         </label>
         <fieldset>
-          <legend>Dosis por cada 500 kg</legend>
-          <div className="seg2">
-            <button type="button" aria-pressed={dose === BE.doseMin} onClick={() => setDose(BE.doseMin)}><b>200 g</b><small>Mantenimiento</small></button>
-            <button type="button" aria-pressed={dose === 250} onClick={() => setDose(250)}><b>250 g</b><small>Trabajo regular</small></button>
-            <button type="button" aria-pressed={dose === BE.doseMax} onClick={() => setDose(BE.doseMax)}><b>300 g</b><small>Alta exigencia</small></button>
+          <legend>Peso de tus caballos</legend>
+          <div className="seg2 two">
+            <button type="button" aria-pressed={heavy === 0} onClick={() => setHeavy(0)}><b>Más ligeros</b><small>Adulto {BE.adult[0]} g · potro {BE.foal[0]} g</small></button>
+            <button type="button" aria-pressed={heavy === 1} onClick={() => setHeavy(1)}><b>Más pesados</b><small>Adulto {BE.adult[1]} g · potro {BE.foal[1]} g</small></button>
           </div>
+          <small className="bc-note">Dosis diaria por caballo. Si tienes dudas, te ayudamos a ajustarla por WhatsApp.</small>
         </fieldset>
       </div>
       <aside className="bc-out" aria-live="polite">
         <span className="mono lime">Tu consumo estimado</span>
-        {kgMonth < BE.kg
+        {!gDay
+          ? <div className="big"><b>0</b><span>agrega al menos<br />un caballo</span></div>
+          : kgMonth < BE.kg
           ? <div className="big"><b>{days}</b><span>días te dura<br />un costal de 10 kg</span></div>
           : <div className="big"><b>{bags}</b><span>costales de 10 kg<br />al mes</span></div>}
         <div><span>Consumo</span><span>{kgMonth.toFixed(1)} kg / mes</span></div>
-        <div><span>Costo por caballo</span><span>${perHorseDay.toFixed(2)} al día</span></div>
+        {n > 0 && <div><span>Costo por adulto</span><span>${perDay(da).toFixed(2)} al día</span></div>}
+        {f > 0 && <div><span>Costo por potro</span><span>${perDay(df).toFixed(2)} al día</span></div>}
         <div><span>Gasto al mes</span><span>{money(Math.round(monthCost))}</span></div>
         <div className="tot"><span>Pedido sugerido</span><b>{bags} × 10 kg</b></div>
         {big && <p className="may">Con {bags} costales al mes, <b>pregunta por nuestro precio de mayoreo</b>.</p>}

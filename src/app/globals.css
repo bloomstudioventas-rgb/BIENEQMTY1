@@ -1085,3 +1085,4 @@ s.was{font:500 .5em var(--mono);opacity:.55;margin-left:6px;text-decoration-thic
 .gift p{margin:0;opacity:.75;max-width:60ch}
 @media (max-width:760px){.gift{grid-template-columns:1fr}.gift .btn{justify-content:center}}
 .prod .pic .off-b{top:auto;bottom:14px;right:16px;font-size:15px;padding:7px 13px}
+.seg2.two{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-note{display:block;margin-top:8px;font-size:13px;opacity:.6}
