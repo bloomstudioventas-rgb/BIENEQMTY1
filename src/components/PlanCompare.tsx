@@ -20,7 +20,7 @@ const ROWS: [string, string[]][] = [
 export default function PlanCompare() {
   const [open, setOpen] = useState(false);
   return (
-    <div className={"pcmp rv" + (open ? " open" : "")}>
+    <div className="rv"><div className={"pcmp" + (open ? " open" : "")}>
       <button type="button" className="pcmp-t" aria-expanded={open} aria-controls="cmp-tabla" onClick={() => setOpen(o => !o)}>Comparar todos los planes</button>
       <div className="pcmp-sc" id="cmp-tabla" hidden={!open}>
         <table>
@@ -35,6 +35,6 @@ export default function PlanCompare() {
           </tbody>
         </table>
       </div>
-    </div>
+    </div></div>
   );
 }
