@@ -3,6 +3,22 @@ export type Photo = { src: string; w: number; h: number };
 const P = (src: string, w: number, h: number): Photo => ({ src: `/fotos/${src}.jpg`, w, h });
 
 export const FOTOS = {
+  "leccion/jose-sonrie": P("leccion/jose-sonrie", 900, 1600),
+  "leccion/casco-limpio": P("leccion/casco-limpio", 900, 1600),
+  "leccion/suela-limpia": P("leccion/suela-limpia", 900, 1600),
+  "leccion/suela-cerca": P("leccion/suela-cerca", 720, 720),
+  "leccion/suela-sucia": P("leccion/suela-sucia", 900, 1600),
+  "leccion/jose-caballo": P("leccion/jose-caballo", 1600, 900),
+  "leccion/clinica-grupo": P("leccion/clinica-grupo", 1600, 900),
+  "leccion/clinica-observan": P("leccion/clinica-observan", 1600, 900),
+  "leccion/escofina": P("leccion/escofina", 900, 1600),
+  "leccion/navaja": P("leccion/navaja", 900, 1600),
+  "leccion/tenaza": P("leccion/tenaza", 900, 1600),
+  "leccion/jose-trabaja": P("leccion/jose-trabaja", 900, 1600),
+  "leccion/gancho": P("leccion/gancho", 900, 1600),
+  "leccion/casco-apoyo": P("leccion/casco-apoyo", 900, 1600),
+  "leccion/jose-rodilla": P("leccion/jose-rodilla", 900, 1600),
+  "leccion/navaja-suela": P("leccion/navaja-suela", 900, 1600),
   "campo/casco-1": P("campo/casco-1", 1012, 1800),
   "campo/casco-2": P("campo/casco-2", 1012, 1800),
   "campo/casco-3": P("campo/casco-3", 1012, 1800),

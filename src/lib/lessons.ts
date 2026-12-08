@@ -11,9 +11,14 @@ export type Part = "wall" | "wl" | "sole" | "frog" | "bars" | "heels" | "grooves
 export type InPart = "p2" | "p3" | "nav" | "lam" | "cush" | "cor" | "wall" | "sole" | "frog" | "tendon";
 export type Slide =
   | { k: "cover"; kicker: string; title: string; sub: string }
-  | { k: "key"; text: string; sub?: string }
-  | { k: "points"; title: string; items: [string, string][] }
-  | { k: "check"; title: string; items: string[]; note?: string }
+  | { k: "hero"; kicker: string; title: string; sub: string; img: FotoKey; alt: string; meta: string[]; pos?: string }
+  | { k: "coach"; title: string; body: string; facts: [string, string][]; img: FotoKey; alt: string; pos?: string }
+  | { k: "agenda"; title: string; items: string[]; img: FotoKey; alt: string; pos?: string }
+  | { k: "hotspot"; title: string; body: string; img: FotoKey; alt: string; pins: [number, number, string, string][]; pos?: string }
+  | { k: "gallery"; title: string; items: [FotoKey, string, string][] }
+  | { k: "key"; text: string; sub?: string; img?: FotoKey; alt?: string; pos?: string }
+  | { k: "points"; title: string; items: [string, string][]; img?: FotoKey; alt?: string; pos?: string }
+  | { k: "check"; title: string; items: string[]; note?: string; img?: FotoKey; alt?: string; pos?: string }
   | { k: "steps"; title: string; items: [string, string][] }
   | { k: "compare"; title: string; a: [string, string[]]; b: [string, string[]] }
   | { k: "photo"; title: string; body: string; img: FotoKey; alt: string }
@@ -26,15 +31,19 @@ export type Lesson = { min: number; video?: string; slides: Slide[]; keys: strin
 
 const ANATOMIA: Lesson[] = [
   {
-    min: 8,
+    min: 10,
     slides: [
-      { k: "cover", kicker: "Lección 1", title: "Bienvenida y observación segura", sub: "Antes de mirar un casco, aprende a hacerlo con seguridad y con orden." },
+      { k: "hero", kicker: "Anatomía del casco · Lección 1", title: "Bienvenida y observación segura", sub: "Antes de mirar un casco, aprende a hacerlo con seguridad y con orden.", img: "leccion/casco-limpio", alt: "José Manuel Luna sosteniendo un casco recién recortado", meta: ["10 min", "11 diapositivas", "1 ejercicio"], pos: "50% 60%" },
+      { k: "coach", title: "Tu instructor", body: "José Manuel Luna, fundador de BieneqMty. Trabaja en podología equina y en el sistema barefoot en Monterrey, y enseña en clínicas presenciales. En este curso te comparte su forma de observar un casco.", facts: [["Podología equina", "Recorte y rehabilitación del casco"], ["Sistema barefoot", "Caballos sin herradura"], ["Clínicas", "Clases teóricas y prácticas"]], img: "leccion/jose-sonrie", alt: "José Manuel Luna sonriendo mientras sostiene la pata de un caballo", pos: "40% 30%" },
+      { k: "agenda", title: "En esta lección", items: ["Lo que vas a lograr", "Seguridad primero", "Tu equipo básico", "Las partes que vas a ver", "Las 4 fotos de cada revisión", "Tu primera observación"], img: "leccion/clinica-observan", alt: "Alumnos observando un caballo durante una clínica", pos: "50% 50%" },
       { k: "points", title: "Lo que vas a lograr en este curso", items: [["Reconocer", "Las estructuras externas del casco y para qué sirve cada una."], ["Relacionar", "Lo que ves por fuera con lo que pasa por dentro y al caminar."], ["Registrar", "Tus observaciones con fotos y notas ordenadas."], ["Consultar", "Cuándo llamar a un veterinario o a un profesional del casco."]] },
-      { k: "check", title: "Primero, la seguridad", items: ["Trabaja con el caballo sujeto por alguien que lo conozca.", "Elige una superficie plana, firme y limpia, con buena luz.", "Nunca te coloques directamente detrás del caballo.", "Levanta una pata solo si sabes hacerlo y el caballo está acostumbrado.", "Usa botas cerradas y guantes."] },
-      { k: "points", title: "Lo que necesitas", items: [["Limpiacascos", "Para retirar tierra y piedras de la suela y los surcos."], ["Cepillo duro", "Para dejar la superficie limpia antes de las fotos."], ["Celular", "Para fotos y videos con buena luz."], ["Notas", "Una libreta o una nota en el celular, siempre con fecha."]] },
+      { k: "check", title: "Primero, la seguridad", items: ["Trabaja con el caballo sujeto por alguien que lo conozca.", "Elige una superficie plana, firme y limpia, con buena luz.", "Nunca te coloques directamente detrás del caballo.", "Levanta una pata solo si sabes hacerlo y el caballo está acostumbrado.", "Usa botas cerradas y guantes."], img: "leccion/jose-trabaja", alt: "José Manuel Luna con mandil y guantes trabajando un casco", pos: "50% 40%" },
+      { k: "points", title: "Lo que necesitas", items: [["Limpiacascos", "Para retirar tierra y piedras de la suela y los surcos."], ["Cepillo duro", "Para dejar la superficie limpia antes de las fotos."], ["Celular", "Para fotos y videos con buena luz."], ["Notas", "Una libreta o una nota en el celular, siempre con fecha."]], img: "leccion/gancho", alt: "Mano con guante sosteniendo un limpiacascos", pos: "50% 35%" },
+      { k: "hotspot", title: "Así se ve un casco por abajo", body: "Toca cada punto. En la lección 2 verás cada parte a detalle; por ahora solo ubícalas.", img: "leccion/suela-cerca", alt: "Vista solar de un casco limpio sostenido con la mano", pins: [[50, 25, "Talones y bulbos", "La parte trasera del casco, la que recibe el contacto atrás."], [52.5, 43, "Ranilla", "La estructura en forma de V en el centro."], [32, 35, "Surcos", "Los canales a los lados y al centro de la ranilla. Ahí se junta la tierra."], [29, 59, "Suela", "La superficie que protege el interior del casco."], [52.5, 77, "Pared", "El borde exterior y duro que rodea todo el casco."]], pos: "50% 58%" },
       { k: "steps", title: "Las 4 fotos de cada revisión", items: [["Lateral", "Cámara a ras del suelo, de lado, con el casco completo."], ["Frontal", "De frente, a la altura del casco."], ["Solar", "Pata levantada, casco limpio, cámara de frente a la suela."], ["Talones", "Desde atrás, para ver talones y bulbos."]] },
-      { k: "key", text: "Observar no es diagnosticar.", sub: "Aquí aprendes a describir lo que ves. El diagnóstico y el tratamiento son trabajo de un veterinario." },
-      { k: "photo", title: "Tu primera observación", body: "Limpia el casco, toma las 4 fotos y anota la fecha, la pata y lo que te llame la atención. Esa será tu línea base para comparar en las siguientes semanas.", img: "campo/casco-1", alt: "Casco limpio listo para observarse" },
+      { k: "gallery", title: "Lo que vas a observar", items: [["leccion/casco-apoyo", "De pie", "Cómo apoya el casco en el suelo."], ["leccion/suela-sucia", "Antes de limpiar", "La tierra esconde lo importante."], ["leccion/navaja-suela", "Limpio", "Con el casco limpio ya puedes observar."]] },
+      { k: "key", text: "Observar no es diagnosticar.", sub: "Aquí aprendes a describir lo que ves. El diagnóstico y el tratamiento son trabajo de un veterinario.", img: "leccion/jose-rodilla", alt: "José Manuel Luna revisando un casco con calma", pos: "50% 45%" },
+      { k: "photo", title: "Tu primera observación", body: "Limpia el casco, toma las 4 fotos y anota la fecha, la pata y lo que te llame la atención. Esa será tu línea base para comparar en las siguientes semanas.", img: "leccion/navaja", alt: "Casco levantado y limpio listo para observarse" },
     ],
     keys: ["La seguridad va primero: caballo sujeto, buena superficie y nunca detrás.", "Toma siempre las mismas 4 fotos para poder comparar.", "Describe lo que ves; el diagnóstico es del veterinario."],
     exercise: { t: "Tu línea base", steps: ["Elige un caballo y una pata.", "Limpia el casco con el limpiacascos y el cepillo.", "Toma las fotos lateral, frontal, solar y de talones.", "Anota fecha, caballo, pata, tipo de suelo donde vive y lo que te llame la atención."] },
@@ -87,15 +96,18 @@ const ANATOMIA: Lesson[] = [
 
 const BAREFOOT: Lesson[] = [
   {
-    min: 10,
+    min: 12,
     slides: [
-      { k: "cover", kicker: "Lección 1", title: "Fundamentos y necesidades básicas", sub: "Qué es el sistema barefoot y qué necesita un caballo para tener cascos sanos." },
-      { k: "key", text: "Barefoot es cuidar el casco para que funcione sin herradura.", sub: "Recorte funcional, movimiento, entorno y alimentación, trabajando juntos." },
+      { k: "hero", kicker: "Barefoot · Lección 1", title: "Fundamentos y necesidades básicas", sub: "Qué es el sistema barefoot y qué necesita un caballo para tener cascos sanos.", img: "leccion/jose-trabaja", alt: "José Manuel Luna trabajando el casco de un caballo palomino", meta: ["12 min", "10 diapositivas", "1 ejercicio"], pos: "50% 40%" },
+      { k: "key", text: "Barefoot es cuidar el casco para que funcione sin herradura.", sub: "Recorte funcional, movimiento, entorno y alimentación, trabajando juntos.", img: "leccion/escofina", alt: "Escofina sobre un casco recién recortado", pos: "50% 55%" },
+      { k: "coach", title: "Tu instructor", body: "José Manuel Luna, fundador de BieneqMty. Trabaja en podología equina y en el sistema barefoot en Monterrey, y enseña en clínicas presenciales. Este curso es su método explicado paso a paso.", facts: [["Podología equina", "Recorte y rehabilitación del casco"], ["Sistema barefoot", "Caballos sin herradura"], ["Clínicas", "Clases teóricas y prácticas"]], img: "leccion/jose-sonrie", alt: "José Manuel Luna sonriendo mientras sostiene la pata de un caballo", pos: "40% 30%" },
       { k: "points", title: "Los 4 pilares", items: [["Recorte funcional", "Periódico y conservador, hecho por un profesional."], ["Movimiento", "Diario, idealmente en terrenos variados."], ["Entorno", "Superficies, humedad y limpieza del lugar donde vive."], ["Alimentación", "Forraje como base, baja en azúcares y almidones, con agua y minerales."]] },
-      { k: "points", title: "Lo que todo caballo necesita", items: [["Forraje", "Heno o pastura disponible la mayor parte del día."], ["Agua", "Limpia y siempre disponible."], ["Movimiento", "Caminar muchas horas al día, no solo en el trabajo."], ["Compañía", "Contacto con otros caballos."]] },
+      { k: "points", title: "Lo que todo caballo necesita", items: [["Forraje", "Heno o pastura disponible la mayor parte del día."], ["Agua", "Limpia y siempre disponible."], ["Movimiento", "Caminar muchas horas al día, no solo en el trabajo."], ["Compañía", "Contacto con otros caballos."]], img: "leccion/jose-caballo", alt: "José Manuel Luna junto a un caballo palomino", pos: "60% 50%" },
+      { k: "gallery", title: "Así se ve el trabajo", items: [["leccion/tenaza", "Evaluar", "Antes de recortar se observa el casco completo."], ["leccion/escofina", "Recortar", "Recorte conservador con escofina."], ["leccion/casco-limpio", "Revisar", "Se revisa el resultado y se registra."]] },
       { k: "steps", title: "Los tiempos reales", items: [["Día 0", "Evaluación de casco, aplomos, entorno y alimentación antes de tocar nada."], ["~3 meses", "Los primeros cambios empiezan a notarse poco a poco."], ["9 meses a 2 años", "El casco termina de remodelarse. Depende de cada caballo."]] },
       { k: "compare", title: "Lo que pone cada quien", a: ["Lo que pones tú", ["Paciencia y constancia.", "Movimiento diario.", "Alimentación adecuada.", "Recortes periódicos y seguir el plan."]], b: ["Lo que pone el profesional", ["Evaluación completa y plan claro.", "Recorte funcional y conservador.", "Registro fotográfico de cada visita.", "Seguimiento y respuesta a tus dudas."]] },
-      { k: "key", text: "Funciona para todos los caballos. No para todos los dueños.", sub: "La diferencia la hacen la paciencia y la constancia." },
+      { k: "photo", title: "Aprender en grupo", body: "En las clínicas presenciales se practica con caballos reales. En línea, este curso te da la base para llegar con los conceptos claros.", img: "leccion/clinica-grupo", alt: "Grupo de alumnos en una clínica con un caballo" },
+      { k: "key", text: "Funciona para todos los caballos. No para todos los dueños.", sub: "La diferencia la hacen la paciencia y la constancia.", img: "leccion/jose-rodilla", alt: "José Manuel Luna trabajando con calma un casco", pos: "50% 45%" },
     ],
     keys: ["Barefoot se apoya en 4 pilares: recorte, movimiento, entorno y alimentación.", "Los primeros cambios se notan alrededor de los 3 meses; el resultado real, de 9 meses a 2 años.", "La constancia del dueño es parte del resultado."],
     exercise: { t: "Tu punto de partida", steps: ["Anota cada cuánto se recorta o se hierra hoy tu caballo.", "Calcula cuántas horas al día camina.", "Describe el suelo donde vive y si hay lodo.", "Escribe qué come, cuánto y cuántas veces al día."] },
