@@ -3,6 +3,10 @@ export type Photo = { src: string; w: number; h: number };
 const P = (src: string, w: number, h: number): Photo => ({ src: `/fotos/${src}.jpg`, w, h });
 
 export const FOTOS = {
+  "leccion/jose-espalda": P("leccion/jose-espalda", 900, 1600),
+  "leccion/jose-escofina": P("leccion/jose-escofina", 900, 1600),
+  "leccion/tenaza-casco": P("leccion/tenaza-casco", 900, 1600),
+  "leccion/limpiando": P("leccion/limpiando", 900, 1600),
   "leccion/jose-sonrie": P("leccion/jose-sonrie", 900, 1600),
   "leccion/casco-limpio": P("leccion/casco-limpio", 900, 1600),
   "leccion/suela-limpia": P("leccion/suela-limpia", 900, 1600),
