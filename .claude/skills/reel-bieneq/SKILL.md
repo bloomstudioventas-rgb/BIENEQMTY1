@@ -16,8 +16,8 @@ Objetivo de cada video: que la gente **se detenga, lo vea completo, lo guarde, l
 | Sí | No (y qué hacer en su lugar) |
 |---|---|
 | Animar texto, formas, SVG, imágenes y fotos con HTML/CSS/JS y renderizar cuadro por cuadro con Playwright (`motor/`). | **Generar imágenes con IA.** Dale al usuario un prompt listo para ChatGPT (fondo transparente, sin texto, alta resolución) y anima la imagen que te mande. |
-| Codificar MP4 H.264 con FFmpeg, recortar, unir clips y mezclar audio que te den. | **Voz en off.** No hay síntesis de voz: el video va sin narración, con texto en pantalla que se entiende sin sonido. Si el usuario graba su voz, la sincronizas. |
-| Quitar fondos simples, recortar y redimensionar fotos (Python/PIL). | **Música.** No la generes ni la descargues. Entrega sin audio y recomienda poner en Instagram un audio en tendencia (ayuda al alcance). Si el usuario te da un archivo con derechos, lo mezclas en AAC. |
+| Codificar MP4 H.264 con FFmpeg, recortar, unir clips y mezclar audio. **Crear efectos de sonido y música originales** con `motor/sonido.py`. | **Voz en off.** El usuario prefiere agregar la voz él mismo en CapCut: entrega el video **con efectos y música, sin voz**. (Piper se puede instalar, pero aquí solo hay voces de España de calidad básica; Hugging Face está bloqueado.) |
+| Quitar fondos simples, recortar y redimensionar fotos (Python/PIL). | **Descargar música.** Nunca bajes canciones de internet. Usa la música original de `sonido.py` (el usuario la aprobó) o un archivo con derechos que te den. |
 | Revisar cuadros sueltos y hojas de contacto del video. | **"Escuchar" el video.** Si no hay audio, no digas que revisaste el audio. |
 
 No uses servicios de pago ni herramientas que no estén instaladas (por ejemplo HyperFrames) sin autorización.
@@ -154,7 +154,20 @@ Trabaja en el scratchpad, nunca dentro de `public/`.
    - `--fps 60` si el usuario lo pide;
    - `--audio musica.mp3` para mezclar audio en AAC;
    - `--portada 2.1` para elegir de qué segundo sale la portada.
-5. **Si hay audio:** la voz siempre se entiende y la música va unos 14 dB debajo de la voz. Sincroniza los cambios de escena con los golpes de la música.
+5. **Sonido (siempre, por defecto: efectos + música, sin voz):**
+   - Crea un venv con numpy y scipy, e importa `motor/sonido.py`.
+   - Coloca un efecto en **cada evento visual**:
+     - whoosh: movimientos de cámara y titulares;
+     - pop + tick: tarjetas y puntos;
+     - shimmer: destellos;
+     - thump: latidos e impactos graves;
+     - clang + nail: objetos metálicos;
+     - click: partículas que caen (exporta sus tiempos de impacto desde el HTML a `events.json` con Playwright);
+     - chime: CTA.
+   - Mezcla: `fx*0.6 + musica()*0.32`, luego `guardar()`.
+   - Normaliza: `ffmpeg -i audio.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 audio_n.wav`.
+   - Une sin volver a renderizar: `ffmpeg -i video.mp4 -i audio_n.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest final.mp4`.
+   - No puedes escucharlo: revisa con números (picos de 0.95 o menos, −14 LUFS con `ebur128`) y dilo.
 
 ---
 
