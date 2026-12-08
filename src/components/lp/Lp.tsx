@@ -4,6 +4,7 @@ import { Foto } from "@/components/Foto";
 import { STATS, money } from "@/lib/data";
 import { EBOOKS, EBOOK_CREDIT, PACK, ebookReady, packFull } from "@/lib/offers";
 import type { Upsell } from "@/components/FreeGet";
+import LpFx from "@/components/lp/LpFx";
 
 /**
  * Piezas comunes de las landings para historias (/h/…): una sola oferta, sin menú ni distracciones,
@@ -29,7 +30,7 @@ export function LpProof() {
   const pick = [STATS[0], STATS[1], STATS[2]];
   return (
     <ul className="lp-proof">
-      {pick.map(([n, suf, t]) => <li key={t}><b>{n}{suf}</b><span>{t}</span></li>)}
+      {pick.map(([n, suf, t]) => <li key={t}><b data-n={n} data-s={suf}>{n}{suf}</b><span>{t}</span></li>)}
     </ul>
   );
 }
@@ -48,11 +49,21 @@ export function LpBar({ children, note }: { children: React.ReactNode; note?: st
   return <div className="lp-bar">{note && <span>{note}</span>}{children}</div>;
 }
 
+/** Cinta de temas que corre bajo el inicio (solo temas reales del producto). */
+export function LpTicker({ items }: { items: string[] }) {
+  const row = <span>{items.map(t => <span key={t}>{t}<i aria-hidden="true">✦</i></span>)}</span>;
+  return <div className="lp-tick" aria-label={items.join(", ")}><div aria-hidden="true">{row}{row}</div></div>;
+}
+
 export function LpFoot() {
   return (
+    <>
+    <div className="lp-prog" aria-hidden="true" />
+    <LpFx />
     <footer className="lp-foot">
       <span>© {new Date().getFullYear()} BieneqMty · Monterrey, N.L.</span>
       <span><Link href="/">bieneqmty.com</Link> · <Link href="/privacidad">Aviso de privacidad</Link></span>
     </footer>
+    </>
   );
 }

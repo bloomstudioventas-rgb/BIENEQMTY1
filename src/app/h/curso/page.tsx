@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BuyItem, waMsg } from "@/components/aula/Buy";
 import { Foto } from "@/components/Foto";
 import { Play } from "@/components/icons";
-import { LpAuthor, LpBar, LpFoot, LpProof, LpTop } from "@/components/lp/Lp";
+import { LpTicker, LpAuthor, LpBar, LpFoot, LpProof, LpTop } from "@/components/lp/Lp";
 import { COURSES, TESTIMONIALS, money } from "@/lib/data";
 import { lessonsOf } from "@/lib/lessons";
 import { BUNDLE, LAUNCH, bundleLive, launchOn, nowPrice } from "@/lib/offers";
@@ -46,6 +46,7 @@ export default function LpCurso() {
           </div>
         </div>
       </section>
+      <LpTicker items={["Observación segura","Estructuras visibles","Estructuras internas","Movimiento","Cuándo consultar","Lección 1 gratis"]} />
 
       <section className="lp-sec">
         <LpProof />

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import FreeGet from "@/components/FreeGet";
 import Peek from "@/components/Peek";
-import { LpAuthor, LpBar, LpFoot, LpProof, LpTop, cover, packInfo, samples, upsell } from "@/components/lp/Lp";
+import { LpTicker, LpAuthor, LpBar, LpFoot, LpProof, LpTop, cover, packInfo, samples, upsell } from "@/components/lp/Lp";
 import { FREE } from "@/lib/offers";
 import { privacyReady } from "@/lib/privacy";
 
@@ -32,6 +32,7 @@ export default function LpGratis() {
           <div className="lp-book"><Image src={cover(g1.id)} alt={`Portada de ${g1.title}`} width={360} height={466} sizes="(max-width:700px) 62vw, 340px" priority /><span>Gratis</span></div>
         </div>
       </section>
+      <LpTicker items={["Recorte","Movimiento","Alimentación","Entorno","Seguimiento","Autoevaluación"]} />
 
       <section className="lp-sec">
         <LpProof />

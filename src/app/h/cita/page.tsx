@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Foto } from "@/components/Foto";
-import { LpBar, LpFoot, LpProof, LpTop } from "@/components/lp/Lp";
+import { LpTicker, LpBar, LpFoot, LpProof, LpTop } from "@/components/lp/Lp";
 import { money } from "@/lib/data";
 import { CALL } from "@/lib/offers";
 
@@ -34,6 +34,7 @@ export default function LpCita() {
           </div>
         </div>
       </section>
+      <LpTicker items={["Fotos","Videos","Radiografías","Dudas resueltas","Plan claro"]} />
 
       <section className="lp-sec">
         <LpProof />

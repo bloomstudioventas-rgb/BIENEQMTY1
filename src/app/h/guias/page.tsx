@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Peek from "@/components/Peek";
 import { BuyItem } from "@/components/aula/Buy";
-import { LpAuthor, LpBar, LpFoot, LpProof, LpTop, cover, samples } from "@/components/lp/Lp";
+import { LpTicker, LpAuthor, LpBar, LpFoot, LpProof, LpTop, cover, samples } from "@/components/lp/Lp";
 import { money, waLink } from "@/lib/data";
 import { EBOOKS, EBOOK_CREDIT, PACK, ebookReady, packFull } from "@/lib/offers";
 
@@ -43,6 +43,7 @@ export default function LpGuias() {
           <div className="lp-fan" aria-hidden="true">{EBOOKS.map(b => <Image key={b.id} src={cover(b.id)} alt="" width={300} height={388} sizes="(max-width:700px) 40vw, 220px" priority />)}</div>
         </div>
       </section>
+      <LpTicker items={["Las 4 fotos","Transición mes a mes","Alimentación y minerales","Fichas para imprimir","Alertas claras"]} />
 
       <section className="lp-sec">
         <LpProof />
