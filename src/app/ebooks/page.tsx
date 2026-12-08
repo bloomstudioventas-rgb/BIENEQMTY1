@@ -7,6 +7,7 @@ import FreeGet, { type Upsell } from "@/components/FreeGet";
 import { Foto } from "@/components/Foto";
 import { money, waLink } from "@/lib/data";
 import { BuyItem } from "@/components/aula/Buy";
+import { privacyReady } from "@/lib/privacy";
 import { BUNDLE, EBOOKS, EBOOK_CREDIT, FREE, PACK, bundleLive, ebookReady, nowPrice, packFull } from "@/lib/offers";
 
 /* Se regenera cada hora: así refleja las guías que se publiquen. */
@@ -71,7 +72,7 @@ export default function Ebooks() {
                   <Peek id={b.id} title={b.title} />
                   <div className="ebk-get">
                     <span className="free">Gratis<small>PDF</small></span>
-                    <FreeGet id={b.id} title={b.title} next={b.next} paid={upsell} pack={pack} />
+                    <FreeGet id={b.id} title={b.title} next={b.next} paid={upsell} pack={pack} privacy={privacyReady()} />
                   </div>
                 </div>
               </article>

@@ -4,7 +4,7 @@ import { Arrow, Close } from "./icons";
 import { track } from "@/lib/track";
 
 export type Upsell = { id: string; n: string; title: string; price: string; cover: string; ready: boolean };
-type Props = { id: string; title: string; next: string; paid: Upsell[]; pack: { price: string; full: string; credit: string } };
+type Props = { id: string; title: string; next: string; paid: Upsell[]; pack: { price: string; full: string; credit: string }; privacy?: boolean };
 
 const KEY = "bq-lead";
 
@@ -21,7 +21,7 @@ const origen = () => {
  * Descarga de una guía gratuita: pide nombre, WhatsApp y correo una sola vez.
  * Al terminar, la guía se descarga y el panel invita a seguir con las guías prácticas.
  */
-export default function FreeGet({ id, title, next, paid, pack }: Props) {
+export default function FreeGet({ id, title, next, paid, pack, privacy }: Props) {
   const dlg = useRef<HTMLDialogElement>(null);
   const [step, setStep] = useState<"form" | "done">("form");
   const [name, setName] = useState("");
@@ -86,7 +86,7 @@ export default function FreeGet({ id, title, next, paid, pack }: Props) {
                 <label>Correo<input name="email" required type="email" autoComplete="email" maxLength={120} placeholder="tu@correo.com" /></label>
               </div>
               <input name="web" tabIndex={-1} autoComplete="off" className="fg-hp" aria-hidden="true" />
-              <label className="fg-ok"><input type="checkbox" name="acepto" required /> <span>Acepto recibir esta guía y novedades de BieneqMty por WhatsApp y correo. Puedo pedir que borren mis datos cuando quiera.</span></label>
+              <label className="fg-ok"><input type="checkbox" name="acepto" required /> <span>Acepto recibir esta guía y novedades de BieneqMty por WhatsApp y correo. Puedo pedir que borren mis datos cuando quiera.{privacy && <> Consulta el <a href="/privacidad" target="_blank" rel="noopener noreferrer">aviso de privacidad</a>.</>}</span></label>
               {err && <p className="fg-err" role="alert">{err}</p>}
               <button className="btn btn-lime" disabled={busy}>{busy ? "Preparando tu guía…" : <>Descargar mi guía <Arrow /></>}</button>
             </form>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { waLink } from "@/lib/data";
 import { Wa } from "./icons";
+import { privacyReady } from "@/lib/privacy";
 
 export default function Footer() {
   return (
@@ -18,7 +19,7 @@ export default function Footer() {
           <div><h2 className="fh">BieneqMty</h2><ul><li><Link href="/nosotros">Quiénes somos</Link></li><li><a href="https://instagram.com/bieneqmty" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.youtube.com/@BieneqMty" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://www.facebook.com/bieneqmtyy" target="_blank" rel="noopener noreferrer">Facebook</a></li></ul></div>
         </div>
         <div className="word" aria-hidden="true">Bieneq<span>mty</span></div>
-        <div className="legal"><span>© {new Date().getFullYear()} BieneqMty. Todos los derechos reservados.</span><span>Monterrey, N.L., México</span></div>
+        <div className="legal"><span>© {new Date().getFullYear()} BieneqMty. Todos los derechos reservados.</span><span>{privacyReady() && <><Link href="/privacidad">Aviso de privacidad</Link> · </>}Monterrey, N.L., México</span></div>
       </div>
     </footer>
   );

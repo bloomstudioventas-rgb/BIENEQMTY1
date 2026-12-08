@@ -1735,3 +1735,7 @@ s.was{font:500 .5em var(--mono);opacity:.55;margin-left:6px;text-decoration-thic
 .fg-pack{margin:12px 0 0;font-size:13.5px;opacity:.85}.fg-pack b{color:var(--lime)}
 @media(max-width:980px){.ebk-free{grid-template-columns:1fr}.ebk-route{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.ebk{grid-template-columns:1fr}.ebk-cv{max-width:230px}.fg-two{grid-template-columns:1fr}.ebk-route{grid-template-columns:1fr}.fg-main{grid-template-columns:84px minmax(0,1fr)}.fg-main img{width:84px}}
+.legal-doc{max-width:76ch}
+.legal-doc a{color:var(--lime-d);font-weight:700}
+.legal-doc h2{font-size:clamp(26px,2.6vw,36px)}
+.fg-ok a{color:var(--lime-d);font-weight:700}
