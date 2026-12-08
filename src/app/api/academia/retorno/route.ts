@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
   const to = (path: string) => NextResponse.redirect(new URL(path, req.url), 303);
   const p = pid ? await getPayment(pid) : null;
   const r = readRef(p?.external_reference);
-  const it = r ? itemOf(r.key) : null;
+  const it = r ? itemOf(r.key, p?.date_created ? Date.parse(p.date_created) : undefined) : null;
   if (!p || !r || !it) return to("/academia/gracias?estado=error");
   const compra = encodeURIComponent(it.key);
   const expected = Number.isFinite(r.total) ? r.total : it.price;

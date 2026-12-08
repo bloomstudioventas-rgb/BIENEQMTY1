@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
 
   const p = await getPayment(id);
   const r = readRef(p?.external_reference);
-  const it = r ? itemOf(r.key) : null;
+  const it = r ? itemOf(r.key, p?.date_created ? Date.parse(p.date_created) : undefined) : null;
   if (!p || !r || !it) return NextResponse.json({ ok: true });
   const expected = Number.isFinite(r.total) ? r.total : it.price;
   if (p.status !== "approved" || p.currency_id !== "MXN" || p.transaction_amount < expected) return NextResponse.json({ ok: true });

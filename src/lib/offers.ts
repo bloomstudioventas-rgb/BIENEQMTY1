@@ -35,8 +35,12 @@ export const FREE: FreeBook[] = [
 ];
 
 /** Las 3 guías juntas. */
-export const PACK = { id: "pack", title: "Las 3 guías prácticas", price: 449 };
+export const PACK = { id: "pack", title: "Las 3 guías prácticas" };
 export const packFull = () => EBOOKS.reduce((s, b) => s + b.price, 0);
+/** Promoción del paquete: precio especial hasta la fecha indicada; después cuesta lo mismo que las 3 por separado. */
+export const PACK_PROMO = { price: 449, ends: "2026-12-31T23:59:59-06:00", endsText: "31 de diciembre" };
+export const packPromoOn = (now = Date.now()) => now < new Date(PACK_PROMO.ends).getTime();
+export const packPrice = (now?: number) => (packPromoOn(now) ? PACK_PROMO.price : packFull());
 
 /** Paquete de los dos cursos disponibles. Incluye las guías de pago conforme se publiquen. */
 export const BUNDLE = { id: "anatomia-barefoot", title: "Anatomía + Barefoot Integral", short: "Paquete completo", courses: ["anatomia", "barefoot"], price: 2290, launch: 1890 };
@@ -64,7 +68,7 @@ export function itemOf(key: string, now?: number): Item | null {
     return { key, kind: "course", title: `Curso en línea: ${c.title}`, price: nowPrice(c, now) ?? 0, courses: [c.id], books: [], ok: live(c), back: `/academia/${c.id}` };
   }
   if (t === "p" && id === BUNDLE.id) return { key, kind: "bundle", title: `Paquete: ${BUNDLE.title}`, price: nowPrice(BUNDLE, now)!, courses: BUNDLE.courses, books: EBOOKS.map(b => b.id), ok: bundleLive(), back: "/academia" };
-  if (t === "e" && id === PACK.id) return { key, kind: "pack", title: `Ebooks: ${PACK.title}`, price: PACK.price, courses: [], books: EBOOKS.map(b => b.id), ok: EBOOKS.every(ebookReady), back: "/ebooks" };
+  if (t === "e" && id === PACK.id) return { key, kind: "pack", title: `Ebooks: ${PACK.title}`, price: packPrice(now), courses: [], books: EBOOKS.map(b => b.id), ok: EBOOKS.every(ebookReady), back: "/ebooks" };
   if (t === "e") {
     const b = EBOOKS.find(x => x.id === id);
     return b ? { key, kind: "ebook", title: `Ebook: ${b.title}`, price: b.price, courses: [], books: [b.id], ok: ebookReady(b), back: "/ebooks" } : null;

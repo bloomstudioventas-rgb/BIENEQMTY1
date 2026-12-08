@@ -9,7 +9,8 @@ import Peek from "@/components/Peek";
 import { money, waLink } from "@/lib/data";
 import { BuyItem } from "@/components/aula/Buy";
 import { privacyReady } from "@/lib/privacy";
-import { BUNDLE, EBOOKS, EBOOK_CREDIT, FREE, PACK, bundleLive, ebookReady, nowPrice, packFull } from "@/lib/offers";
+import { BUNDLE, EBOOKS, EBOOK_CREDIT, FREE, PACK, PACK_PROMO, bundleLive, ebookReady, nowPrice, packFull, packPrice, packPromoOn } from "@/lib/offers";
+import Countdown from "@/components/Countdown";
 
 /* Se regenera cada hora: así refleja las guías que se publiquen. */
 export const revalidate = 3600;
@@ -37,7 +38,8 @@ const FAQ: [string, string][] = [
 
 export default function Ebooks() {
   const upsell: Upsell[] = EBOOKS.map(b => ({ id: b.id, n: b.n.replace("Guía práctica · ", ""), title: b.title, price: money(b.price), cover: cover(b.id), ready: ebookReady(b) }));
-  const pack = { price: money(PACK.price), full: money(packFull()), credit: money(EBOOK_CREDIT) };
+  const promo = packPromoOn();
+  const pack = { price: money(packPrice()), full: money(packFull()), credit: money(EBOOK_CREDIT), until: promo ? PACK_PROMO.endsText : undefined };
   return (
     <>
       <PageHero crumb="Ebooks" title={<>Ebooks <span className="lime">y guías.</span></>}
@@ -104,9 +106,10 @@ export default function Ebooks() {
           <div className="eb-pack rv">
             <div className="ebk-fan" aria-hidden="true">{EBOOKS.map(b => <Image key={b.id} src={cover(b.id)} alt="" width={120} height={155} sizes="80px" />)}</div>
             <div>
-              <span className="mono lime">Ahorra con el paquete</span>
-              <h3>{PACK.title} por {money(PACK.price)}</h3>
-              <p>En lugar de {money(packFull())}. {bundleLive() ? <>Y si compras el <Link href="/academia#paquete">paquete de cursos ({money(nowPrice(BUNDLE)!)})</Link>, las 3 guías ya vienen incluidas.</> : null}</p>
+              <span className="mono lime">{promo ? `Promoción hasta el ${PACK_PROMO.endsText}` : "Todo en una compra"}</span>
+              <h3>{PACK.title} por {money(packPrice())}</h3>
+              <p>{promo ? <>En lugar de {money(packFull())}. Después del {PACK_PROMO.endsText} regresan a su precio normal. </> : null}{bundleLive() ? <>Y si compras el <Link href="/academia#paquete">paquete de cursos ({money(nowPrice(BUNDLE)!)})</Link>, las 3 guías ya vienen incluidas.</> : null}</p>
+              {promo && <div className="eb-cd"><span className="mono">La promoción termina en</span><Countdown compact to={PACK_PROMO.ends} what="el fin de la promoción" /></div>}
             </div>
             {EBOOKS.every(ebookReady)
               ? <BuyItem k={`e:${PACK.id}`} label="Quiero las 3 guías" wa="Hola BieneqMty, quiero el paquete de las 3 guías." cls="btn btn-lime" />

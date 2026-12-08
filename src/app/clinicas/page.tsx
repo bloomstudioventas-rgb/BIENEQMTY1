@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import ClinicHistory from "@/components/ClinicHistory";
-import { Cta, PageHero, Pill } from "@/components/blocks";
+import Link from "next/link";
+import { Cta } from "@/components/blocks";
+import { LpClose, LpPerks, LpProof, LpTicker, LpTrust } from "@/components/lp/Lp";
 import { Arrow } from "@/components/icons";
 import { Foto } from "@/components/Foto";
 import Gallery, { type GalGroup } from "@/components/Gallery";
 import Tiers from "@/components/Tiers";
-import { CLINIC, EXTRAS, TIERS, WA, money } from "@/lib/data";
+import { CLINIC, EXTRAS, TESTIMONIALS, TIERS, WA, money } from "@/lib/data";
 import JsonLd from "@/components/JsonLd";
 import Countdown from "@/components/Countdown";
 import ClinicBar from "@/components/ClinicBar";
@@ -97,14 +99,35 @@ export default function Clinicas() {
         performer: { "@type": "Person", name: "José Manuel Luna" },
         offers: [...TIERS.presencial, ...TIERS.online].map(t => ({ "@type": "Offer", name: t.n, price: t.p, priceCurrency: "MXN", availability: "https://schema.org/InStock", url: `https://wa.me/${WA}` })),
       }} />
-      <PageHero crumb="Clínicas" title={<>Clínica <span className="lime">Barefoot</span> Integral</>}
-        lead="Dos días intensivos que combinan teoría científica con práctica real en pista. Nuestra clínica insignia, diseñada para transformar tu forma de ver el casco."
-        side={<>
-          <Countdown compact />
-          <Pill dot>Inscripciones abiertas</Pill><Pill>{CLINIC.dates}</Pill><Pill>Sede {CLINIC.place}</Pill><Pill>Presencial o en línea</Pill>
-          <a className="btn btn-lime" href="#planes" style={{ marginTop: 8 }}>Ver planes <Arrow /></a>
-          <AddToCalendar />
-        </>} />
+      <section className="cl-hero">
+        <div className="cl-bg"><Foto k="clinicas/practica-4" alt="" fill priority sizes="100vw" style={{ objectPosition: "50% 40%" }} /></div>
+        <div className="wrap">
+          <div className="cl-copy">
+            <div className="crumb"><Link href="/">Inicio</Link><span>/</span><span>Clínicas</span></div>
+            <span className="lp-kick">Inscripciones abiertas · {CLINIC.dates}</span>
+            <h1 className="disp">Clínica <span className="lime">Barefoot</span> Integral</h1>
+            <p className="lead">Dos días intensivos de teoría científica y práctica real con caballos, con José Manuel Luna. Presencial en {CLINIC.place} o en vivo desde cualquier lugar.</p>
+            <div className="cl-ctas">
+              <a className="btn btn-lime lp-cta" href="#planes">Ver planes y reservar <Arrow /></a>
+            </div>
+            <LpPerks items={[["cam", "Presencial o en línea"], ["clock", `${CLINIC.day1} y ${CLINIC.day2.toLowerCase()}`], ["chat", "Reservas por WhatsApp"]]} />
+            <LpTrust />
+          </div>
+          <aside className="cl-card">
+            <span className="mono lime">Próxima clínica</span>
+            <b className="cl-date">{CLINIC.days}<small>{CLINIC.month}</small></b>
+            <span className="cl-place">Sede {CLINIC.place}</span>
+            <Countdown compact />
+            <dl>
+              <div><dt>Presencial</dt><dd>desde {money(Math.min(...TIERS.presencial.map(t => t.p)))}</dd></div>
+              <div><dt>En línea</dt><dd>desde {money(Math.min(...TIERS.online.map(t => t.p)))}</dd></div>
+            </dl>
+            <a className="btn btn-lime" href="#planes">Elegir mi plan <Arrow /></a>
+            <AddToCalendar />
+          </aside>
+        </div>
+      </section>
+      <LpTicker items={["Biomecánica", "Aplomos", "Herramientas", "Técnica de corte", "Casos reales", "Práctica supervisada", "Constancia"]} />
 
       <section className="sec paper grid-bg" id="planes">
         <div className="wrap">
@@ -161,16 +184,31 @@ export default function Clinicas() {
         </div>
       </section>
 
+      <section className="sec paper">
+        <div className="wrap">
+          <div className="head rv"><span className="num">03 · Alumnos</span><h2 className="disp">Lo cuentan <span style={{ color: "var(--lime-d)" }}>ellos.</span></h2><p>Testimonios en video de personas que tomaron una clínica presencial con José.</p></div>
+          <div className="rv"><LpProof /></div>
+          <div className="lp-tst rv">
+            {TESTIMONIALS.map(([n, p, v, f]) => (
+              <a key={v} href={`https://www.youtube.com/watch?v=${v}`} target="_blank" rel="noopener noreferrer">
+                <span className="av"><Foto k={f} alt={n} fill sizes="64px" style={{ objectPosition: "50% 22%" }} /></span>
+                <span><b>{n}</b><small>{p}</small></span><em>Ver video</em>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="sec grid-bg" style={{ background: "var(--g9)" }} id="galeria">
         <div className="wrap">
-          <div className="head rv"><span className="num">03 · Galería</span><h2 className="disp">Así se <span className="lime">vive.</span></h2><p>Fotos reales de nuestras clínicas y de la sede en Monterrey, donde te hospedas si eliges el extra de estancia.</p></div>
+          <div className="head rv"><span className="num">04 · Galería</span><h2 className="disp">Así se <span className="lime">vive.</span></h2><p>Fotos reales de nuestras clínicas y de la sede en Monterrey, donde te hospedas si eliges el extra de estancia.</p></div>
           <div className="rv"><Gallery groups={GALLERY} dark /></div>
         </div>
       </section>
 
       <section className="sec paper">
         <div className="wrap">
-          <div className="head rv"><span className="num">04 · Dudas</span><h2 className="disp">Preguntas <span style={{ color: "var(--lime-d)" }}>frecuentes.</span></h2></div>
+          <div className="head rv"><span className="num">05 · Dudas</span><h2 className="disp">Preguntas <span style={{ color: "var(--lime-d)" }}>frecuentes.</span></h2></div>
           <div className="faq rv">
             {FAQ.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
           </div>
@@ -179,10 +217,14 @@ export default function Clinicas() {
 
       <section className="sec" style={{ background: "var(--g8)", paddingTop: "clamp(60px,7vw,100px)" }}>
         <div className="wrap">
-          <div className="head rv"><span className="num">05 · Historial</span><h2 className="disp">Clínicas <span className="lime">realizadas.</span></h2></div>
+          <div className="head rv"><span className="num">06 · Historial</span><h2 className="disp">Clínicas <span className="lime">realizadas.</span></h2></div>
           <ClinicHistory dark />
         </div>
       </section>
+
+      <LpClose photo="jose/jose-caballo-2" title={<>Nos vemos <em>en febrero.</em></>} text={`${CLINIC.name}: ${CLINIC.dates}, ${CLINIC.place} Elige tu plan y reserva tu lugar por WhatsApp.`}>
+        <a className="btn btn-lime lp-cta" href="#planes">Ver planes y reservar</a>
+      </LpClose>
 
       <Cta title={<>¿Prefieres algo <span className="lime">a tu medida?</span></>}
         text="Si no puedes asistir en estas fechas, agenda una clínica personalizada en tu rancho o una evaluación por videollamada."

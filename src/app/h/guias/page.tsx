@@ -5,7 +5,8 @@ import Peek from "@/components/Peek";
 import { BuyItem } from "@/components/aula/Buy";
 import { LpClose, LpFaq, LpEye, LpPerks, LpTicker, LpAuthor, LpBar, LpFoot, LpProof, LpTop, cover, samples } from "@/components/lp/Lp";
 import { money, waLink } from "@/lib/data";
-import { EBOOKS, EBOOK_CREDIT, PACK, ebookReady, packFull } from "@/lib/offers";
+import { EBOOKS, EBOOK_CREDIT, PACK, PACK_PROMO, ebookReady, packFull, packPrice, packPromoOn } from "@/lib/offers";
+import Countdown from "@/components/Countdown";
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ const FAQ: [string, string][] = [
 export default function LpGuias() {
   const ready = EBOOKS.every(ebookReady);
   const pagesTotal = EBOOKS.reduce((s, b) => s + b.pages, 0);
+  const promo = packPromoOn(), price = packPrice(), full = packFull();
   const packBtn = (cls: string, label: string) => ready
     ? <BuyItem k={`e:${PACK.id}`} label={label} wa="Hola BieneqMty, quiero el paquete de las 3 guías." cls={cls} />
     : <a className={cls} href={waLink("Hola BieneqMty, quiero el paquete de las 3 guías prácticas.")} target="_blank" rel="noopener noreferrer">{label}</a>;
@@ -44,7 +46,8 @@ export default function LpGuias() {
             <span className="lp-kick">3 guías · {pagesTotal} páginas · Para imprimir</span>
             <h1>Cuida el casco de tu caballo <em>con un plan.</em></h1>
             <p>Pasos concretos, hojas para llenar y alertas claras: cómo registrar su avance, cómo acompañar la transición y cómo alimentarlo para un casco sano.</p>
-            <div className="lp-price"><b>{money(PACK.price)}</b><s>{money(packFull())}</s><span>las 3 guías</span></div>
+            {promo && <div className="lp-cd"><span className="mono">Precio especial · termina en</span><Countdown compact to={PACK_PROMO.ends} what="el fin de la promoción" /></div>}
+            <div className="lp-price"><b>{money(price)}</b>{promo && <s>{money(full)}</s>}<span>{promo ? `las 3 guías · solo hasta el ${PACK_PROMO.endsText}` : "las 3 guías"}</span></div>
             {packBtn("btn btn-lime lp-cta", "Quiero las 3 guías")}
             <LpPerks items={[["lock", "Pago seguro con Mercado Pago"], ["bolt", "Descarga inmediata"], ["print", "Para imprimir"], ["phone", "Se quedan en tu aula"]]} />
           </div>
@@ -86,7 +89,7 @@ export default function LpGuias() {
           <li>Lo que pagues se descuenta de tu primer curso en línea (hasta {money(EBOOK_CREDIT)}).</li>
         </ul>
         <div className="lp-pack">
-          <div><b>Las 3 por {money(PACK.price)}</b><span>Ahorras {money(packFull() - PACK.price)} contra comprarlas por separado.</span></div>
+          <div><b>Las 3 por {money(price)}</b><span>{promo ? `Ahorras ${money(full - price)} hasta el ${PACK_PROMO.endsText}. Después regresan a ${money(full)}.` : "Todo el plan en una sola compra."}</span></div>
           {packBtn("btn btn-lime", "Comprar las 3")}
         </div>
       </section>
@@ -102,12 +105,12 @@ export default function LpGuias() {
         <LpFaq items={FAQ} />
       </section>
 
-      <LpClose img={cover("transicion")} title={<>Las 3 guías, <em>un solo plan.</em></>} text={`${pagesTotal} páginas en PDF por ${money(PACK.price)} en lugar de ${money(packFull())}. Se descargan al pagar y se quedan en tu aula.`}>
+      <LpClose img={cover("transicion")} title={<>Las 3 guías, <em>un solo plan.</em></>} text={`${pagesTotal} páginas en PDF por ${money(price)}${promo ? ` en lugar de ${money(full)}, solo hasta el ${PACK_PROMO.endsText}` : ""}. Se descargan al pagar y se quedan en tu aula.`}>
         {packBtn("btn btn-lime lp-cta", "Quiero las 3 guías")}
       </LpClose>
 
       <LpFoot />
-      <LpBar note={`3 guías · ${money(PACK.price)}`} img={cover("transicion")}>{packBtn("btn btn-lime", "Comprar")}</LpBar>
+      <LpBar note={`3 guías · ${money(price)}`} img={cover("transicion")}>{packBtn("btn btn-lime", "Comprar")}</LpBar>
     </div>
   );
 }

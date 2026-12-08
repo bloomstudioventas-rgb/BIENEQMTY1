@@ -4,7 +4,7 @@ import { Arrow, Close } from "./icons";
 import { track } from "@/lib/track";
 
 export type Upsell = { id: string; n: string; title: string; price: string; cover: string; ready: boolean };
-type Props = { id: string; title: string; next: string; paid: Upsell[]; pack: { price: string; full: string; credit: string }; privacy?: boolean; cls?: string; label?: string; more?: string };
+type Props = { id: string; title: string; next: string; paid: Upsell[]; pack: { price: string; full: string; credit: string; until?: string }; privacy?: boolean; cls?: string; label?: string; more?: string };
 
 const KEY = "bq-lead";
 
@@ -115,7 +115,7 @@ export default function FreeGet({ id, title, next, paid, pack, privacy, cls = "b
                     </a>
                   ))}
                 </div>
-                <p className="fg-pack"><b>Las 3 guías por {pack.price}</b> en lugar de {pack.full}. Y lo que pagues se descuenta de tu primer curso en línea, hasta {pack.credit}.</p>
+                <p className="fg-pack"><b>Las 3 guías por {pack.price}</b>{pack.until ? <> en lugar de {pack.full}, solo hasta el {pack.until}</> : null}. Y lo que pagues se descuenta de tu primer curso en línea, hasta {pack.credit}.</p>
               </div>
             </div>
           )}

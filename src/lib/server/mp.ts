@@ -42,7 +42,7 @@ export async function createPreference(lines: Line[], ref: string, origin: strin
   return process.env.MP_ACCESS_TOKEN?.startsWith("TEST-") && d.sandbox_init_point ? d.sandbox_init_point : d.init_point;
 }
 
-export type Payment = { id: number; status: string; external_reference?: string; transaction_amount: number; currency_id: string; payer?: { email?: string } };
+export type Payment = { id: number; status: string; external_reference?: string; transaction_amount: number; currency_id: string; date_created?: string; payer?: { email?: string } };
 
 export async function getPayment(id: string): Promise<Payment | null> {
   if (!/^\d+$/.test(id)) return null;

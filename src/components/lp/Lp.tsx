@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Foto } from "@/components/Foto";
 import { STATS, TESTIMONIALS, money } from "@/lib/data";
-import { EBOOKS, EBOOK_CREDIT, PACK, ebookReady, packFull } from "@/lib/offers";
+import { EBOOKS, EBOOK_CREDIT, PACK_PROMO, ebookReady, packFull, packPrice, packPromoOn } from "@/lib/offers";
 import type { Upsell } from "@/components/FreeGet";
 import LpFx from "@/components/lp/LpFx";
 
@@ -14,7 +14,7 @@ export const cover = (id: string) => `/ebooks/portadas/${id}.jpg`;
 export const samples = (id: string) => [1, 2, 3].map(i => `/ebooks/vista/${id}-${i}.jpg`);
 
 export const upsell = (): Upsell[] => EBOOKS.map(b => ({ id: b.id, n: b.n.replace("Guía práctica · ", ""), title: b.title, price: money(b.price), cover: cover(b.id), ready: ebookReady(b) }));
-export const packInfo = () => ({ price: money(PACK.price), full: money(packFull()), credit: money(EBOOK_CREDIT) });
+export const packInfo = () => ({ price: money(packPrice()), full: money(packFull()), credit: money(EBOOK_CREDIT), until: packPromoOn() ? PACK_PROMO.endsText : undefined });
 
 export function LpTop({ tag }: { tag: string }) {
   return (
