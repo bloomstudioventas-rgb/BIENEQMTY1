@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import ClinicCheckout, { openCheckout } from "./ClinicCheckout";
+import { COMPANION, TIERS, money } from "@/lib/data";
 import { Arrow } from "./icons";
 
 const STEPS = ["Modalidad", "Plan", "Extras y personas", "Tus datos", "Pago"];
@@ -23,6 +24,7 @@ export default function Planner({ mp = false, privacy }: { mp?: boolean; privacy
         <span className="mono">Inscripción en línea</span>
         <h3>Aparta tu lugar en <em>5 pasos.</em></h3>
         <ol>{STEPS.map((s, i) => <li key={s}><i>{i + 1}</i>{s}</li>)}</ol>
+        <p className="ins-promo"><b>Promo · Trae a alguien:</b> con un plan presencial, tu acompañante entra como Oyente por {money(COMPANION.p)} en lugar de {money(TIERS.presencial.find(t => t.n === "Oyente")?.p ?? 0)}, con o sin estancia.</p>
         {note && <p className="ins-note" role="status">{note}</p>}
       </div>
       <div className="ins-r">

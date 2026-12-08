@@ -2168,3 +2168,22 @@ dialog.ck[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   .ck-modes,.ck-two{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.ck-step{animation:none}.ck-bar li::after{transition:none}}
+.ins-promo{margin:16px 0 0;padding:12px 14px;border-radius:14px;border:1.5px dashed rgba(62,224,122,.5);font-size:14px;line-height:1.45}
+.ins-promo b{color:var(--lime)}
+.ck-promo{margin-top:14px;padding:18px;border-radius:22px;border:1.5px dashed rgba(20,136,63,.45);background:linear-gradient(135deg,#eef6e6,#fbf8f1);display:grid;gap:8px;transition:border-color .2s,box-shadow .2s}
+.ck-promo.on{border-style:solid;border-color:var(--lime-d);box-shadow:0 0 0 3px rgba(62,224,122,.2)}
+.ck-promo-tag{justify-self:start;font:700 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--g8);color:var(--lime);padding:5px 10px;border-radius:99px}
+.ck-promo>b{font:900 22px/1.05 var(--sans);font-stretch:66%;text-transform:uppercase}
+.ck-promo>small{font-size:13.5px;opacity:.75;line-height:1.45}
+.ck-promo-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;font-weight:700}
+.ck-cnt{display:flex;align-items:center;gap:6px}
+.ck-cnt button{width:40px;height:40px;border-radius:50%;border:0;background:var(--g8);color:var(--lime);font:700 20px var(--sans);cursor:pointer}
+.ck-cnt button:disabled{opacity:.3;cursor:default}
+.ck-cnt output{min-width:30px;text-align:center;font:900 26px var(--sans);font-stretch:66%}
+.ck-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ck-seg button{display:grid;gap:2px;padding:12px;border-radius:14px;border:1.5px solid rgba(11,38,24,.18);background:#fff;font:700 14px var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.ck-seg button.on{border-color:var(--lime-d);box-shadow:0 0 0 3px rgba(62,224,122,.2)}
+.ck-seg em{font:600 12px var(--mono);font-style:normal;color:var(--lime-d)}
+.ck-save{margin:0;font:800 14px var(--sans);color:var(--lime-d)}
+.ck-step .ck-n{margin-top:14px}
+.ck-step{display:flex;flex-direction:column}.ck-step>.ck-promo{order:1}.ck-step>.ck-err{order:2}.ck-step>*{flex-shrink:0}

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { CLINIC, EXTRAS, TIERS, money, waLink } from "@/lib/data";
-import { clinicKey } from "@/lib/offers";
+import { CLINIC, COMPANION, EXTRAS, TIERS, money, waLink } from "@/lib/data";
+import { clinicKey, companionPrice } from "@/lib/offers";
 import { track } from "@/lib/track";
 import { Arrow, Close, Wa } from "./icons";
 
@@ -25,6 +25,8 @@ export default function ClinicCheckout({ mp, privacy }: { mp: boolean; privacy?:
   const [plan, setPlan] = useState("Practicante");
   const [ex, setEx] = useState<string[]>([]);
   const [n, setN] = useState(1);
+  const [comp, setComp] = useState(0);
+  const [compStay, setCompStay] = useState(false);
   const [who, setWho] = useState({ nombre: "", whatsapp: "", email: "", acepto: false, web: "" });
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -51,9 +53,13 @@ export default function ClinicCheckout({ mp, privacy }: { mp: boolean; privacy?:
   const pres = mode === "presencial";
   const extras = pres ? EXTRAS.filter(e => ex.includes(e.id)) : [];
   const each = tier.p + extras.reduce((s, e) => s + e.p, 0);
-  const total = each * n;
+  const c = pres ? comp : 0;
+  const total = each * n + c * companionPrice(compStay);
   const name = (pres ? "Presencial " : "Online ") + tier.n;
-  const item = clinicKey(mode, tier.n, extras.map(e => e.id), n);
+  const item = clinicKey(mode, tier.n, extras.map(e => e.id), n, c, compStay);
+  const oyente = TIERS.presencial.find(t => t.n === "Oyente")?.p ?? COMPANION.p;
+  const stayFull = EXTRAS.find(e => e.id === "estancia")?.p ?? COMPANION.stay;
+  const compTxt = c ? ` + ${c} acompañante${c > 1 ? "s" : ""}${compStay ? " con estancia" : ""}` : "";
 
   const go = (to: number) => { setDir(to > step ? 1 : -1); setErr(""); setStep(to); body.current?.scrollTo({ top: 0 }); };
   const close = () => dlg.current?.close();
@@ -87,7 +93,7 @@ export default function ClinicCheckout({ mp, privacy }: { mp: boolean; privacy?:
   };
   const msg = `Hola BieneqMty, quiero inscribirme a la ${CLINIC.name} (${CLINIC.dates}).\n• Plan: ${name} (${money(tier.p)})` +
     (extras.length ? `\n• Extras: ${extras.map(x => `${x.n} (${money(x.p)})`).join(", ")}` : "") +
-    `\n• Personas: ${n}\n• Total: ${money(total)}\n• Nombre: ${who.nombre}\n\nQuiero pagar por transferencia. ¿Me pasan los datos?`;
+    `\n• Personas: ${n}` + (c ? `\n• Promo acompañante: ${c} oyente${c > 1 ? "s" : ""}${compStay ? " con estancia" : " sin estancia"} (${money(companionPrice(compStay))} c/u)` : "") + `\n• Total: ${money(total)}\n• Nombre: ${who.nombre}\n\nQuiero pagar por transferencia. ¿Me pasan los datos?`;
   const payWa = () => { register("transferencia"); track("inscripcion_pago", { metodo: "transferencia", value: total }); };
 
   return (
@@ -144,8 +150,30 @@ export default function ClinicCheckout({ mp, privacy }: { mp: boolean; privacy?:
                 ))}
               </fieldset>
             ) : <p className="ck-note">Los planes en línea no incluyen traslado ni hospedaje: solo necesitas buena conexión.</p>}
+            {pres && (
+              <div className={"ck-promo" + (c ? " on" : "")}>
+                <span className="ck-promo-tag">Promo · Trae a alguien</span>
+                <b>Tu acompañante entra como Oyente por {money(COMPANION.p)}</b>
+                <small>En lugar de {money(oyente)}. Teoría de ambos días, observación de prácticas, comida y constancia. Con estancia, su hospedaje cuesta {money(COMPANION.stay)} en lugar de {money(stayFull)}.</small>
+                <div className="ck-promo-row">
+                  <span>Acompañantes</span>
+                  <div className="ck-cnt">
+                    <button type="button" onClick={() => setComp(v => Math.max(0, v - 1))} disabled={comp === 0} aria-label="Un acompañante menos">−</button>
+                    <output aria-live="polite">{comp}</output>
+                    <button type="button" onClick={() => setComp(v => Math.min(COMPANION.max, v + 1))} disabled={comp === COMPANION.max} aria-label="Un acompañante más">+</button>
+                  </div>
+                </div>
+                {c > 0 && (
+                  <div className="ck-seg" role="radiogroup" aria-label="Estancia del acompañante">
+                    <button type="button" role="radio" aria-checked={!compStay} className={!compStay ? "on" : ""} onClick={() => setCompStay(false)}>Sin estancia<em>{money(companionPrice(false))} c/u</em></button>
+                    <button type="button" role="radio" aria-checked={compStay} className={compStay ? "on" : ""} onClick={() => setCompStay(true)}>Con estancia<em>{money(companionPrice(true))} c/u</em></button>
+                  </div>
+                )}
+                {c > 0 && <p className="ck-save">Ahorras {money(c * (oyente - COMPANION.p + (compStay ? stayFull - COMPANION.stay : 0)))}</p>}
+              </div>
+            )}
             <div className="ck-n">
-              <span><b>¿Cuántas personas?</b><small>El precio es por persona.</small></span>
+              <span><b>{pres ? "Personas con este plan" : "¿Cuántas personas?"}</b><small>El precio es por persona.</small></span>
               <div>
                 <button type="button" onClick={() => setN(v => Math.max(1, v - 1))} disabled={n === 1} aria-label="Una persona menos">−</button>
                 <output aria-live="polite">{n}</output>
@@ -156,7 +184,7 @@ export default function ClinicCheckout({ mp, privacy }: { mp: boolean; privacy?:
 
           {step === 3 && <>
             <h2>¿A quién <em>inscribimos?</em></h2>
-            <p className="ck-note">Con estos datos te confirmamos tu lugar y te mandamos los detalles{n === 2 ? ". El nombre de la otra persona nos lo pasas por WhatsApp" : n > 2 ? `. Los nombres de las otras ${n - 1} personas nos los pasas por WhatsApp` : ""}.</p>
+            <p className="ck-note">Con estos datos te confirmamos tu lugar y te mandamos los detalles{n + c > 1 ? ". Los nombres de las demás personas nos los pasas por WhatsApp" : ""}.</p>
             <div className="ck-form">
               <label>Nombre completo<input value={who.nombre} onChange={e => setWho({ ...who, nombre: e.target.value })} autoComplete="name" /></label>
               <div className="ck-two">
@@ -192,7 +220,7 @@ export default function ClinicCheckout({ mp, privacy }: { mp: boolean; privacy?:
 
       <footer className="ck-foot">
         <div className="ck-sum">
-          <span>{step === 0 ? "Elige una modalidad" : `${name}${extras.length ? " + " + extras.map(x => x.n.toLowerCase()).join(" + ") : ""}${n > 1 ? ` × ${n}` : ""}`}</span>
+          <span>{step === 0 ? "Elige una modalidad" : `${name}${extras.length ? " + " + extras.map(x => x.n.toLowerCase()).join(" + ") : ""}${n > 1 ? ` × ${n}` : ""}${compTxt}`}</span>
           {step > 0 && <b>{money(total)}</b>}
         </div>
         <div className="ck-nav">

@@ -122,6 +122,12 @@ export const EXTRAS = [
   { id: "estancia", n: "Estancia", p: 1500, d: "Hospedaje premium por 2 noches en la sede" },
 ];
 
+/**
+ * Promoción «Trae a alguien»: con un plan presencial, cada acompañante entra como Oyente con descuento,
+ * con o sin estancia. Cambia aquí los precios y se actualizan en todo el sitio y en el cobro.
+ */
+export const COMPANION = { p: 3500, stay: 1000, max: 4 };
+
 export const TIERS: Record<"presencial" | "online", Tier[]> = {
   presencial: [
     { n: "Oyente", tg: "Aprende observando", p: 4500, d: "Acceso total a la teoría y observación de las prácticas en pista.", inc: ["Teoría completa de ambos días", "Observación de prácticas con caballos", "Manual digital Bieneq", "Coffee break y comida (2 días)", "Constancia de participación"] },
