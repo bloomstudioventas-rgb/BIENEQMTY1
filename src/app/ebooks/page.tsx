@@ -5,6 +5,7 @@ import { Cta, PageHero, Pill } from "@/components/blocks";
 import { Arrow } from "@/components/icons";
 import FreeGet, { type Upsell } from "@/components/FreeGet";
 import { Foto } from "@/components/Foto";
+import Peek from "@/components/Peek";
 import { money, waLink } from "@/lib/data";
 import { BuyItem } from "@/components/aula/Buy";
 import { privacyReady } from "@/lib/privacy";
@@ -17,19 +18,6 @@ export const metadata: Metadata = { alternates: { canonical: "/ebooks" }, title:
 
 const cover = (id: string) => `/ebooks/portadas/${id}.jpg`;
 const pages = (id: string) => [1, 2, 3].map(i => `/ebooks/vista/${id}-${i}.jpg`);
-
-function Peek({ id, title }: { id: string; title: string }) {
-  return (
-    <div className="ebk-peek" aria-label={`Páginas de muestra de ${title}`}>
-      {pages(id).map((src, i) => (
-        <a key={src} href={src} target="_blank" rel="noopener noreferrer" aria-label={`Ver página de muestra ${i + 1}`}>
-          <Image src={src} alt="" width={140} height={181} sizes="90px" />
-        </a>
-      ))}
-      <span className="mono">Mira por dentro</span>
-    </div>
-  );
-}
 
 const ROUTE: [string, string, string, string][] = [
   ["01", "Guías gratis", "Entiende el casco y lo que necesita tu caballo.", "#gratis"],
@@ -69,7 +57,7 @@ export default function Ebooks() {
                   <h3>{b.title}</h3>
                   <p>{b.desc}</p>
                   <ul>{b.points.map(i => <li key={i}>{i}</li>)}</ul>
-                  <Peek id={b.id} title={b.title} />
+                  <Peek title={b.title} pages={pages(b.id)} />
                   <div className="ebk-get">
                     <span className="free">Gratis<small>PDF</small></span>
                     <FreeGet id={b.id} title={b.title} next={b.next} paid={upsell} pack={pack} privacy={privacyReady()} />
@@ -102,7 +90,7 @@ export default function Ebooks() {
                   <h4>{b.title}</h4>
                   <p>{b.desc}</p>
                   <ul>{b.points.map(i => <li key={i}>{i}</li>)}</ul>
-                  <Peek id={b.id} title={b.title} />
+                  <Peek title={b.title} pages={pages(b.id)} />
                   <div className="eb-buy">
                     <b>{money(b.price)}</b>
                     {ebookReady(b)
