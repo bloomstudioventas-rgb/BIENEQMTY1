@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
 
 /* Ejercicio con casillas y notas personales de cada lección, guardados en este dispositivo. */
@@ -37,6 +38,7 @@ export function Exercise({ id, t, steps }: { id: string; t: string; steps: strin
         })}
       </ul>
       {all && <p className="lx-ok">✓ Ejercicio completado. Guarda tus fotos y notas en la carpeta de tu caballo.</p>}
+      <Link className="lx-ficha" href="/academia/ficha" target="_blank">↓ Ficha de seguimiento para imprimir (PDF)</Link>
     </section>
   );
 }
