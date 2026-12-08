@@ -2022,3 +2022,21 @@ body:has(.lp) .nav,body:has(.lp) footer:not(.lp-foot),body:has(.lp) .fab,body:ha
 .lp-sec .lp-proof+.lp-eye{margin-top:0}
 .lp-bar .btn{white-space:nowrap;flex:none}.lp-bar-i>span{line-height:1.3}
 .lp-close~.lp-foot{opacity:1;color:rgba(239,233,220,.6)}
+/* clínica /h/clinica */
+.lp-cd{margin:0 0 18px;max-width:420px;animation:lpUp .7s ease .3s both}
+.lp-cd>.mono{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.lp-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lp-days article{padding:20px;border-radius:22px;background:#fbf8f1;border:1px solid rgba(11,38,24,.1)}
+.lp-days .mono{font-size:11px;color:var(--lime-d);text-transform:uppercase;letter-spacing:.06em}
+.lp-days b{display:block;margin:6px 0 14px;font:900 28px/1 var(--sans);font-stretch:64%;text-transform:uppercase}
+.lp-days ol{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.lp-days li{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:10px 0;border-top:1px dashed rgba(11,38,24,.18);font-size:15px}
+.lp-days time{font:600 13px var(--mono);color:var(--lime-d)}
+.lp-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(18px,4vw,40px));padding:6px clamp(18px,4vw,40px) 18px;scrollbar-width:none}
+.lp-strip::-webkit-scrollbar{display:none}
+.lp-strip figure{position:relative;flex:none;width:min(78vw,380px);aspect-ratio:4/5;margin:0;border-radius:22px;overflow:hidden;scroll-snap-align:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.lp-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;font-size:13px;background:linear-gradient(transparent,rgba(7,26,16,.85))}
+.lp-tiers .tiers{margin-top:14px}
+.lp-cal{margin-top:16px}
+.lp-sec{scroll-margin-top:10px}
+@media(max-width:760px){.lp-days{grid-template-columns:1fr}}
