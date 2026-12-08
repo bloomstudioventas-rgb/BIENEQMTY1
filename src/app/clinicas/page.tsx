@@ -13,6 +13,7 @@ import Countdown from "@/components/Countdown";
 import ClinicBar from "@/components/ClinicBar";
 import PlanCompare from "@/components/PlanCompare";
 import Planner from "@/components/Planner";
+import { privacyReady } from "@/lib/privacy";
 import AddToCalendar from "@/components/AddToCalendar";
 import { SITE, abs } from "@/lib/site";
 
@@ -141,7 +142,7 @@ export default function Clinicas() {
           </div>
           <Tiers />
           <PlanCompare />
-          <Planner mp={!!process.env.MP_ACCESS_TOKEN} />
+          <Planner mp={!!process.env.MP_ACCESS_TOKEN} privacy={privacyReady()} />
         </div>
       </section>
 

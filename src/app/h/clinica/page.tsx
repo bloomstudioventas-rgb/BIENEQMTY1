@@ -3,6 +3,7 @@ import { Foto } from "@/components/Foto";
 import Countdown from "@/components/Countdown";
 import Tiers from "@/components/Tiers";
 import Planner from "@/components/Planner";
+import { privacyReady } from "@/lib/privacy";
 import AddToCalendar from "@/components/AddToCalendar";
 import { LpClose, LpEye, LpFaq, LpPerks, LpTrust, LpTicker, LpAuthor, LpBar, LpFoot, LpProof, LpTop } from "@/components/lp/Lp";
 import { CLINIC, TIERS, TESTIMONIALS, money, waLink } from "@/lib/data";
@@ -90,7 +91,7 @@ export default function LpClinica() {
         <LpEye n="03">Planes</LpEye>
         <h2>Elige cómo <em>vivirla</em></h2>
         <p className="lp-sub">En persona con caballos reales o desde cualquier lugar con la transmisión en vivo. Todos incluyen la teoría con José.</p>
-        <div className="lp-tiers"><Tiers /><Planner mp={!!process.env.MP_ACCESS_TOKEN} /></div>
+        <div className="lp-tiers"><Tiers /><Planner mp={!!process.env.MP_ACCESS_TOKEN} privacy={privacyReady()} /></div>
       </section>
 
       <section className="lp-sec">

@@ -5,6 +5,7 @@ import { CLINIC, waLink } from "@/lib/data";
 import { SITE } from "@/lib/site";
 import { useCart } from "@/lib/cart";
 import { Wa } from "./icons";
+import { openCheckout } from "./ClinicCheckout";
 
 /** Barra fija en Clínicas: fecha, ir a inscribirse, compartir y dudas. */
 export default function ClinicBar() {
@@ -35,7 +36,7 @@ export default function ClinicBar() {
       <span className="cb-d"><b>{CLINIC.short}</b><span>{CLINIC.name}</span></span>
       <button type="button" className="cb-s" onClick={share}>{ok ? "¡Copiado!" : <>Invitar<span className="cb-x"> a alguien</span></>}</button>
       <a className="cb-w" href={waLink("Hola BieneqMty, tengo una pregunta sobre la Clínica Barefoot Integral.")} target="_blank" rel="noopener noreferrer" aria-label="Preguntar por WhatsApp"><Wa /></a>
-      <a className="btn btn-lime" href="#inscripcion">Inscribirme</a>
+      <a className="btn btn-lime" href="#inscripcion" onClick={e => { e.preventDefault(); openCheckout(); }}>Inscribirme</a>
     </div>,
     document.body,
   );
