@@ -14,7 +14,12 @@ export const PROMO = { name: "Promoción de Navidad", ends: "2026-12-31T23:59:59
 export const promoOn = (now = Date.now()) => now < new Date(PROMO.ends).getTime();
 export const off = (p: Product) => (p.was && p.price ? Math.round((1 - p.price / p.was) * 100) : 0);
 export const productUrl = (p: Product) => p.page ?? `/tienda/${p.id}`;
-export type Course = { id: string; title: string; short: string; level: string; dur: string; status: string; desc: string; aud: string; out: string[]; mods: string[] };
+/**
+ * Curso en línea. `price` en MXN: mientras no tenga precio se inscribe por WhatsApp.
+ * `videos[i]` es el enlace del video del módulo i (YouTube, Vimeo o Bunny); vacío = "lección en preparación".
+ */
+export type Course = { id: string; title: string; short: string; level: string; dur: string; status: string; desc: string; aud: string; out: string[]; mods: string[]; price?: number; videos?: string[] };
+export const courseUrl = (c: Course) => `/academia/${c.id}`;
 
 export const PRODUCTS: Product[] = [
   {
