@@ -22,7 +22,7 @@ export default function Privacidad() {
             <p>Última actualización: {fecha}.</p>
 
             <h2>1. Quién es responsable de tus datos</h2>
-            <p><b>{PRIVACY.responsable}</b>, que opera la marca BieneqMty y el sitio bieneqmty.com, con domicilio en {PRIVACY.domicilio}, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y su normativa aplicable.</p>
+            <p><b>{PRIVACY.responsable}</b>{PRIVACY.responsable === "BieneqMty" ? ", que opera el sitio bieneqmty.com," : ", que opera la marca BieneqMty y el sitio bieneqmty.com,"}{PRIVACY.domicilio.trim() ? ` con domicilio en ${PRIVACY.domicilio},` : ""} es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y su normativa aplicable.</p>
             <p>Para cualquier tema relacionado con tus datos, escríbenos por {wa}.</p>
 
             <h2>2. Qué datos recabamos</h2>
