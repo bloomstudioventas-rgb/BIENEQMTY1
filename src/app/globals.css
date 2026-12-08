@@ -2187,3 +2187,29 @@ dialog.ck[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .ck-save{margin:0;font:800 14px var(--sans);color:var(--lime-d)}
 .ck-step .ck-n{margin-top:14px}
 .ck-step{display:flex;flex-direction:column}.ck-step>.ck-promo{order:1}.ck-step>.ck-err{order:2}.ck-step>*{flex-shrink:0}
+
+/* Comparar planes: en celular la tabla completa se ve como imagen y se amplía al tocarla */
+.pcmp-pic{display:block;width:100%;background:none;border:0;padding:0;color:inherit;text-align:inherit;font:inherit;cursor:default;position:relative}
+.pcmp-hint{display:none}
+dialog.pcmp-z{display:none;padding:0;border:0;margin:0;inset:0;border-radius:0;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;background:var(--bone);color:var(--ink)}
+dialog.pcmp-z[open]{display:flex;flex-direction:column}
+dialog.pcmp-z::backdrop{background:rgba(11,38,24,.6)}
+.pcmp-zbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(11,38,24,.15)}
+.pcmp-zbar b{font:800 17px/1 var(--sans);font-stretch:74%;text-transform:uppercase}
+.pcmp-zbar span{display:flex;gap:8px}
+.pcmp-zbar button{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(11,38,24,.3);background:#fff;color:var(--ink);font:500 20px/1 var(--sans);cursor:pointer}
+.pcmp-zbar button:disabled{opacity:.35}
+.pcmp-zbar button:last-child{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.pcmp-zsc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;padding:8px 6px 20px}
+.pcmp-zin{border:0;background:none;margin:0;width:max-content}
+.pcmp-zin table{width:720px;min-width:0}
+.pcmp-zin tbody th{background:var(--bone)}
+.pcmp-zh{margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));font:500 12px var(--mono);opacity:.6;text-align:center;border-top:1px solid rgba(11,38,24,.12)}
+@media (max-width:760px){
+  .pcmp-sc{overflow:hidden;padding:0 14px 18px}
+  .pcmp-fit table{width:720px;min-width:0}
+  .pcmp-pic{cursor:zoom-in;border-radius:14px;background:rgba(255,255,255,.55);padding:48px 4px 6px}
+  .pcmp-fit tbody th{position:static;background:none}
+  .pcmp-hint{display:flex;align-items:center;gap:8px;position:absolute;left:50%;top:10px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bone);font:600 12px/1 var(--mono);padding:8px 14px;border-radius:99px}
+  .pcmp-hint::before{content:"+";font-size:15px;line-height:0}
+}
