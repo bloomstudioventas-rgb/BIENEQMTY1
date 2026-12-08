@@ -6,7 +6,7 @@ import { useEffect } from "react";
  * barra inferior que aparece al pasar el inicio y una línea de progreso arriba.
  * Todo se desactiva con «reducir movimiento». Sin JS, la página se ve completa.
  */
-const SEL = ".lp-sec h2,.lp-sub,.lp-list li,.lp-proof li,.lp-bk,.lp-grid li,.lp-tst a,.lp-checks li,.lp-author,.lp-bonus,.lp-pack,.lp-peek,.lp-sec>.lp-cta,.lp-sec>form,.lp-free,.lp-note";
+const SEL = ".lp-sec h2,.lp-sec .lp-eye,.lp-faq details,.lp-gal,.lp-close-in>div,.lp-close-img,.lp-close-ph,.lp-sub,.lp-list li,.lp-proof li,.lp-bk,.lp-grid li,.lp-tst a,.lp-checks li,.lp-author,.lp-bonus,.lp-pack,.lp-peek,.lp-sec>.lp-cta,.lp-sec>form,.lp-free,.lp-note";
 
 export default function LpFx() {
   useEffect(() => {

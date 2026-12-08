@@ -7,7 +7,7 @@ import { Close } from "./icons";
  * Páginas de muestra de un ebook: miniaturas que abren un visor encima de la página.
  * Se cierra con la X, con Esc o tocando fuera; se navega con las flechas (botones o teclado) o deslizando.
  */
-export default function Peek({ title, pages }: { title: string; pages: string[] }) {
+export default function Peek({ title, pages, big }: { title: string; pages: string[]; big?: boolean }) {
   const dlg = useRef<HTMLDialogElement>(null);
   const [i, setI] = useState(0);
   const touch = useRef<number | null>(null);
@@ -17,13 +17,13 @@ export default function Peek({ title, pages }: { title: string; pages: string[] 
   const close = () => dlg.current?.close();
 
   return (
-    <div className="ebk-peek">
+    <div className={big ? "ebk-peek big" : "ebk-peek"}>
       {pages.map((src, k) => (
         <button key={src} type="button" onClick={() => open(k)} aria-label={`Ver página de muestra ${k + 1} de ${title}`}>
-          <Image src={src} alt="" width={140} height={181} sizes="90px" />
+          <Image src={src} alt="" width={big ? 560 : 140} height={big ? 725 : 181} sizes={big ? "(max-width:700px) 64vw, 300px" : "90px"} />{big && <em className="mono">Muestra {k + 1} · Toca para ampliar</em>}
         </button>
       ))}
-      <span className="mono">Mira por dentro</span>
+      {!big && <span className="mono">Mira por dentro</span>}
       <dialog ref={dlg} className="pk" aria-label={`Páginas de muestra de ${title}`}
         onClick={e => { if (e.target === dlg.current) close(); }}
         onKeyDown={e => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}

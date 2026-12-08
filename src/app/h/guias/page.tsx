@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Peek from "@/components/Peek";
 import { BuyItem } from "@/components/aula/Buy";
-import { LpTicker, LpAuthor, LpBar, LpFoot, LpProof, LpTop, cover, samples } from "@/components/lp/Lp";
+import { LpClose, LpFaq, LpEye, LpPerks, LpTicker, LpAuthor, LpBar, LpFoot, LpProof, LpTop, cover, samples } from "@/components/lp/Lp";
 import { money, waLink } from "@/lib/data";
 import { EBOOKS, EBOOK_CREDIT, PACK, ebookReady, packFull } from "@/lib/offers";
 
@@ -20,6 +20,14 @@ const SOLVES: Record<string, string> = {
   transicion: "le quitaste las herraduras (o lo estás pensando) y no sabes qué esperar.",
   alimentacion: "no sabes si lo que come le está ayudando a su casco.",
 };
+
+const FAQ: [string, string][] = [
+  ["¿Cómo recibo las guías?", "Las pagas con Mercado Pago y se descargan en ese momento. También quedan guardadas en tu aula para descargarlas de nuevo desde tu enlace personal."],
+  ["¿Puedo imprimirlas?", "Sí. Están en tamaño carta e incluyen hojas para llenar a mano, como la ficha de seguimiento, el calendario de 12 meses o el registro de alimentación."],
+  ["¿Cómo funciona el crédito para los cursos?", `Lo que pagues por las guías se descuenta de tu primer curso en línea, hasta ${money(EBOOK_CREDIT)}. Se aplica solo al pagar, desde el mismo dispositivo o con tu enlace personal.`],
+  ["¿Son para principiantes?", "Sí. Están escritas para dueños y cuidadores de caballos, sin lenguaje técnico innecesario y con un glosario al final."],
+  ["¿Sustituyen al veterinario?", "No. Son educativas: te ayudan a observar, registrar y conversar mejor con tu veterinario o tu profesional del casco. Ante cualquier duda de salud, consulta."],
+];
 
 export default function LpGuias() {
   const ready = EBOOKS.every(ebookReady);
@@ -38,7 +46,7 @@ export default function LpGuias() {
             <p>Pasos concretos, hojas para llenar y alertas claras: cómo registrar su avance, cómo acompañar la transición y cómo alimentarlo para un casco sano.</p>
             <div className="lp-price"><b>{money(PACK.price)}</b><s>{money(packFull())}</s><span>las 3 guías</span></div>
             {packBtn("btn btn-lime lp-cta", "Quiero las 3 guías")}
-            <small className="lp-micro">Pago seguro con Mercado Pago. Descarga inmediata.</small>
+            <LpPerks items={[["lock", "Pago seguro con Mercado Pago"], ["bolt", "Descarga inmediata"], ["print", "Para imprimir"], ["phone", "Se quedan en tu aula"]]} />
           </div>
           <div className="lp-fan" aria-hidden="true">{EBOOKS.map(b => <Image key={b.id} src={cover(b.id)} alt="" width={300} height={388} sizes="(max-width:700px) 40vw, 220px" priority />)}</div>
         </div>
@@ -47,6 +55,7 @@ export default function LpGuias() {
 
       <section className="lp-sec">
         <LpProof />
+        <LpEye n="01">Las guías</LpEye>
         <h2>Una guía para <em>cada problema</em></h2>
         <div className="lp-books">
           {EBOOKS.map(b => (
@@ -62,9 +71,13 @@ export default function LpGuias() {
             </article>
           ))}
         </div>
+        <LpEye n="02">Por dentro</LpEye>
+        <h2>Hojas que <em>sí vas a usar</em></h2>
+        <div className="lp-gal"><Peek big title="Las 3 guías" pages={EBOOKS.flatMap(b => samples(b.id))} /></div>
       </section>
 
       <section className="lp-sec lp-dark">
+        <LpEye n="03">El paquete</LpEye>
         <h2>Más fácil que <em>adivinar</em></h2>
         <ul className="lp-checks">
           <li>Tamaño carta, con fichas, calendario y registros para llenar a mano.</li>
@@ -83,8 +96,18 @@ export default function LpGuias() {
         <p className="lp-free">¿Primero quieres probar? <Link href="/h/gratis">Descarga gratis «Los 5 pilares del barefoot» →</Link></p>
       </section>
 
+      <section className="lp-sec">
+        <LpEye n="04">Preguntas</LpEye>
+        <h2>Antes de <em>comprar</em></h2>
+        <LpFaq items={FAQ} />
+      </section>
+
+      <LpClose img={cover("transicion")} title={<>Las 3 guías, <em>un solo plan.</em></>} text={`${pagesTotal} páginas en PDF por ${money(PACK.price)} en lugar de ${money(packFull())}. Se descargan al pagar y se quedan en tu aula.`}>
+        {packBtn("btn btn-lime lp-cta", "Quiero las 3 guías")}
+      </LpClose>
+
       <LpFoot />
-      <LpBar note={`3 guías · ${money(PACK.price)}`}>{packBtn("btn btn-lime", "Comprar")}</LpBar>
+      <LpBar note={`3 guías · ${money(PACK.price)}`} img={cover("transicion")}>{packBtn("btn btn-lime", "Comprar")}</LpBar>
     </div>
   );
 }

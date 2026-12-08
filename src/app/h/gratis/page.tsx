@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import FreeGet from "@/components/FreeGet";
 import Peek from "@/components/Peek";
-import { LpTicker, LpAuthor, LpBar, LpFoot, LpProof, LpTop, cover, packInfo, samples, upsell } from "@/components/lp/Lp";
+import { LpClose, LpFaq, LpEye, LpPerks, LpTicker, LpAuthor, LpBar, LpFoot, LpProof, LpTop, cover, packInfo, samples, upsell } from "@/components/lp/Lp";
 import { FREE } from "@/lib/offers";
 import { privacyReady } from "@/lib/privacy";
 
@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
   openGraph: { images: ["/ebooks/portadas/pilares.jpg"] },
 };
+
+const FAQ: [string, string][] = [
+  ["¿De verdad es gratis?", "Sí. Solo te pedimos tu nombre, WhatsApp y correo una vez, y la guía se descarga al instante. Puedes pedir que borremos tus datos cuando quieras."],
+  ["¿En qué formato llega?", "En PDF: la lees en el celular o la imprimes en tamaño carta."],
+  ["¿Es para principiantes?", "Sí. Está escrita para dueños y cuidadores de caballos, sin lenguaje técnico innecesario."],
+  ["¿Sustituye al veterinario?", "No. Es educativa: te ayuda a observar y conversar mejor con tu veterinario o tu profesional del casco. Ante cualquier duda de salud, consulta."],
+];
 
 export default function LpGratis() {
   const [g1, g2] = FREE;
@@ -28,6 +35,7 @@ export default function LpGratis() {
             <p>Descubre los <b>5 pilares del barefoot</b>: qué es, cómo funciona el casco por fuera y por dentro, y qué necesita tu caballo para lograrlo.</p>
             <FreeGet id={g1.id} title={g1.title} next={g1.next} {...common} cls="btn btn-lime lp-cta" label="Quiero mi guía gratis" />
             <small className="lp-micro">Sin costo. Solo te pedimos nombre, WhatsApp y correo.</small>
+            <LpPerks items={[["bolt", "Descarga inmediata"], ["phone", "Léela en el celular"], ["print", "O imprímela"]]} />
           </div>
           <div className="lp-book"><Image src={cover(g1.id)} alt={`Portada de ${g1.title}`} width={360} height={466} sizes="(max-width:700px) 62vw, 340px" priority /><span>Gratis</span></div>
         </div>
@@ -36,6 +44,7 @@ export default function LpGratis() {
 
       <section className="lp-sec">
         <LpProof />
+        <LpEye n="01">El contenido</LpEye>
         <h2>Lo que vas a <em>aprender</em></h2>
         <ol className="lp-list">
           {[["Qué es (y qué no es) el barefoot", "Por qué no se trata solo de quitar la herradura."],
@@ -46,7 +55,9 @@ export default function LpGratis() {
             <li key={t}><i>{String(i + 1).padStart(2, "0")}</i><div><b>{t}</b><p>{d}</p></div></li>
           ))}
         </ol>
-        <div className="lp-peek"><Peek title={g1.title} pages={samples(g1.id)} /></div>
+        <LpEye n="02">Por dentro</LpEye>
+        <h2>Así se ve <em>la guía</em></h2>
+        <div className="lp-gal"><Peek big title={g1.title} pages={samples(g1.id)} /></div>
         <FreeGet id={g1.id} title={g1.title} next={g1.next} {...common} cls="btn btn-lime lp-cta" label="Descargar gratis" />
       </section>
 
@@ -66,8 +77,18 @@ export default function LpGratis() {
         </div>
       </section>
 
+      <section className="lp-sec">
+        <LpEye n="03">Preguntas</LpEye>
+        <h2>Antes de <em>descargar</em></h2>
+        <LpFaq items={FAQ} />
+      </section>
+
+      <LpClose img={cover(g1.id)} title={<>Empieza hoy, <em>gratis.</em></>} text={`${g1.pages} páginas para entender el casco de tu caballo y por dónde empezar. Llega al instante.`}>
+        <FreeGet id={g1.id} title={g1.title} next={g1.next} {...common} cls="btn btn-lime lp-cta" label="Quiero mi guía gratis" />
+      </LpClose>
+
       <LpFoot />
-      <LpBar note="Guía gratis · PDF"><FreeGet id={g1.id} title={g1.title} next={g1.next} {...common} cls="btn btn-lime" label="Descargar gratis" /></LpBar>
+      <LpBar note="Guía gratis · PDF" img={cover(g1.id)}><FreeGet id={g1.id} title={g1.title} next={g1.next} {...common} cls="btn btn-lime" label="Descargar gratis" /></LpBar>
     </div>
   );
 }
