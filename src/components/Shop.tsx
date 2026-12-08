@@ -6,6 +6,7 @@ import { cart } from "@/lib/cart";
 import { Tool } from "./art";
 import { Arrow, Close } from "./icons";
 import { Foto } from "./Foto";
+import { Was } from "./shop/Promo";
 
 type Order = "dest" | "asc" | "desc";
 type Cat = "Todo" | Product["cat"];
@@ -66,6 +67,7 @@ export default function Shop() {
               <span className="tg">{p.tag}</span>
               {p.photos ? <Foto k={p.photos[0]} alt={p.name} fill sizes="(max-width:900px) 100vw, 50vw" /> : <Tool k={p.draw} />}
               {p.ml && <span className="ml-badge">También en Mercado Libre</span>}
+              <Was p={p} badge />
             </Link>
             <button type="button" className="qv" onClick={() => openP(p)}>Vista rápida</button>
             <div className="body">
@@ -74,7 +76,7 @@ export default function Shop() {
               <p>{p.short}</p>
               {p.note && <span className="pnote mono">{p.note}</span>}
               <div className="row">
-                <b>${(p.price ?? 0).toLocaleString("es-MX")} <small>MXN</small>{p.mlPrice && <s className="mlp">${p.mlPrice.toLocaleString("es-MX")} en ML</s>}</b>
+                <b>${(p.price ?? 0).toLocaleString("es-MX")} <small>MXN</small><Was p={p} />{p.mlPrice && <s className="mlp">${p.mlPrice.toLocaleString("es-MX")} en ML</s>}</b>
                 <div style={{ display: "flex", gap: 8 }}>
                   <Link className="btn btn-line" style={lineBtn} href={productUrl(p)}>Ver</Link>
                   <button className="btn btn-ink" onClick={() => cart.add(p.id)}>Agregar</button>
@@ -101,7 +103,7 @@ export default function Shop() {
               <button className="x dclose" aria-label="Cerrar" onClick={closeP}><Close /></button>
               <span className="mono" style={{ color: "var(--lime-d)" }}>{sel.tag} · {sel.cat}</span>
               <h2 className="disp">{sel.name}</h2>
-              <div style={{ font: "850 48px/1 var(--sans)", fontStretch: "64%" }}>${(sel.price ?? 0).toLocaleString("es-MX")} <small className="mono" style={{ fontSize: 12, opacity: 0.6 }}>MXN</small></div>
+              <div style={{ font: "850 48px/1 var(--sans)", fontStretch: "64%" }}>${(sel.price ?? 0).toLocaleString("es-MX")} <small className="mono" style={{ fontSize: 12, opacity: 0.6 }}>MXN</small> <Was p={sel} /></div>
               <p style={{ margin: 0, opacity: 0.78 }}>{sel.short}</p>
               <ul style={{ margin: 0, paddingLeft: 18, opacity: 0.85 }}>{sel.feats.map(x => <li key={x}>{x}</li>)}</ul>
               <button className="btn btn-lime wide" onClick={() => { closeP(); cart.add(sel.id); }}>Agregar al carrito <Arrow /></button>

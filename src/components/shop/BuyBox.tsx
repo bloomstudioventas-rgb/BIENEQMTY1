@@ -3,6 +3,7 @@ import { useState } from "react";
 import { money, waLink, type Product } from "@/lib/data";
 import { cart } from "@/lib/cart";
 import { Arrow, Wa } from "../icons";
+import { Save } from "./Promo";
 
 /** Caja de compra: cantidad, agregar al carrito, comprar directo por WhatsApp y Mercado Libre. */
 export default function BuyBox({ p }: { p: Product }) {
@@ -13,6 +14,7 @@ export default function BuyBox({ p }: { p: Product }) {
   const add = () => { cart.add(p.id, q); setAdded(true); };
   return (
     <div className="bbox">
+      <Save p={p} />
       {p.mlPrice && p.price && <p className="bb-save">Directo con nosotros ahorras <b>{money(p.mlPrice - p.price)}</b> vs. Mercado Libre ({money(p.mlPrice)})</p>}
       <div className="bb-row">
         <div className="pl-n" aria-label="Cantidad">

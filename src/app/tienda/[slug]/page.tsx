@@ -7,7 +7,8 @@ import BuyBox from "@/components/shop/BuyBox";
 import Gallery from "@/components/shop/Gallery";
 import MiniCard from "@/components/shop/MiniCard";
 import ProductBar from "@/components/shop/ProductBar";
-import { PRODUCTS, money, productUrl, waLink } from "@/lib/data";
+import { PROMO, PRODUCTS, money, productUrl, waLink } from "@/lib/data";
+import PromoBanner, { Was } from "@/components/shop/Promo";
 import { FOTOS } from "@/lib/photos";
 import { SITE, abs } from "@/lib/site";
 
@@ -49,7 +50,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.desc, sku: p.id, category: p.cat,
           image: p.photos ? p.photos.map(k => abs(FOTOS[k].src)) : [abs("/tienda/opengraph-image.jpg")],
           brand: { "@type": "Brand", name: SITE.name },
-          offers: { "@type": "Offer", price: p.price, priceCurrency: "MXN", availability: "https://schema.org/InStock", url, seller: { "@type": "Organization", name: SITE.name } },
+          offers: { "@type": "Offer", price: p.price, ...(p.was ? { priceValidUntil: PROMO.until } : {}), priceCurrency: "MXN", availability: "https://schema.org/InStock", url, seller: { "@type": "Organization", name: SITE.name } },
         },
         {
           "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -68,7 +69,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <div className="pp-info">
               <span className="mono pp-tag">{p.tag} · {p.cat}</span>
               <h1 className="disp">{p.name}</h1>
-              <div className="pp-price"><b>{money(p.price ?? 0)}</b><span>MXN · precio directo Bieneq</span></div>
+              <div className="pp-price"><b>{money(p.price ?? 0)}</b><Was p={p} /><Was p={p} badge /><span>MXN · precio directo Bieneq</span></div>
+              {p.was && <PromoBanner slim />}
               <p className="pp-short">{p.short}</p>
               <ul className="pp-feats">{p.feats.map(f => <li key={f}>{f}</li>)}</ul>
               <BuyBox p={p} />

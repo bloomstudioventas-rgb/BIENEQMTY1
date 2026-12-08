@@ -6,6 +6,7 @@ import { cart, cartTotal, useCart } from "@/lib/cart";
 import { Tool } from "./art";
 import { Foto } from "./Foto";
 import { Close, Wa } from "./icons";
+import { Was, usePromo } from "./shop/Promo";
 
 export default function CartDrawer() {
   const { items, open } = useCart();
@@ -20,6 +21,8 @@ export default function CartDrawer() {
   }, [open]);
 
   const total = cartTotal(items);
+  const promo = usePromo();
+  const saved = promo ? items.reduce((s, i) => { const p = PRODUCTS.find(x => x.id === i.id); return s + (p?.was && p.price ? (p.was - p.price) * i.q : 0); }, 0) : 0;
   const msg = "Hola BieneqMty, quiero hacer este pedido:\n" +
     items.map(i => { const p = PRODUCTS.find(x => x.id === i.id)!; return `• ${i.q} × ${p.name} (${money(p.price ?? 0)})`; }).join("\n") +
     `\nTotal: ${money(total)}`;
@@ -45,7 +48,7 @@ export default function CartDrawer() {
               <div className="ci" key={i.id}>
                 {p.photos ? <span className="t tp"><Foto k={p.photos[0]} alt="" fill sizes="84px" /></span> : <Tool k={p.draw} className="t" />}
                 <div>
-                  <Link href={productUrl(p)} onClick={() => cart.close()} style={{ textDecoration: "none", color: "inherit" }}><b>{p.name}</b></Link><span>{money(p.price ?? 0)}</span>
+                  <Link href={productUrl(p)} onClick={() => cart.close()} style={{ textDecoration: "none", color: "inherit" }}><b>{p.name}</b></Link><span>{money(p.price ?? 0)} <Was p={p} /></span>
                   <div className="qty">
                     <button aria-label="Quitar uno" onClick={() => cart.setQ(i.id, i.q - 1)}>−</button>
                     <output>{i.q}</output>
@@ -69,6 +72,7 @@ export default function CartDrawer() {
                   Complementa con <b>Barefoot Essentials</b>, el mineral para cascos sanos →
                 </Link>
               )}
+              {saved > 0 && <div className="saved"><span>Ahorro de Navidad</span><b>−{money(saved)}</b></div>}
               <div className="tot"><span>Total</span><b>{money(total)}</b></div>
               <a className="btn btn-lime wide" href={waLink(msg)} target="_blank" rel="noopener noreferrer"><Wa /> Pedir por WhatsApp</a>
               <p className="note">Te confirmamos existencias, envío y forma de pago por WhatsApp.</p>
