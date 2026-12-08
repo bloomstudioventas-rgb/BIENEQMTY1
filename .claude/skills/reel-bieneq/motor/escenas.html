@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>/* estilos propios del video */</style>
+</head>
+<!-- Cambia la clase a "papel" para el look claro. Rutas del repo: {{RAIZ}} -->
+<body class="oscuro">
+<div class="luces"><i></i><i></i><i></i></div>
+<div class="prog" data-ch="0,3,8"></div>
+
+<!-- ESCENA 1 · HOOK -->
+<div class="lay">
+  <div class="c" style="top:330px"><span class="chip" data-s=".05" data-e="2.9" data-a="pop"><b>●</b> Dato que pocos saben</span></div>
+  <div class="c big" style="top:460px;font-size:130px"><span class="w" data-s=".15" data-e="2.9">Escribe</span> <span class="w" data-s=".22" data-e="2.9">el</span> <span class="w" data-s=".29" data-e="2.9">hook</span></div>
+  <div class="c big" style="top:600px;font-size:160px"><span class="hl" data-s=".5" data-e="3.0" data-a="pop"><i data-wipe=".85"></i>aquí</span></div>
+</div>
+
+<!-- ESCENA 2 · VALOR -->
+<div class="lay">
+  <div class="card" style="position:absolute;left:70px;right:70px;top:300px" data-s="3.1" data-e="7.8" data-a="card"><div class="n">01 / 03 · Tema</div><h3>Título</h3><p>Una idea por tarjeta, con su fuente revisada.</p></div>
+  <div class="c big" style="top:900px;font-size:200px;color:var(--lima)" data-s="3.6" data-e="7.8" data-a="pop"><span data-count="4500" data-cs="3.7">$0</span></div>
+</div>
+
+<!-- ESCENA 3 · CTA -->
+<div class="lay" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:220px 80px 420px;text-align:center">
+  <div class="big" style="font-size:110px"><span class="w" data-s="8.1">Guárdalo</span></div>
+  <img src="{{RAIZ}}/public/logo.png" style="width:300px;margin-top:60px" data-s="8.5" data-a="pop">
+</div>
+
+<script src="motor.js"></script>
+<script>
+// Animaciones especiales: cámara, foco, SVG… Se llama en cada cuadro después del motor.
+window.escena = t => {
+  const L=document.querySelectorAll('.luces i');
+  L[0].style.transform=`translate(${-300+Math.sin(t*.5)*160}px,${-200+Math.cos(t*.4)*140}px)`;
+  L[1].style.transform=`translate(${300+Math.cos(t*.45)*180}px,${1100+Math.sin(t*.35)*160}px)`;
+  L[2].style.transform=`translate(${190+Math.sin(t*.7)*260}px,${600+Math.cos(t*.6)*300}px)`;
+};
+</script></body></html>
