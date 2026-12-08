@@ -4,7 +4,7 @@
  */
 export const PRIVACY = {
   /** Nombre completo de la persona o razón social de la empresa responsable de los datos. */
-  responsable: "BieneqMty",
+  responsable: "José Manuel Luna",
   /** Domicilio del responsable: calle, número, colonia, C.P., municipio y estado. */
   domicilio: "",
   /** Fecha de la última actualización (AAAA-MM-DD). */
