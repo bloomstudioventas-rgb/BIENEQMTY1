@@ -8,6 +8,15 @@ type Props = { id: string; title: string; next: string; paid: Upsell[]; pack: { 
 
 const KEY = "bq-lead";
 
+/** De dónde llegó el visitante: campaña (utm_*), página que lo envió o «directo». */
+const origen = () => {
+  const q = new URLSearchParams(location.search);
+  const utm = ["utm_source", "utm_medium", "utm_campaign"].map(k => q.get(k)).filter(Boolean).join(" / ");
+  if (utm) return utm.slice(0, 200);
+  try { if (document.referrer) { const h = new URL(document.referrer).hostname; if (h !== location.hostname) return h; } } catch {}
+  return "directo";
+};
+
 /**
  * Descarga de una guía gratuita: pide nombre, WhatsApp y correo una sola vez.
  * Al terminar, la guía se descarga y el panel invita a seguir con las guías prácticas.
@@ -43,7 +52,7 @@ export default function FreeGet({ id, title, next, paid, pack }: Props) {
     setBusy(true); setErr("");
     try {
       const r = await fetch("/api/ebooks/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
-        id, nombre: f.get("nombre"), whatsapp: f.get("whatsapp"), email: f.get("email"), acepto: f.get("acepto") === "on", web: f.get("web"), origen: location.search.slice(0, 200),
+        id, nombre: f.get("nombre"), whatsapp: f.get("whatsapp"), email: f.get("email"), acepto: f.get("acepto") === "on", web: f.get("web"), origen: origen(),
       }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) { setErr(d.error || "No pudimos registrar tus datos. Intenta de nuevo."); return; }

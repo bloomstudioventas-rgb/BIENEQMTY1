@@ -33,6 +33,8 @@ export async function createPreference(lines: Line[], ref: string, origin: strin
       back_urls: { success: back, pending: back, failure: origin + failBack + "?pago=rechazado" },
       auto_return: "approved",
       statement_descriptor: "BIENEQMTY",
+      // Aviso de Mercado Pago servidor a servidor: anota la venta aunque el comprador no regrese al sitio.
+      ...(origin.startsWith("https://") ? { notification_url: origin + "/api/academia/notificacion?source_news=webhooks" } : {}),
     }),
   });
   if (!res.ok) throw new Error("Mercado Pago " + res.status + ": " + (await res.text()));
