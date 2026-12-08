@@ -70,6 +70,9 @@ const GALLERY: GalGroup[] = [
     { k: "sede/alberca-3", alt: "Alberca y jardín" },
   ] },
   { label: "Clínicas anteriores", items: [
+    { k: "clinicas/oct2026-grupo", alt: "Barefoot Integral, octubre 2026: grupo con José" },
+    { k: "clinicas/ago2026-grupo", alt: "Barefoot Integral, agosto 2026: grupo con un caballo blanco" },
+    { k: "clinicas/intensiva-herramientas", alt: "Clínica Intensiva: taller de herramientas" },
     { k: "clinicas/clinica01-grupo", alt: "Clínica 01, Monterrey: grupo con sus constancias" },
     { k: "clinicas/tampico-1", alt: "Clínica Tampico: práctica junto al remolque" },
     { k: "clinicas/tampico-2", alt: "Clínica Tampico: grupo con un caballo blanco" },

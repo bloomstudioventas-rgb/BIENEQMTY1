@@ -173,9 +173,9 @@ export const STATS: [number, string, string, string][] = [
  */
 export type PastClinic = { name: string; when?: string; place: string; hours?: string; mark: string; photo?: FotoKey; status: "Realizada" | "Agotada" };
 export const PAST_CLINICS: PastClinic[] = [
-  { name: "Barefoot Integral", when: "17 y 18 oct 2026", place: "Monterrey, N.L.", mark: "Oct 2026", status: "Realizada" },
-  { name: "Barefoot Integral", when: "15 y 16 ago 2026", place: "Monterrey, N.L.", mark: "Ago 2026", status: "Realizada" },
-  { name: "Clínica Intensiva Barefoot", place: "Monterrey, N.L.", hours: "16 h", mark: "Intensiva", status: "Agotada" },
+  { name: "Barefoot Integral", when: "17 y 18 oct 2026", place: "Monterrey, N.L.", mark: "Oct 2026", photo: "clinicas/oct2026-grupo", status: "Realizada" },
+  { name: "Barefoot Integral", when: "15 y 16 ago 2026", place: "Monterrey, N.L.", mark: "Ago 2026", photo: "clinicas/ago2026-grupo", status: "Realizada" },
+  { name: "Clínica Intensiva Barefoot", place: "Monterrey, N.L.", hours: "16 h", mark: "Intensiva", photo: "clinicas/intensiva-herramientas", status: "Agotada" },
   { name: "Clínica Barefoot 03", place: "Tampico, Tamps.", hours: "12 h", mark: "Tampico", photo: "clinicas/tampico-1", status: "Agotada" },
   { name: "Clínica 01", when: "Oct 2023", place: "Monterrey, N.L.", mark: "Oct 2023", photo: "clinicas/clinica01-grupo", status: "Agotada" },
 ];

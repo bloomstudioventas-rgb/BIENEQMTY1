@@ -24,7 +24,9 @@ const PHOTOS: [FotoKey, string][] = [
   ["clinicas/practica-1", "Alumno recortando un casco"],
   ["clinicas/teoria-4", "Clase teórica con presentación"],
   ["clinicas/practica-6", "Práctica alrededor de un caballo"],
-  ["clinicas/clinica01-grupo", "Grupo de la Clínica 01 con sus constancias"],
+  ["clinicas/ago2026-grupo", "Grupo de la clínica de agosto 2026"],
+  ["clinicas/intensiva-herramientas", "Taller de herramientas"],
+  ["clinicas/oct2026-grupo", "Grupo de la clínica de octubre 2026"],
   ["sede/alberca-1", "La sede en Monterrey"],
 ];
 
