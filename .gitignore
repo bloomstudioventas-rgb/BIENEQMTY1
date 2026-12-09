@@ -48,3 +48,4 @@ public/content/recursos/*.pdf
 
 # ebooks de pago: nunca en el repositorio (es público)
 /private/ebooks/*.pdf
+__pycache__/
