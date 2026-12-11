@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Muestra de los 7 estilos (3 s cada uno). Sirve como catálogo de piezas: copia la escena del estilo elegido.
+     Prueba: node ../../motor/render.js muestra.html --cuadros 1.6,4.6,7.6,10.6,13.6,16.9,19.6
+     En un video real: un solo estilo en <body class="e-…"> y sin data-vis. -->
+<link rel="stylesheet" href="../../motor/base.css"><link rel="stylesheet" href="../../motor/estilos.css">
+<style>.nom{position:absolute;left:0;right:0;top:1560px;text-align:center;font:500 30px M;letter-spacing:.1em;text-transform:uppercase;opacity:.55;z-index:60}</style>
+</head><body class="oscuro">
+
+<!-- 1 · OSCURO -->
+<div class="e-oscuro" data-vis="0,3">
+  <div class="luces"><i></i><i></i><i></i></div>
+  <div class="c" style="top:330px"><span class="chip" data-s=".05" data-a="pop"><b>●</b> Dato que pocos saben</span></div>
+  <div class="c" data-split data-s=".2" data-e="2.8" style="top:470px"><div class="big" style="font-size:150px">El caballo es<br><em>herbívoro</em></div></div>
+  <div class="c card" style="top:900px;text-align:left" data-s=".9" data-e="2.8" data-a="card"><div class="n">01 · Digestión</div><h3>Fibra</h3><p>Su sistema está hecho para comer forraje durante muchas horas al día.</p></div>
+  <canvas class="grano"></canvas><div class="vineta"></div><div class="nom">1 · Oscuro</div>
+</div>
+
+<!-- 2 · PAPEL -->
+<div class="e-papel" data-vis="3,6">
+  <div class="c" data-split data-s="3.1" data-e="5.8" style="top:300px"><div class="big" style="font-size:130px">Así es<br><em>tu casco</em></div></div>
+  <img src="../casco-premium/casco.webp" style="position:absolute;left:190px;top:640px;width:700px" data-s="3.3" data-e="5.8" data-a="up">
+  <canvas class="grano"></canvas><div class="vineta" style="opacity:.6"></div><div class="nom">2 · Papel</div>
+</div>
+
+<!-- 3 · EDITORIAL CLARO -->
+<div class="e-editorial" data-vis="6,9">
+  <div class="folio" data-s="6.0" data-a="fade"><span>BieneqMty · Nº 01</span><span>Nutrición</span></div>
+  <div class="regla" style="position:absolute;left:70px;right:70px;top:285px" data-wipe="6.1"></div>
+  <div data-split data-s="6.25" data-e="8.8" style="position:absolute;left:70px;right:70px;top:340px"><div class="big" style="font-size:150px">Menos grano,<br><em>mejor casco.</em></div></div>
+  <div class="regla fina" style="position:absolute;left:70px;width:300px;top:720px" data-wipe="6.7"></div>
+  <p class="lead" style="position:absolute;left:70px;right:170px;top:760px" data-s="6.8" data-e="8.8">Lo que a nosotros nos funciona: pastura de calidad como base y <span class="hl" data-s="7.0" data-a="fade"><i data-wipe="7.3"></i>un poco de alfalfa</span>.</p>
+  <div class="card" style="position:absolute;left:70px;right:84px;top:1080px" data-s="7.5" data-e="8.8" data-a="card"><div class="n">Ajusta la dieta</div><h3>Con tu veterinario</h3></div>
+  <div class="nom">3 · Editorial claro</div>
+</div>
+
+<!-- 4 · PLANO TÉCNICO -->
+<div class="e-plano" data-vis="9,12">
+  <div class="etq" style="position:absolute;left:70px;top:235px" data-s="9.0" data-a="fade">Fig. 01 · Vista solar</div>
+  <div data-split data-s="9.1" data-e="11.8" style="position:absolute;left:70px;right:70px;top:290px"><div class="big" style="font-size:130px">Anatomía<br><em>del casco</em></div></div>
+  <div class="marco" style="left:170px;top:600px;width:740px;height:740px" data-s="9.4" data-a="pop"></div>
+  <img class="ilus" src="../casco-premium/casco.webp" style="position:absolute;left:250px;top:660px;width:580px" data-s="9.5" data-a="fade">
+  <div class="cota" style="left:250px;width:580px;top:1395px" data-wipe="10.0"></div>
+  <div class="cota-txt" style="left:250px;width:580px;top:1420px" data-s="10.4" data-a="fade">ancho del casco</div>
+  <div class="nom" style="top:1600px">4 · Plano técnico</div>
+</div>
+
+<!-- 5 · COLLAGE -->
+<div class="e-collage" data-vis="12,15">
+  <div style="position:absolute;left:70px;top:250px"><span class="big tira" style="font-size:120px" data-s="12.05" data-a="stamp" data-r="-2">Lo que</span><br><span class="big tira v" style="font-size:120px" data-s="12.3" data-a="stamp" data-r="1.5">nos funciona</span></div>
+  <div class="recorte" style="left:110px;top:640px;width:560px;height:620px" data-s="12.5" data-a="drop" data-r="-4"><img src="../casco-premium/casco.webp" style="object-fit:contain;background:#efe9dc"><div class="pie">fig. casco · lápiz</div></div>
+  <div class="cinta" style="left:290px;top:615px" data-s="12.8" data-a="pop" data-r="-8"></div>
+  <div class="post" style="left:560px;top:1100px" data-s="13.1" data-a="drop" data-r="5">Pastura de calidad + un poco de alfalfa</div>
+  <canvas class="grano"></canvas><div class="nom">5 · Collage</div>
+</div>
+
+<!-- 6 · TIPOGRÁFICO (un golpe por tiempo de música) -->
+<div class="e-tipo" data-vis="15,18">
+  <div class="golpe" data-vis="15,15.75"><div class="big" data-s="15.0" data-a="stamp">Sin</div></div>
+  <div class="golpe inv" data-vis="15.75,16.5"><div class="big" data-s="15.75" data-a="stamp">grano</div></div>
+  <div class="golpe hue" data-vis="16.5,17.25"><div class="big hueco" data-s="16.5" data-a="stamp">más</div></div>
+  <div class="golpe" data-vis="17.25,18"><div class="big" style="font-size:250px" data-s="17.25" data-a="stamp"><em>pastura</em></div><div class="sub" data-s="17.4" data-a="fade">y un poco de alfalfa</div></div>
+  <div class="nom" style="z-index:70">6 · Tipográfico</div>
+</div>
+
+<!-- 7 · PANTALLA DIVIDIDA (aquí va un clip real: <img data-clip="clip/%04d.jpg" data-fps="45" data-cs="18" data-n="135">) -->
+<div class="e-split" data-vis="18,21">
+  <div class="media"><img id="kb" src="../casco-premium/casco.webp" style="object-fit:contain;background:#efe9dc"></div>
+  <div class="lugar" data-s="18.1" data-a="fade">● Aquí va tu clip</div>
+  <svg class="anota" style="left:300px;top:380px;width:480px;height:480px" viewBox="0 0 480 480"><ellipse cx="240" cy="240" rx="200" ry="220" pathLength="1" data-draw="18.6" transform="rotate(-8 240 240)"/></svg>
+  <div class="anota-txt" style="left:640px;top:420px" data-s="19.1" data-a="pop">ranilla</div>
+  <div class="divisor" data-wipe="18.2"></div>
+  <div class="panel"><div data-split data-s="18.4" data-e="20.8"><div class="big" style="font-size:110px">Se comprime<br><em>al apoyar</em></div></div></div>
+  <div class="nom">7 · Pantalla dividida</div>
+</div>
+
+<script src="../../motor/motor.js"></script>
+<script>
+window.escena=t=>{
+  document.querySelectorAll('.luces i').forEach((l,i)=>l.style.transform=`translate(${[-300,300,190][i]+Math.sin(t*.5+i)*180}px,${[-200,1100,600][i]+Math.cos(t*.4+i)*150}px)`);
+  const kb=document.getElementById('kb');kb.style.transform=`scale(${1.05+.12*H.sm((t-18)/3)})`;
+};
+</script></body></html>

@@ -49,3 +49,5 @@ public/content/recursos/*.pdf
 # ebooks de pago: nunca en el repositorio (es público)
 /private/ebooks/*.pdf
 __pycache__/
+.claude/skills/reel-bieneq/**/.render.html
+.claude/skills/reel-bieneq/**/t_*.png

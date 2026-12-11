@@ -11,16 +11,17 @@ const raiz=fs.existsSync(path.join(RAIZ,'public/logo.png'))?RAIZ:'/home/user/BIE
 const tmp=path.join(dir,'.render.html');
 // solo el proceso principal prepara los archivos (los procesos hijos solo los leen)
 if(!process.env.REEL_WORKER){
-  fs.writeFileSync(tmp,fs.readFileSync(html,'utf8').replaceAll('{{RAIZ}}','file://'+raiz).replace('href="base.css"','href=".base.css"'));
-  const css=path.join(dir,'base.css');if(fs.existsSync(css))fs.writeFileSync(path.join(dir,'.base.css'),fs.readFileSync(css,'utf8').replaceAll('{{RAIZ}}','file://'+raiz));
+  // las hojas locales (base.css, estilos.css…) se incrustan con {{RAIZ}} resuelto
+  const src=fs.readFileSync(html,'utf8').replace(/<link rel="stylesheet" href="([^":]+\.css)">/g,(m,h)=>{const f=path.resolve(dir,h);return fs.existsSync(f)?`<style>${fs.readFileSync(f,'utf8')}</style>`:m});
+  fs.writeFileSync(tmp,src.replaceAll('{{RAIZ}}','file://'+raiz));
 }
 
 async function worker(from,to,shots){
   const {chromium}=require('playwright');const b=await chromium.launch();
   const p=await b.newPage({viewport:{width:1080,height:1920}});
   await p.goto('file://'+tmp);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
-  if(shots){for(const t of shots){await p.evaluate(t=>at(t),t);await p.screenshot({path:path.join(dir,`t_${t}.png`)})}}
-  else{fs.mkdirSync(path.join(dir,'f'),{recursive:true});for(let i=from;i<to;i++){const k=Math.floor(i/BL),j=i%BL;await p.evaluate(t=>at(t),(k+j/(2*BL))/FPS);await p.screenshot({path:path.join(dir,'f',String(i).padStart(5,'0')+'.jpg'),type:'jpeg',quality:93})}}
+  if(shots){for(const t of shots){await p.evaluate(async t=>{at(t);if(window.esperar)await window.esperar()},t);await p.screenshot({path:path.join(dir,`t_${t}.png`)})}}
+  else{fs.mkdirSync(path.join(dir,'f'),{recursive:true});for(let i=from;i<to;i++){const k=Math.floor(i/BL),j=i%BL;await p.evaluate(async t=>{at(t);if(window.esperar)await window.esperar()},(k+j/(2*BL))/FPS);await p.screenshot({path:path.join(dir,'f',String(i).padStart(5,'0')+'.jpg'),type:'jpeg',quality:93})}}
   await b.close();
 }
 (async()=>{

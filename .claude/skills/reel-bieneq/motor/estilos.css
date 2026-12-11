@@ -1,0 +1,101 @@
+/* Estilos de edición BieneqMty. Se carga DESPUÉS de base.css:
+   <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="estilos.css">
+   Pon la clase en <body> (un estilo por video) o en una escena con data-vis.
+   e-oscuro · e-papel · e-editorial · e-plano · e-collage · e-tipo · e-split   (ver SKILL.md §4.2) */
+
+.e-oscuro,.e-papel,.e-editorial,.e-plano,.e-collage,.e-tipo,.e-split{position:absolute;inset:0;overflow:hidden}
+.big em{font-style:normal}
+
+/* 1 · OSCURO — verde tinta con luces (el de siempre) */
+.e-oscuro{background:#071a10;color:var(--hueso)}
+
+/* 2 · PAPEL — hueso con grano, para ilustraciones a lápiz (ver ejemplo casco-premium) */
+.e-papel{background:radial-gradient(90% 55% at 50% 48%,#f8f5ee 0%,#efe9dc 55%,#ddd3bf 100%);color:var(--tinta)}
+.e-papel .big em{color:var(--verde)}
+.e-papel .grano{mix-blend-mode:multiply;opacity:.14}
+
+/* 3 · EDITORIAL CLARO — revista: crema, negro, letra ancha en minúsculas, reglas finas */
+.e-editorial{background:#f4efe4;color:#151515}
+.e-editorial .big{font-weight:800;font-stretch:100%;text-transform:none;letter-spacing:-.05em;line-height:.9}
+.e-editorial .big em{color:var(--verde)}
+.e-editorial .folio{position:absolute;left:70px;right:70px;top:225px;display:flex;justify-content:space-between;font:500 26px M;letter-spacing:.08em;text-transform:uppercase}
+.e-editorial .regla{height:3px;background:#151515;transform-origin:left;transform:scaleX(0)}
+.e-editorial .regla.fina{height:1.5px}
+.e-editorial .lead{font-size:44px;line-height:1.32;font-weight:400;letter-spacing:-.01em}
+.e-editorial .comilla{font-weight:800;font-size:300px;line-height:.6;color:var(--verde);height:150px}
+.e-editorial .hl{color:inherit;padding:0 6px}
+.e-editorial .hl i{inset:auto -4px 6px;height:.24em;border-radius:0;background:var(--lima)}
+.e-editorial .chip{background:transparent;color:#151515;border:2px solid #151515;border-radius:0}
+.e-editorial .chip b{color:var(--verde)}
+.e-editorial .card{background:#fff;color:#151515;border-radius:0;border:2.5px solid #151515;box-shadow:14px 14px 0 #151515}
+.e-editorial .card .n{color:var(--verde)}
+.e-editorial .card h3{font-weight:800;font-stretch:100%;text-transform:none;letter-spacing:-.04em;font-size:92px}
+.e-editorial .num-gde{font-weight:800;font-stretch:100%;letter-spacing:-.06em;font-size:340px;line-height:.8}
+.e-editorial .prog i b{background:#151515}
+
+/* 4 · PLANO TÉCNICO — azul de plano, cuadrícula, cotas y esquinas de mira */
+.e-plano{background-color:#0c2742;color:#e6eef8;
+  background-image:linear-gradient(rgba(150,190,230,.17) 2px,transparent 2px),linear-gradient(90deg,rgba(150,190,230,.17) 2px,transparent 2px),
+  linear-gradient(rgba(150,190,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(150,190,230,.07) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+.e-plano .big{font-stretch:75%;font-weight:800}
+.e-plano .big em{color:var(--lima)}
+.e-plano .etq{font:500 26px M;letter-spacing:.12em;text-transform:uppercase;color:#9fc3e8}
+.e-plano .dato{font:500 120px M;letter-spacing:-.04em;color:var(--lima)}
+.e-plano .marco{position:absolute;--c:#3ee07a;--l:64px;background:
+  linear-gradient(var(--c),var(--c)) 0 0/var(--l) 4px,linear-gradient(var(--c),var(--c)) 0 0/4px var(--l),
+  linear-gradient(var(--c),var(--c)) 100% 0/var(--l) 4px,linear-gradient(var(--c),var(--c)) 100% 0/4px var(--l),
+  linear-gradient(var(--c),var(--c)) 0 100%/var(--l) 4px,linear-gradient(var(--c),var(--c)) 0 100%/4px var(--l),
+  linear-gradient(var(--c),var(--c)) 100% 100%/var(--l) 4px,linear-gradient(var(--c),var(--c)) 100% 100%/4px var(--l);background-repeat:no-repeat}
+.e-plano .cota{position:absolute;height:3px;background:var(--lima);transform-origin:left;transform:scaleX(0)}
+.e-plano .cota::before,.e-plano .cota::after{content:"";position:absolute;top:-18px;width:3px;height:39px;background:var(--lima)}
+.e-plano .cota::before{left:0}.e-plano .cota::after{right:0}
+.e-plano .cota-txt{position:absolute;font:500 30px M;color:var(--lima);text-align:center}
+.e-plano .card{background:rgba(12,39,66,.88);color:#e6eef8;border:2px solid rgba(159,195,232,.55);border-radius:6px;box-shadow:none}
+.e-plano .card .n{color:#9fc3e8}
+.e-plano .chip{background:transparent;color:var(--lima);border:2px solid var(--lima);border-radius:4px}
+.e-plano .hl i{border-radius:4px}
+.e-plano .ilus{filter:invert(1) hue-rotate(180deg) brightness(1.15) contrast(.9);mix-blend-mode:screen} /* lápiz → línea clara */
+.e-plano .prog i b{background:var(--lima)}
+
+/* 5 · COLLAGE — recortes con borde blanco, cinta adhesiva, notas amarillas, títulos en tiras */
+.e-collage{background:radial-gradient(90% 60% at 50% 45%,#efe5d1 0%,#e3d6bd 70%,#d3c3a4 100%);color:#1a1a1a}
+.e-collage .recorte{position:absolute;background:#fff;padding:18px 18px 64px;box-shadow:0 22px 34px -14px rgba(50,35,10,.55),0 2px 4px rgba(0,0,0,.18)}
+.e-collage .recorte img{display:block;width:100%;height:100%;object-fit:cover}
+.e-collage .recorte .pie{position:absolute;left:22px;right:22px;bottom:16px;font:500 26px M;letter-spacing:.04em}
+.e-collage .cinta{position:absolute;width:190px;height:56px;background:rgba(244,234,196,.78);box-shadow:0 1px 3px rgba(0,0,0,.18);
+  clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,100% 0,96% 12%,100% 25%,96% 40%,100% 55%,96% 70%,100% 85%,96% 100%,0 100%,4% 85%,0 70%,4% 55%,0 40%,4% 25%)}
+.e-collage .post{position:absolute;background:#ffe27a;color:#1a1a1a;font:500 34px/1.35 M;padding:36px 34px;width:430px;box-shadow:0 18px 26px -14px rgba(50,35,10,.6)}
+.e-collage .tira{display:inline-block;background:#1a1a1a;color:#f4efe4;padding:10px 26px 2px;margin:5px 0;box-shadow:0 10px 18px -10px rgba(0,0,0,.6)}
+.e-collage .tira.v{background:var(--lima);color:var(--tinta)}
+.e-collage .tira.b{background:#fff;color:#1a1a1a}
+.e-collage .big em{background:var(--lima);color:var(--tinta);padding:0 14px}
+.e-collage .card{background:#fffdf7;color:#1a1a1a;border-radius:4px;box-shadow:0 22px 34px -14px rgba(50,35,10,.55)}
+.e-collage .card .n{color:var(--verde)}
+.e-collage .chip{background:#1a1a1a;border-radius:4px}
+.e-collage .grano{mix-blend-mode:multiply;opacity:.16}
+.e-collage .prog i b{background:#1a1a1a}
+
+/* 6 · TIPOGRÁFICO — palabras gigantes al ritmo, pantallas que se invierten (sin imágenes) */
+.e-tipo{background:var(--tinta);color:var(--hueso)}
+.e-tipo .golpe{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px 260px}
+.e-tipo .golpe .big{font-size:300px;line-height:.82}
+.e-tipo .golpe.inv{background:var(--lima);color:var(--tinta)}
+.e-tipo .golpe.hue{background:var(--hueso);color:var(--tinta)}
+.e-tipo .hueco{color:transparent;-webkit-text-stroke:5px currentColor}
+.e-tipo .golpe.inv .hueco,.e-tipo .golpe.hue .hueco{-webkit-text-stroke-color:var(--tinta)}
+.e-tipo .big em{color:var(--lima)}
+.e-tipo .golpe.inv em{color:var(--hueso)}
+.e-tipo .sub{font:500 34px M;letter-spacing:.1em;text-transform:uppercase;margin-top:40px;opacity:.75}
+
+/* 7 · PANTALLA DIVIDIDA — clip real arriba, explicación animada abajo */
+.e-split{background:var(--tinta);color:var(--hueso)}
+.e-split .media{position:absolute;left:0;right:0;top:0;height:1010px;overflow:hidden;background:#0f2a1c}
+.e-split .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.e-split .media::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,26,16,.55) 0%,transparent 28%,transparent 70%,var(--tinta) 100%)}
+.e-split .divisor{position:absolute;left:70px;right:70px;top:1010px;height:5px;background:var(--lima);transform-origin:left;transform:scaleX(0);z-index:3}
+.e-split .panel{position:absolute;left:70px;right:70px;top:1060px;height:420px}
+.e-split .lugar{position:absolute;left:70px;top:230px;font:500 26px M;letter-spacing:.08em;text-transform:uppercase;background:rgba(7,26,16,.7);padding:12px 20px;border-radius:8px;z-index:3}
+.e-split .anota{position:absolute;overflow:visible;z-index:3;fill:none;stroke:var(--lima);stroke-width:7;stroke-linecap:round}
+.e-split .anota-txt{position:absolute;font:500 30px M;color:var(--tinta);background:var(--lima);padding:8px 16px;border-radius:6px;z-index:3}
+.e-split .big em{color:var(--lima)}

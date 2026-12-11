@@ -17,7 +17,7 @@ Objetivo de cada video: que la gente **se detenga, lo vea completo, lo guarde, l
 |---|---|
 | Animar texto, formas, SVG, imágenes y fotos con HTML/CSS/JS y renderizar cuadro por cuadro con Playwright (`motor/`). | **Generar imágenes con IA.** Dale al usuario un prompt listo para ChatGPT (fondo transparente, sin texto, alta resolución) y anima la imagen que te mande. |
 | Codificar MP4 H.264 con FFmpeg, recortar, unir clips y mezclar audio. **Crear efectos de sonido y música originales** con `motor/sonido.py`. | **Voz en off.** El usuario prefiere agregar la voz él mismo en CapCut: entrega el video **con efectos y música, sin voz**. (Piper se puede instalar, pero aquí solo hay voces de España de calidad básica; Hugging Face está bloqueado.) |
-| Quitar fondos simples, recortar y redimensionar fotos (Python/PIL). | **Descargar música.** Nunca bajes canciones de internet. Usa la música original de `sonido.py` (el usuario la aprobó) o un archivo con derechos que te den. |
+| Quitar fondos simples, recortar y redimensionar fotos (Python/PIL). **Usar clips reales del usuario** cuadro a cuadro (`img[data-clip]`, ver §4.2). | **Descargar música.** Nunca bajes canciones de internet. Usa la música original de `sonido.py` (el usuario la aprobó) o un archivo con derechos que te den. |
 | Revisar cuadros sueltos y hojas de contacto del video. | **"Escuchar" el video.** Si no hay audio, no digas que revisaste el audio. |
 
 No uses servicios de pago ni herramientas que no estén instaladas (por ejemplo HyperFrames) sin autorización.
@@ -76,7 +76,7 @@ Referencia: **HOOK → PROBLEMA → TENSIÓN → VALOR → REVELACIÓN → CTA**
 - Verde tinta `#0b2618`, hueso `#efe9dc`, lima `#3ee07a` y verde texto `#1f9e52` (sobre fondo claro).
 - Fuentes: Archivo (`src/app/fonts/archivo-latin.woff2`; titulares a 900 de peso y 62 % de ancho, en MAYÚSCULAS) y JetBrains Mono (etiquetas y datos).
 - Logo: `public/logo.png`.
-- Dos looks probados: **oscuro** (verde tinta con luces que se mueven) y **papel** (hueso con grano, ideal para ilustraciones a lápiz).
+- **Siete estilos de edición** en `motor/estilos.css` (oscuro, papel, editorial claro, plano técnico, collage, tipográfico y pantalla dividida). Ve la §4.2 y **rótalos** para que los videos no se vean siempre iguales.
 
 **Movimiento tipo Framer Motion.** Todo está en el motor:
 - **Resortes** (`spring(t, f, z)`): entradas f≈1.5, z≈0.6; cámara f≈1.1, z≈0.78. No uses movimiento lineal.
@@ -133,15 +133,70 @@ Para un tema nuevo cambia la imagen, las coordenadas de `PARTS`, los textos y lo
 - [ ] Todo dentro de las zonas seguras; texto de 36 px o más; sin errores de ortografía.
 - [ ] Cada dato con su fuente del sitio; aviso de salud si aplica.
 
+## 4.2 Estilos de edición (rotación obligatoria)
+
+Para que el feed no se vea siempre igual, cada video usa **un estilo** de `motor/estilos.css`. Las piezas de cada uno están en `ejemplos/estilos/muestra.html` (3 s por estilo). Cópialas desde ahí; no las inventes de cero.
+
+| Clase en `<body>` | Look | Úsalo para | Piezas propias |
+|---|---|---|---|
+| `e-oscuro` | Verde tinta con luces que se mueven | Datos, mitos, temas serios | `.luces`, `.card`, `.chip` |
+| `e-papel` | Hueso con grano | Ilustraciones a lápiz (anatomía). El estándar de la §4.1 | `.grano` (multiply), sombra suave |
+| `e-editorial` | Revista: crema, negro, letra ancha en minúsculas | Opinión, "lo que nos funciona", citas, listas | `.folio`, `.regla` (con `data-wipe`), `.lead`, `.comilla`, `.num-gde`, tarjeta con sombra dura |
+| `e-plano` | Plano azul con cuadrícula | Anatomía, medidas, "cómo funciona" | `.etq`, `.marco` (esquinas de mira), `.cota` + `.cota-txt`, `.dato`, `.ilus` (convierte el lápiz en línea clara) |
+| `e-collage` | Recortes, cinta adhesiva, notas amarillas | Antes/después, testimonios **reales**, recetas de dieta | `.recorte` + `.pie`, `.cinta`, `.post`, `.tira` / `.tira.v` / `.tira.b`; rota con `data-r` |
+| `e-tipo` | Solo palabras gigantes al ritmo | Hooks polémicos, frases cortas, "sin grano / más pastura" | `.golpe` (`.inv` lima, `.hue` hueso), `.hueco` (contorno), `.sub`; tiempos con `H.beats(bpm, t0, n)` |
+| `e-split` | Clip real arriba, explicación abajo | Cuando el usuario manda video: cascos, caballos caminando, comedero | `.media`, `.divisor`, `.panel`, `.lugar`, `.anota` (SVG con `data-draw`), `.anota-txt` |
+
+**Reglas**
+- **Nunca uses el mismo estilo dos videos seguidos.** Pregunta o revisa cuál fue el último. Si no se sabe, sigue el orden de la tabla. Dilo en la entrega ("Estilo: editorial claro").
+- **Un estilo por video.** Lo que se mantiene en todos es la marca: colores, Archivo + JetBrains Mono, logo, resortes, máscara, `--blur 3`, sonido y zonas seguras.
+- El estándar mínimo de la §4.1 aplica a **todos** los estilos. En `e-tipo` la "imagen" del primer cuadro es la palabra gigante con su golpe.
+- Si hay clip real, **prefiere `e-split`** o úsalo de fondo en cualquier estilo. Lo real retiene más que lo animado.
+
+**Cómo cargar un estilo**
+```html
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="estilos.css">
+<body class="e-editorial"> … <canvas class="grano"></canvas> … <script src="motor.js"></script>
+```
+`render.js` incrusta las hojas `.css` locales y resuelve `{{RAIZ}}`.
+
+**Atributos nuevos del motor**
+- `data-a="mask"`: revelado con máscara (o `data-split` en el contenedor).
+- `data-a="stamp"`: golpe que cae de grande a su tamaño (en `e-tipo` y las tiras del collage). Va con thump en el audio.
+- `data-a="drop"`: cae desde arriba con rebote.
+- `data-r="-4"`: rotación fija en grados.
+- `data-draw="t"`: trazo SVG que se dibuja; el `path` o `ellipse` lleva `pathLength="1"`. `data-dd` es la duración.
+- `data-vis="a,b"`: muestra la capa solo en ese rango; sirve para los golpes de `e-tipo`.
+- `H.shake(t, t0)`: sacudida que decae.
+
+**Clips reales del usuario (`e-split` o fondo)**
+1. Cópialo al scratchpad y extrae cuadros al fps del video, recortado a la zona:
+   `ffmpeg -ss 2 -t 4 -i clip.mov -vf "fps=45,scale=1080:-2,crop=1080:1010" -q:v 3 clip/%04d.jpg`
+   Para pantalla completa usa `scale=-2:1920,crop=1080:1920`.
+2. Ponlo en la página:
+   `<div class="media"><img data-clip="clip/%04d.jpg" data-fps="45" data-cs="18" data-n="180"></div>`
+   (`data-cs` = segundo en que arranca; `data-n` = número de cuadros, y se queda en el último).
+3. El motor cambia la imagen en cada cuadro y `render.js` espera a que cargue (`window.esperar`). Funciona con `--blur 3`.
+4. Usa solo clips que mande el usuario: nada bajado de internet ni con marca de agua. Quítale el audio original salvo que lo pida.
+
+**Material que puedes pedirle al usuario** (dile qué falta para el estilo elegido):
+- clips verticales de 3 a 6 s (cascos, caballos caminando en pedregal, comedero, manos trabajando, José a cámara);
+- ilustraciones a lápiz en PNG transparente, con este prompt para ChatGPT: *"Ilustración a lápiz de grafito, estilo boceto anatómico de libro antiguo, trazos finos, sombreado suave, color gris cálido. [objeto, vista]. Fondo transparente, sin texto, sin firma, sin marca de agua. Imagen cuadrada de alta resolución."*;
+- el logo en PNG transparente o SVG;
+- fotos de texturas reales (cuero, madera, tierra) para el fondo de `e-collage` o `e-papel`.
+
+---
+
 ## 5. Producción (paso a paso)
 
 Trabaja en el scratchpad, nunca dentro de `public/`.
 
-1. **Copia el ejemplo premium** (`ejemplos/casco-premium`) o, si no hay imagen, la plantilla:
+1. **Elige el estilo** (§4.2, sin repetir el anterior). Copia el ejemplo premium (`ejemplos/casco-premium`) o la plantilla, más las piezas del estilo de `ejemplos/estilos/muestra.html`:
    `cp -r .claude/skills/reel-bieneq/motor <scratchpad>/reel-<tema>` (fuera del repo, `render.js` busca el repo en `/home/user/BIENEQMTY1`; si está en otra ruta, pásala con `RAIZ=/ruta node render.js …`). El ejemplo trae textos y un precio de relleno: reemplázalos todos.
 2. **Arma las escenas en `escenas.html`.** La plantilla trae el motor y un ejemplo. Cada elemento lleva:
    - `data-s` (entra), `data-e` (sale) y `data-a` (`up` | `pop` | `l` | `r` | `card` | `fade`);
    - `data-wipe="t"` para el marcador y `data-count="4500" data-cs="t"` para los contadores;
+   - `data-r`, `data-draw`, `data-vis`, `img[data-clip]` y los tipos `mask`, `stamp` y `drop` (ver §4.2);
    - lo especial (cámara, foco, SVG) se programa en `window.escena = t => {...}`.
    Usa `{{RAIZ}}` para las rutas del repo, por ejemplo `{{RAIZ}}/public/logo.png`.
 3. **Prueba con cuadros sueltos** antes de renderizar todo:
@@ -192,7 +247,7 @@ Envía con `SendUserFile`:
 
 Y en el mensaje, en español:
 
-3. **El guion:** tabla de escena, segundos y texto en pantalla, con la fuente de cada dato.
+3. **El estilo usado** (para la rotación) y **el guion:** tabla de escena, segundos y texto en pantalla, con la fuente de cada dato.
 4. **El copy** para publicar: 2 a 4 líneas, una pregunta que invite a comentar y 3 a 5 hashtags relevantes.
 5. **La CTA** recomendada y el **enlace con UTM** (`?utm_source=instagram&utm_medium=reel&utm_campaign=<tema>`).
 6. **Lo que le toca al usuario:**
@@ -212,6 +267,7 @@ Ofrece una sola idea concreta para el siguiente video de la serie.
 TEMA: …
 OBJETIVO: educar / vender / invitar a la clínica / llevar al blog
 CTA: guardar y compartir / enlace / WhatsApp
-MATERIAL: sin fotos / fotos del sitio / imagen que adjunto
+MATERIAL: sin fotos / fotos del sitio / imagen que adjunto / clip que adjunto
+ESTILO: el que toque / oscuro / papel / editorial / plano / collage / tipográfico / dividida
 FECHA LÍMITE DE PUBLICACIÓN (si hay promo): …
 ```

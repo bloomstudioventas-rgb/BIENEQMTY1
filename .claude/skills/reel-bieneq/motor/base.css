@@ -29,3 +29,8 @@ body.papel{background:var(--hueso);color:var(--tinta)}
 .luces i:nth-child(2){background:#0f4a2c}.luces i:nth-child(3){background:var(--lima);opacity:.13;width:700px;height:700px}
 /* papel */
 .papel-bg{position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 45%,#f6f2e9 0%,#efe9dc 60%,#e2d9c6 100%)}
+/* revelado con máscara (data-a="mask" / data-split) */
+.ml{display:block;overflow:hidden;padding:6px 0 4px;margin-bottom:-6px}
+.mi{display:inline-block}
+.grano{position:absolute;inset:-40px;width:1160px;height:2000px;opacity:.09;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+.vineta{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.32) 100%);pointer-events:none;z-index:49}
